@@ -50,7 +50,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -63,6 +63,13 @@
       gap: 8px;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .header-opt-label {
       font-size: 0.8rem;
       color: var(--sub);
@@ -70,6 +77,77 @@
       align-items: center;
       gap: 4px;
       cursor: pointer;
+    }
+
+    .btn-exam-launch {
+      background: linear-gradient(135deg, #1a73e8, #7627bb);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .btn-exam-launch:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(26, 115, 232, 0.35);
+    }
+
+    /* デフォルト表示切替バー（日本語スタート / 外国語スタート） */
+    .side-switch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      flex-wrap: wrap;
+    }
+
+    .side-switch-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .side-segment {
+      display: flex;
+      background: #f1f3f4;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .side-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .side-btn.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
     }
 
     /* カード共通 */
@@ -561,7 +639,7 @@
 
     .item-content { flex: 1; min-width: 0; }
 
-    /* デフォルト表示：外国語テキスト */
+    /* 表面テキスト（外国語スタート時 / 日本語スタート時） */
     .en-main-text {
       font-size: 1.05rem;
       font-weight: 600;
@@ -574,6 +652,14 @@
       direction: rtl;
       text-align: right;
       font-size: 1.18rem;
+    }
+
+    .jp-main-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+      word-break: break-word;
     }
 
     /* 文中の慣用表現ハイライト */
@@ -776,7 +862,7 @@
       margin-bottom: 6px;
     }
 
-    /* タップ展開される日本語・慣用表現エリア */
+    /* タップ展開される裏面エリア */
     .reveal-panel {
       display: none;
       margin-top: 10px;
@@ -786,7 +872,7 @@
 
     .item.revealed .reveal-panel { display: block; }
 
-    .jp-revealed-box {
+    .answer-revealed-box {
       background: #fff;
       border: 1px solid #eadca6;
       border-radius: 8px;
@@ -794,11 +880,11 @@
       margin-bottom: 10px;
     }
 
-    .jp-revealed-label {
+    .answer-revealed-label {
       font-size: 0.7rem;
       font-weight: 700;
       color: var(--sub);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .jp-revealed-text {
@@ -806,6 +892,20 @@
       font-weight: 600;
       color: var(--text);
       line-height: 1.45;
+    }
+
+    .en-revealed-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #174ea6;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .en-revealed-text.rtl {
+      direction: rtl;
+      text-align: right;
+      font-size: 1.18rem;
     }
 
     /* ピックアップ慣用表現カード */
@@ -1093,149 +1193,578 @@
       padding: 32px 16px;
       font-size: 0.92rem;
     }
+
+    /* =========================================
+       🎯 試験モード（Exam Mode）専用スタイル
+       ========================================= */
+    .exam-container {
+      display: none;
+    }
+    .exam-container.active {
+      display: block;
+    }
+
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exam-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .exam-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exam-setup-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .exam-setup-desc {
+      font-size: 0.82rem;
+      color: var(--sub);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .exam-count-box {
+      background: var(--blue-light);
+      color: #174ea6;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 10px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .exam-opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-exam-start {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1a73e8, #7627bb);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(26, 115, 232, 0.25);
+    }
+    .btn-exam-start:disabled {
+      opacity: 0.45;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* 試験出題画面 */
+    .exam-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .exam-q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .exam-q-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .exam-q-prompt-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+
+    .exam-q-jp {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .exam-hint-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .exam-hint-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #7c4300;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .exam-speak-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .btn-exam-mic {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid #f28b82;
+      background: #fff;
+      color: #c5221f;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-exam-mic:hover {
+      background: var(--red-light);
+    }
+    .btn-exam-mic.listening {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      animation: micPulse 1.1s infinite;
+    }
+
+    .btn-exam-skip {
+      background: none;
+      border: none;
+      color: var(--sub);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+      align-self: center;
+    }
+
+    /* 採点結果ボックス（試験モード） */
+    .exam-grade-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+    .exam-grade-box.passed {
+      border-color: #34a853;
+      background: #f4fbf6;
+    }
+    .exam-grade-box.failed {
+      border-color: #ea4335;
+      background: #fff8f7;
+    }
+
+    .exam-verdict-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .exam-verdict-badge {
+      font-size: 1.05rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .exam-verdict-badge.passed {
+      background: var(--green);
+      color: #fff;
+    }
+    .exam-verdict-badge.failed {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .exam-verdict-score {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+    .exam-grade-box.passed .exam-verdict-score { color: var(--green); }
+    .exam-grade-box.failed .exam-verdict-score { color: var(--red); }
+
+    .exam-answer-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+
+    .exam-answer-en {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #174ea6;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .exam-nav-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-exam-retry {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--orange);
+      background: var(--orange-light);
+      color: #b06000;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-exam-next {
+      flex: 1.4;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 試験リザルト画面 */
+    .exam-result-hero {
+      text-align: center;
+      padding: 12px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .exam-result-big {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--blue);
+      margin: 4px 0;
+    }
+
+    .exam-result-sub {
+      font-size: 0.88rem;
+      color: var(--sub);
+    }
+
+    .exam-review-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .exam-review-item:last-child {
+      border-bottom: none;
+    }
+
+    .exam-review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Keep風 多言語リコール帳</h1>
-      <label class="header-opt-label">
-        <input type="checkbox" id="highlightIdiomsOpt" checked /> 💡 慣用表現を強調
-      </label>
-    </header>
+    <!-- =========================
+         通常リコール帳モード
+         ========================= -->
+    <div id="studyView">
+      <header>
+        <h1>Keep風 多言語リコール帳</h1>
+        <div class="header-right">
+          <label class="header-opt-label">
+            <input type="checkbox" id="highlightIdiomsOpt" checked /> 💡 慣用表現を強調
+          </label>
+          <button type="button" class="btn-exam-launch" id="openExamModeBtn">🎯 試験モード</button>
+        </div>
+      </header>
 
-    <!-- 習熟度ビジュアルダッシュボード -->
-    <div class="card">
-      <div class="progress-header">
-        <span class="progress-title" id="progressLabel">マスター達成率</span>
-        <span class="progress-percent" id="progressPercent">0%</span>
+      <!-- デフォルト表示切替バー -->
+      <div class="side-switch-bar">
+        <span class="side-switch-label">表面表示</span>
+        <div class="side-segment" role="group" aria-label="デフォルト表示切替">
+          <button type="button" class="side-btn active" data-side="jp">🇯🇵 日本語スタート</button>
+          <button type="button" class="side-btn" data-side="en">🌐 外国語スタート</button>
+        </div>
       </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressBar"></div>
+
+      <!-- 習熟度ビジュアルダッシュボード -->
+      <div class="card">
+        <div class="progress-header">
+          <span class="progress-title" id="progressLabel">マスター達成率</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-stats">
+          <span>覚えた: <span class="stat-mastered" id="statMastered">0</span>件</span>
+          <span>要復習: <span class="stat-review" id="statReview">0</span>件</span>
+          <span>合計: <strong id="statTotal">0</strong>件</span>
+        </div>
       </div>
-      <div class="progress-stats">
-        <span>覚えた: <span class="stat-mastered" id="statMastered">0</span>件</span>
-        <span>要復習: <span class="stat-review" id="statReview">0</span>件</span>
-        <span>合計: <strong id="statTotal">0</strong>件</span>
+
+      <!-- 登録 ＆ バックアップ管理 -->
+      <div class="card">
+        <div class="tool-row">
+          <button class="toggle-link" id="toggleImportBtn">＋ フレーズを追加</button>
+          <button class="toggle-link" id="toggleBackupBtn">💾 バックアップ・復元</button>
+        </div>
+
+        <!-- 登録パネル -->
+        <div class="panel-area" id="importArea">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" data-mode="bulk">📋 コピペ一括登録</button>
+            <button type="button" class="mode-btn" data-mode="single">✏️ 1件クイック追加</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkLangSelect">言語</label>
+              <select id="bulkLangSelect" class="select-input"></select>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkTagInput">タグ（ジャンル）※空欄OK</label>
+              <input type="text" id="bulkTagInput" class="text-input" placeholder="例：接客、宿泊税、英検" />
+            </div>
+          </div>
+          <div class="tag-suggestions" id="tagSuggestions"></div>
+
+          <!-- 一括登録 -->
+          <div id="bulkModeArea">
+            <div class="bulk-toolbar">
+              <button type="button" class="btn-paste" id="pasteClipboardBtn">📋 貼り付け</button>
+              <label class="opt-check">
+                <input type="checkbox" id="twoLineMode" /> 2行セット（日→改行→外）
+              </label>
+              <label class="opt-check">
+                <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
+              </label>
+            </div>
+            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;お荷物はいくつですか？ / How many pieces of luggage do you have?&#10;※3列目に「/ 慣用表現: 意味」を書くと手動登録もできます"></textarea>
+            <div class="preview-box" id="previewBox">
+              <div class="preview-summary" id="previewSummary"></div>
+              <ul class="preview-list" id="previewList"></ul>
+            </div>
+            <div class="hint">
+              ※英文中の句動詞・慣用表現の自動検出や、英検3級〜準2級レベルへのパラフレーズ変換に対応しています。
+            </div>
+            <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
+          </div>
+
+          <!-- 1件クイック追加 -->
+          <div id="singleModeArea" style="display:none;">
+            <div class="field-group">
+              <label for="singleJpInput">日本語</label>
+              <input type="text" id="singleJpInput" class="text-input" placeholder="例：チェックイン時に突然のご案内となり恐縮です。" />
+            </div>
+            <div class="field-group">
+              <label for="singleEnInput">外国語（英検2級〜準1級レベル）</label>
+              <input type="text" id="singleEnInput" class="text-input" placeholder="例：Apologies for springing this on you at check-in." />
+            </div>
+            <div class="field-group">
+              <label for="singleSimpleInput">やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
+              <input type="text" id="singleSimpleInput" class="text-input" placeholder="例：Sorry for telling you this suddenly at check-in." />
+            </div>
+            <div class="field-group">
+              <label for="singleIdiomInput">ピックアップ慣用表現・意味 ※空欄なら自動検出</label>
+              <input type="text" id="singleIdiomInput" class="text-input" placeholder="例：spring ... on: 〜に突然伝える" />
+            </div>
+            <button class="btn btn-primary" id="addSingleBtn">1件追加する</button>
+          </div>
+        </div>
+
+        <!-- バックアップ管理パネル -->
+        <div class="panel-area" id="backupArea">
+          <div class="hint">
+            登録したフレーズ・言語・タグ・慣用表現・パラフレーズ・学習状況・並び順をファイル（JSON）として保存・復元できます。
+          </div>
+          <div class="backup-actions">
+            <button class="btn btn-primary" id="exportBtn">📥 バックアップを保存</button>
+            <button class="btn" id="importFileBtn">📤 ファイルから復元</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
       </div>
+
+      <!-- 言語フィルターバー -->
+      <div class="chip-bar" id="langFilterBar"></div>
+
+      <!-- タグフィルターバー -->
+      <div class="chip-bar" id="tagFilterBar"></div>
+
+      <!-- ステータスフィルター＆操作 -->
+      <div class="controls">
+        <div class="tabs">
+          <button class="btn active" data-filter="all">すべて</button>
+          <button class="btn" data-filter="review">もう一度・未習得</button>
+          <button class="btn" data-filter="mastered">覚えた</button>
+        </div>
+        <div class="actions">
+          <button class="btn" id="sortModeBtn">🔃 並べ替え</button>
+          <button class="btn" id="shuffleBtn">🔀 シャッフル</button>
+          <button class="btn" id="restoreOrderBtn" disabled>↩️ 元の順</button>
+          <button class="btn" id="resetChecksBtn">表示を全閉じ</button>
+        </div>
+      </div>
+
+      <!-- 並べ替えモード案内バー -->
+      <div class="sort-banner" id="sortBanner">
+        <span>左の「≡」をドラッグ、または「▲▼」で順番を変更（自動保存）</span>
+        <button type="button" class="btn-sm" id="finishSortBtn" style="font-weight:700; color:var(--blue);">完了</button>
+      </div>
+
+      <!-- リスト本体 -->
+      <div class="list" id="phraseList"></div>
     </div>
 
-    <!-- 登録 ＆ バックアップ管理 -->
-    <div class="card">
-      <div class="tool-row">
-        <button class="toggle-link" id="toggleImportBtn">＋ フレーズを追加</button>
-        <button class="toggle-link" id="toggleBackupBtn">💾 バックアップ・復元</button>
+    <!-- =========================
+         🎯 試験モード（Exam Mode）
+         ========================= -->
+    <div id="examView" class="exam-container">
+      <div class="exam-topbar">
+        <span class="exam-title-badge">🎯 スピーキング試験モード</span>
+        <div class="exam-topbar-right">
+          <label class="header-opt-label">
+            <input type="checkbox" id="examSoundOpt" checked /> 🔔 判定音
+          </label>
+          <button type="button" class="btn" id="closeExamModeBtn">← リコール帳へ戻る</button>
+        </div>
       </div>
 
-      <!-- 登録パネル -->
-      <div class="panel-area" id="importArea">
-        <div class="mode-switch">
-          <button type="button" class="mode-btn active" data-mode="bulk">📋 コピペ一括登録</button>
-          <button type="button" class="mode-btn" data-mode="single">✏️ 1件クイック追加</button>
-        </div>
+      <!-- 1. 出題設定画面 -->
+      <div id="examSetupSection" class="card exam-setup-card">
+        <h2>出題条件を設定</h2>
+        <p class="exam-setup-desc">
+          日本語で表示されるお題を見て、対象言語で声に出して回答してください。音声認識で採点し、<strong>一致率80%以上でクリア</strong>になります。
+        </p>
 
         <div class="form-grid">
           <div class="field-group" style="margin-bottom:0;">
-            <label for="bulkLangSelect">言語</label>
-            <select id="bulkLangSelect" class="select-input"></select>
+            <label for="examLangSelect">出題言語</label>
+            <select id="examLangSelect" class="select-input"></select>
           </div>
           <div class="field-group" style="margin-bottom:0;">
-            <label for="bulkTagInput">タグ（ジャンル）※空欄OK</label>
-            <input type="text" id="bulkTagInput" class="text-input" placeholder="例：接客、宿泊税、英検" />
+            <label for="examTagSelect">カテゴリー（タグ）</label>
+            <select id="examTagSelect" class="select-input"></select>
           </div>
-        </div>
-        <div class="tag-suggestions" id="tagSuggestions"></div>
-
-        <!-- 一括登録 -->
-        <div id="bulkModeArea">
-          <div class="bulk-toolbar">
-            <button type="button" class="btn-paste" id="pasteClipboardBtn">📋 貼り付け</button>
-            <label class="opt-check">
-              <input type="checkbox" id="twoLineMode" /> 2行セット（日→改行→外）
-            </label>
-            <label class="opt-check">
-              <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
-            </label>
-          </div>
-          <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;お荷物はいくつですか？ / How many pieces of luggage do you have?&#10;※3列目に「/ 慣用表現: 意味」を書くと手動登録もできます"></textarea>
-          <div class="preview-box" id="previewBox">
-            <div class="preview-summary" id="previewSummary"></div>
-            <ul class="preview-list" id="previewList"></ul>
-          </div>
-          <div class="hint">
-            ※英文中の句動詞・慣用表現の自動検出や、英検3級〜準2級レベルへのパラフレーズ変換に対応しています。
-          </div>
-          <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
         </div>
 
-        <!-- 1件クイック追加 -->
-        <div id="singleModeArea" style="display:none;">
-          <div class="field-group">
-            <label for="singleEnInput">外国語（デフォルト表示・英検2級〜準1級レベル）</label>
-            <input type="text" id="singleEnInput" class="text-input" placeholder="例：Apologies for springing this on you at check-in." />
+        <div class="form-grid" style="margin-top:10px;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="examStatusSelect">習得ステータス</label>
+            <select id="examStatusSelect" class="select-input">
+              <option value="all">すべて</option>
+              <option value="review">要復習（未習得）のみ</option>
+              <option value="mastered">覚えたのみ</option>
+            </select>
           </div>
-          <div class="field-group">
-            <label for="singleJpInput">日本語（タップで表示）</label>
-            <input type="text" id="singleJpInput" class="text-input" placeholder="例：チェックイン時に突然のご案内となり恐縮です。" />
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="examCountSelect">出題数</label>
+            <select id="examCountSelect" class="select-input">
+              <option value="5">5問</option>
+              <option value="10" selected>10問</option>
+              <option value="15">15問</option>
+              <option value="20">20問</option>
+              <option value="ALL">全問出題</option>
+            </select>
           </div>
-          <div class="field-group">
-            <label for="singleSimpleInput">やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
-            <input type="text" id="singleSimpleInput" class="text-input" placeholder="例：Sorry for telling you this suddenly at check-in." />
-          </div>
-          <div class="field-group">
-            <label for="singleIdiomInput">ピックアップ慣用表現・意味 ※空欄なら自動検出</label>
-            <input type="text" id="singleIdiomInput" class="text-input" placeholder="例：spring ... on: 〜に突然伝える" />
-          </div>
-          <button class="btn btn-primary" id="addSingleBtn">1件追加する</button>
         </div>
+
+        <div class="exam-count-box">
+          <span>該当する登録フレーズ</span>
+          <span id="examAvailableCount">0件</span>
+        </div>
+
+        <div class="exam-opts-list">
+          <label class="opt-check">
+            <input type="checkbox" id="examRandomOpt" checked /> 🔀 完全ランダムで出題する（オフでリスト順）
+          </label>
+          <label class="opt-check">
+            <input type="checkbox" id="examAutoMasterOpt" checked /> ✅ 80%以上クリアした問題を自動で「覚えた」にする
+          </label>
+        </div>
+
+        <button type="button" class="btn-exam-start" id="startExamBtn">試験スタート！</button>
       </div>
 
-      <!-- バックアップ管理パネル -->
-      <div class="panel-area" id="backupArea">
-        <div class="hint">
-          登録したフレーズ・言語・タグ・慣用表現・パラフレーズ・学習状況・並び順をファイル（JSON）として保存・復元できます。
+      <!-- 2. 試験進行中画面 -->
+      <div id="examRunSection" style="display:none;">
+        <div class="card" style="padding:12px 14px;">
+          <div class="exam-progress-row">
+            <span id="examProgressText">第 1 / 10 問</span>
+            <span style="color:var(--green);" id="examClearCountText">クリア: 0問</span>
+          </div>
+          <div class="progress-bar-bg" style="margin-bottom:0;">
+            <div class="progress-bar-fill" id="examProgressBar"></div>
+          </div>
         </div>
-        <div class="backup-actions">
-          <button class="btn btn-primary" id="exportBtn">📥 バックアップを保存</button>
-          <button class="btn" id="importFileBtn">📤 ファイルから復元</button>
-          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
-        </div>
+
+        <div id="examQuestionCard" class="exam-q-card"></div>
       </div>
-    </div>
 
-    <!-- 言語フィルターバー -->
-    <div class="chip-bar" id="langFilterBar"></div>
-
-    <!-- タグフィルターバー -->
-    <div class="chip-bar" id="tagFilterBar"></div>
-
-    <!-- ステータスフィルター＆操作 -->
-    <div class="controls">
-      <div class="tabs">
-        <button class="btn active" data-filter="all">すべて</button>
-        <button class="btn" data-filter="review">もう一度・未習得</button>
-        <button class="btn" data-filter="mastered">覚えた</button>
-      </div>
-      <div class="actions">
-        <button class="btn" id="sortModeBtn">🔃 並べ替え</button>
-        <button class="btn" id="shuffleBtn">🔀 シャッフル</button>
-        <button class="btn" id="restoreOrderBtn" disabled>↩️ 元の順</button>
-        <button class="btn" id="resetChecksBtn">表示を全閉じ</button>
+      <!-- 3. 試験結果リザルト画面 -->
+      <div id="examResultSection" style="display:none;">
+        <div class="card" id="examResultCard"></div>
       </div>
     </div>
-
-    <!-- 並べ替えモード案内バー -->
-    <div class="sort-banner" id="sortBanner">
-      <span>左の「≡」をドラッグ、または「▲▼」で順番を変更（自動保存）</span>
-      <button type="button" class="btn-sm" id="finishSortBtn" style="font-weight:700; color:var(--blue);">完了</button>
-    </div>
-
-    <!-- リスト本体 -->
-    <div class="list" id="phraseList"></div>
   </div>
 
   <script>
     const STORAGE_KEY = "keep_active_recall_v1";
+    const DEFAULT_SIDE_KEY = "keep_active_recall_default_side";
 
     const LANGUAGES = [
       { code: "en-US", label: "英語", flag: "🇺🇸" },
@@ -1491,7 +2020,6 @@
 
     // --- 英検2級〜準1級 → 英検3級〜準2級 パラフレーズ変換エンジン ---
     const PARAPHRASE_RULES = [
-      // 長い句・定型文・文脈表現（優先適用）
       [/\bapologies for springing this on you\b/gi, "sorry for telling you this suddenly"],
       [/\bspringing this on you\b/gi, "telling you this suddenly"],
       [/\bspring this on you\b/gi, "tell you this suddenly"],
@@ -1579,7 +2107,6 @@
       [/\bpreserving the charm of osaka for years to come\b/gi, "protecting the charm of Osaka for many years"],
       [/\bfor years to come\b/gi, "for many years"],
 
-      // 汎用的な英検2級〜準1級イディオム・句動詞 → 英検3級〜準2級表現
       [/\bsee what I can do\b/gi, "try my best to help"],
       [/\bout of our control\b/gi, "something we cannot control"],
       [/\bout of my control\b/gi, "something I cannot control"],
@@ -1654,7 +2181,6 @@
       [/\bdelve into\b/gi, "check closely"],
       [/\bstep in\b/gi, "help"],
 
-      // 単語レベルの英検2級〜準1級 → 英検3級〜準2級 語彙置換
       [/\bluggage\b/gi, "bags"],
       [/\bbaggage\b/gi, "bags"],
       [/\bbeverages\b/gi, "drinks"],
@@ -1722,8 +2248,7 @@
       if (!enText || !enText.trim()) return "";
       let result = enText;
       PARAPHRASE_RULES.forEach(([regex, replacement]) => {
-        result = result.replace(regex, (match, ...args) => {
-          // キャプチャグループがある場合は通常のreplaceに任せる
+        result = result.replace(regex, (match) => {
           if (typeof replacement === "string" && /\$\d/.test(replacement)) {
             return match.replace(regex, replacement);
           }
@@ -1912,6 +2437,7 @@
     ];
 
     let items = loadItems();
+    let defaultSide = loadDefaultSide(); // "jp" or "en"
     let currentLang = "ALL";
     let currentTag = "ALL";
     let currentFilter = "all";
@@ -1921,12 +2447,28 @@
     const openParaphraseIds = new Set();
     const editingParaphraseIds = new Set();
 
-    // 発音判定の状態管理（セッション内保持）
+    // 発音判定の状態管理（通常モード・試験モード共通の排他制御）
     const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     let activeRecognition = null;
     let listeningItemId = null;
+    let isExamListening = false;
     const pronResults = {};
 
+    // 🎯 試験モードの状態管理
+    const EXAM_PASS_THRESHOLD = 80;
+    let isExamMode = false;
+    let examState = {
+      phase: "setup", // "setup" | "running" | "result"
+      queue: [],
+      currentIndex: 0,
+      results: [], // [{ item, passed, score, heard, tokensHtml, error, skipped }]
+      currentAttempt: null, // { passed, score, heard, tokensHtml, error, skipped }
+      showIdiomHint: false,
+      showParaHint: false
+    };
+
+    const studyViewEl = document.getElementById("studyView");
+    const examViewEl = document.getElementById("examView");
     const listEl = document.getElementById("phraseList");
     const highlightIdiomsOptEl = document.getElementById("highlightIdiomsOpt");
     const importArea = document.getElementById("importArea");
@@ -1969,6 +2511,15 @@
       return LANG_MAP[code] || LANGUAGES[0];
     }
 
+    function loadDefaultSide() {
+      const saved = localStorage.getItem(DEFAULT_SIDE_KEY);
+      return saved === "en" ? "en" : "jp";
+    }
+
+    function saveDefaultSide(side) {
+      localStorage.setItem(DEFAULT_SIDE_KEY, side);
+    }
+
     function loadItems() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return DEFAULT_ITEMS;
@@ -1999,6 +2550,50 @@
       utter.lang = langCode || "en-US";
       utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
+    }
+
+    // --- 効果音（Web Audio API・外部ファイル不要） ---
+    function playGradeSound(isPass) {
+      if (!document.getElementById("examSoundOpt").checked) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        if (isPass) {
+          // 80%以上クリア：明るい上昇チャイム (C5 - E5 - G5 - C6)
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.36);
+          });
+        } else {
+          // 80%未満：控えめなリトライ促し音
+          const notes = [330, 261.63];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.14 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.26);
+          });
+        }
+      } catch {}
     }
 
     // --- 発音判定ロジック ---
@@ -2076,6 +2671,7 @@
         activeRecognition = null;
       }
       listeningItemId = null;
+      isExamListening = false;
     }
 
     function togglePronunciationCheck(item) {
@@ -2257,6 +2853,12 @@
       });
     }
 
+    function updateSideButtons() {
+      document.querySelectorAll(".side-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.side === defaultSide);
+      });
+    }
+
     function updateOrderButtons() {
       const isShuffled = Array.isArray(shuffledIds);
       shuffleBtn.classList.toggle("active", isShuffled);
@@ -2396,7 +2998,7 @@
       previewSummaryEl.innerHTML = `追加予定：${uniqueNew.length}件${skipText}`;
       const sample = uniqueNew.slice(0, 3);
       previewListEl.innerHTML = sample.map(p =>
-        `<li><span class="preview-en">${escapeHtml(p.en)}</span> → ${escapeHtml(p.jp)}</li>`
+        `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span></li>`
       ).join("") + (uniqueNew.length > 3 ? `<li>…ほか ${uniqueNew.length - 3}件</li>` : "");
     }
 
@@ -2655,6 +3257,7 @@
     }
 
     function render() {
+      updateSideButtons();
       updateOrderButtons();
       renderLangControls();
       const orderedItems = getOrderedItems();
@@ -2676,6 +3279,7 @@
       }
 
       const enableIdiomHighlight = highlightIdiomsOptEl.checked;
+      const isJpFront = defaultSide === "jp";
       listEl.innerHTML = "";
 
       filtered.forEach((item, visibleIndex) => {
@@ -2706,12 +3310,15 @@
         }
 
         if (isSortMode) {
+          const primaryLineHtml = isJpFront
+            ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
+            : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
+
           div.innerHTML = `
             <div class="item-main">
               <div class="drag-handle" title="ドラッグして移動">≡</div>
               <div class="item-content">
-                <div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div>
-                <div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>
+                ${primaryLineHtml}
                 <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}</div>
               </div>
               <div class="sort-btns">
@@ -2748,11 +3355,29 @@
         const micFullLabel = isListening ? "⏹️ 停止" : "🎤 発音判定";
         const showParaMiniBtn = item.lang === "en-US" || typeof item.simpleEn === "string";
 
+        const frontTextHtml = isJpFront
+          ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div>`
+          : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>`;
+
+        const revealedAnswerHtml = isJpFront
+          ? `
+            <div class="answer-revealed-box">
+              <div class="answer-revealed-label">${langInfo.flag} ${langInfo.label}</div>
+              <div class="en-revealed-text ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+            </div>
+          `
+          : `
+            <div class="answer-revealed-box">
+              <div class="answer-revealed-label">日本語訳</div>
+              <div class="jp-revealed-text">${escapeHtml(item.jp)}</div>
+            </div>
+          `;
+
         div.innerHTML = `
           <div class="item-main">
             <input type="checkbox" class="item-checkbox" ${item.revealed ? "checked" : ""} />
             <div class="item-content">
-              <div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+              ${frontTextHtml}
               <div class="meta-row">
                 <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
                 <div class="quick-audio-btns">
@@ -2764,10 +3389,7 @@
               ${renderParaphraseBoxHtml(item)}
               ${renderPronPanelHtml(item, langInfo)}
               <div class="reveal-panel">
-                <div class="jp-revealed-box">
-                  <div class="jp-revealed-label">日本語訳</div>
-                  <div class="jp-revealed-text">${escapeHtml(item.jp)}</div>
-                </div>
+                ${revealedAnswerHtml}
                 ${renderIdiomSectionHtml(item, idiomInfo)}
                 <div class="panel-actions">
                   <button type="button" class="btn-sm btn-speak">🔊 発音</button>
@@ -2788,7 +3410,6 @@
         const checkbox = div.querySelector(".item-checkbox");
         const mainArea = div.querySelector(".item-main");
 
-        // タップ時は日本語表示の開閉のみ（音声は鳴らさない）
         const toggleReveal = (e) => {
           if (
             e.target.closest(".quick-audio-btns") ||
@@ -2819,7 +3440,6 @@
           render();
         });
 
-        // パラフレーズ専用ボタン（クイック＆展開パネル共通）
         const toggleParaphrase = (e) => {
           e.stopPropagation();
           if (openParaphraseIds.has(item.id)) {
@@ -2837,7 +3457,6 @@
         }
         div.querySelector(".btn-para-panel").addEventListener("click", toggleParaphrase);
 
-        // パラフレーズボックス内のイベント
         const paraBoxEl = div.querySelector(".paraphrase-box");
         if (paraBoxEl) {
           paraBoxEl.addEventListener("click", (e) => e.stopPropagation());
@@ -2902,7 +3521,6 @@
           }
         }
 
-        // クイック発音＆判定ボタン
         div.querySelector(".btn-mini-speak").addEventListener("click", (e) => {
           e.stopPropagation();
           if (listeningItemId) stopRecognition();
@@ -2914,7 +3532,6 @@
           togglePronunciationCheck(item);
         });
 
-        // 展開パネル内ボタン
         div.querySelector(".btn-speak").addEventListener("click", (e) => {
           e.stopPropagation();
           if (listeningItemId) stopRecognition();
@@ -2966,7 +3583,6 @@
           inlineEditBtn.addEventListener("click", toggleIdiomEditor);
         }
 
-        // イディオム個別発音ボタン
         div.querySelectorAll(".btn-idiom-speak").forEach(btn => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -2975,7 +3591,6 @@
           });
         });
 
-        // イディオムインライン編集イベント
         const editorEl = div.querySelector(".idiom-editor");
         if (editorEl) {
           editorEl.addEventListener("click", (e) => e.stopPropagation());
@@ -3071,6 +3686,596 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
+
+    /* =========================================
+       🎯 試験モード（Exam Mode）制御ロジック
+       ========================================= */
+    const examLangSelectEl = document.getElementById("examLangSelect");
+    const examTagSelectEl = document.getElementById("examTagSelect");
+    const examStatusSelectEl = document.getElementById("examStatusSelect");
+    const examCountSelectEl = document.getElementById("examCountSelect");
+    const examAvailableCountEl = document.getElementById("examAvailableCount");
+    const examRandomOptEl = document.getElementById("examRandomOpt");
+    const examAutoMasterOptEl = document.getElementById("examAutoMasterOpt");
+    const startExamBtnEl = document.getElementById("startExamBtn");
+
+    const examSetupSectionEl = document.getElementById("examSetupSection");
+    const examRunSectionEl = document.getElementById("examRunSection");
+    const examResultSectionEl = document.getElementById("examResultSection");
+    const examProgressTextEl = document.getElementById("examProgressText");
+    const examClearCountTextEl = document.getElementById("examClearCountText");
+    const examProgressBarEl = document.getElementById("examProgressBar");
+    const examQuestionCardEl = document.getElementById("examQuestionCard");
+    const examResultCardEl = document.getElementById("examResultCard");
+
+    function populateExamSetupSelectors() {
+      const prevLang = examLangSelectEl.value || (currentLang !== "ALL" ? currentLang : "ALL");
+      const prevTag = examTagSelectEl.value || (currentTag !== "ALL" ? currentTag : "ALL");
+
+      const usedLangs = [...new Set(items.map(i => i.lang))];
+      examLangSelectEl.innerHTML = `<option value="ALL">🌐 すべての言語</option>`;
+      LANGUAGES.filter(l => usedLangs.includes(l.code)).forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l.code;
+        opt.textContent = `${l.flag} ${l.label}`;
+        examLangSelectEl.appendChild(opt);
+      });
+      if ([...examLangSelectEl.options].some(o => o.value === prevLang)) {
+        examLangSelectEl.value = prevLang;
+      }
+
+      const selectedLang = examLangSelectEl.value;
+      const langFiltered = selectedLang === "ALL" ? items : items.filter(i => i.lang === selectedLang);
+      const tags = [...new Set(langFiltered.map(i => (i.tag || "").trim()).filter(Boolean))];
+      const hasUntagged = langFiltered.some(i => !(i.tag || "").trim());
+
+      examTagSelectEl.innerHTML = `<option value="ALL">すべてのカテゴリー（タグ）</option>`;
+      tags.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = `# ${t}`;
+        examTagSelectEl.appendChild(opt);
+      });
+      if (hasUntagged) {
+        const opt = document.createElement("option");
+        opt.value = "__UNTAGGED__";
+        opt.textContent = "タグなし";
+        examTagSelectEl.appendChild(opt);
+      }
+      if ([...examTagSelectEl.options].some(o => o.value === prevTag)) {
+        examTagSelectEl.value = prevTag;
+      }
+
+      updateExamAvailableCount();
+    }
+
+    function getExamCandidateItems() {
+      const langVal = examLangSelectEl.value;
+      const tagVal = examTagSelectEl.value;
+      const statusVal = examStatusSelectEl.value;
+
+      return items.filter(item => {
+        if (langVal !== "ALL" && item.lang !== langVal) return false;
+        const t = (item.tag || "").trim();
+        if (tagVal === "__UNTAGGED__" && t !== "") return false;
+        if (tagVal !== "ALL" && tagVal !== "__UNTAGGED__" && t !== tagVal) return false;
+        if (statusVal === "review" && item.status === "mastered") return false;
+        if (statusVal === "mastered" && item.status !== "mastered") return false;
+        return true;
+      });
+    }
+
+    function updateExamAvailableCount() {
+      const pool = getExamCandidateItems();
+      examAvailableCountEl.textContent = `${pool.length}件`;
+      startExamBtnEl.disabled = pool.length === 0;
+    }
+
+    function openExamMode() {
+      stopRecognition();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      isExamMode = true;
+      examState.phase = "setup";
+      studyViewEl.style.display = "none";
+      examViewEl.classList.add("active");
+      populateExamSetupSelectors();
+      renderExamView();
+    }
+
+    function closeExamMode() {
+      stopRecognition();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      isExamMode = false;
+      examViewEl.classList.remove("active");
+      studyViewEl.style.display = "block";
+      render();
+    }
+
+    function startExamWithQueue(customQueue) {
+      stopRecognition();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      let pool = customQueue ? [...customQueue] : getExamCandidateItems();
+      if (pool.length === 0) {
+        alert("出題できるフレーズがありません。");
+        return;
+      }
+
+      if (!customQueue) {
+        if (examRandomOptEl.checked) {
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+        }
+        const countVal = examCountSelectEl.value;
+        if (countVal !== "ALL") {
+          const limit = parseInt(countVal, 10);
+          if (!isNaN(limit) && limit > 0) {
+            pool = pool.slice(0, limit);
+          }
+        }
+      }
+
+      examState = {
+        phase: "running",
+        queue: pool,
+        currentIndex: 0,
+        results: [],
+        currentAttempt: null,
+        showIdiomHint: false,
+        showParaHint: false
+      };
+      renderExamView();
+    }
+
+    function runExamSpeechCheck() {
+      const currentItem = examState.queue[examState.currentIndex];
+      if (!currentItem) return;
+
+      if (!SpeechRecognitionAPI) {
+        alert("お使いのブラウザは音声認識（発音判定）に対応していません。AndroidのChromeでお試しください。");
+        return;
+      }
+
+      if (isExamListening) {
+        stopRecognition();
+        renderExamView();
+        return;
+      }
+
+      stopRecognition();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const recognition = new SpeechRecognitionAPI();
+      recognition.lang = currentItem.lang || "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
+
+      activeRecognition = recognition;
+      isExamListening = true;
+      renderExamView();
+
+      let gotResult = false;
+
+      recognition.onresult = (event) => {
+        gotResult = true;
+        const resultList = event.results[0];
+        let bestEval = null;
+        let bestHeard = "";
+
+        for (let i = 0; i < resultList.length; i++) {
+          const transcript = resultList[i].transcript || "";
+          const ev = evaluatePronunciation(currentItem.en, transcript, currentItem.lang);
+          if (!bestEval || ev.score > bestEval.score) {
+            bestEval = ev;
+            bestHeard = transcript;
+          }
+        }
+
+        if (bestEval) {
+          const passed = bestEval.score >= EXAM_PASS_THRESHOLD;
+          examState.currentAttempt = {
+            passed,
+            score: bestEval.score,
+            heard: bestHeard,
+            tokensHtml: bestEval.tokensHtml,
+            skipped: false
+          };
+
+          // 最高スコア更新＆クリア時の自動「覚えた」反映
+          let changed = false;
+          if (currentItem.bestScore === null || currentItem.bestScore === undefined || bestEval.score > currentItem.bestScore) {
+            currentItem.bestScore = bestEval.score;
+            changed = true;
+          }
+          if (passed && examAutoMasterOptEl.checked && currentItem.status !== "mastered") {
+            currentItem.status = "mastered";
+            changed = true;
+          }
+          if (changed) saveItems();
+
+          playGradeSound(passed);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        let msg = "音声を認識できませんでした。もう一度お試しください。";
+        if (event.error === "not-allowed") {
+          msg = "マイクの使用が許可されていません。ブラウザの設定でマイクを許可してください。";
+        } else if (event.error === "no-speech") {
+          msg = "声が聞き取れませんでした。マイクに向かってはっきり話してみてください。";
+        } else if (event.error === "network") {
+          msg = "音声認識の通信エラーが発生しました。ネット接続を確認してください。";
+        }
+        examState.currentAttempt = {
+          passed: false,
+          score: 0,
+          heard: "",
+          tokensHtml: "",
+          error: msg,
+          skipped: false
+        };
+      };
+
+      recognition.onend = () => {
+        if (isExamListening) {
+          isExamListening = false;
+          activeRecognition = null;
+          if (!gotResult && !examState.currentAttempt) {
+            examState.currentAttempt = {
+              passed: false,
+              score: 0,
+              heard: "",
+              tokensHtml: "",
+              error: "音声が認識されませんでした。もう一度お試しください。",
+              skipped: false
+            };
+          }
+          renderExamView();
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        stopRecognition();
+        examState.currentAttempt = {
+          passed: false,
+          score: 0,
+          heard: "",
+          tokensHtml: "",
+          error: "マイクの起動に失敗しました。少し待ってから再度押してください。",
+          skipped: false
+        };
+        renderExamView();
+      }
+    }
+
+    function advanceExamQuestion() {
+      stopRecognition();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const currentItem = examState.queue[examState.currentIndex];
+      const attempt = examState.currentAttempt || {
+        passed: false,
+        score: 0,
+        heard: "",
+        tokensHtml: "",
+        skipped: true
+      };
+
+      examState.results.push({
+        item: currentItem,
+        passed: attempt.passed,
+        score: attempt.score,
+        heard: attempt.heard,
+        tokensHtml: attempt.tokensHtml,
+        error: attempt.error,
+        skipped: !!attempt.skipped
+      });
+
+      if (examState.currentIndex + 1 < examState.queue.length) {
+        examState.currentIndex++;
+        examState.currentAttempt = null;
+        examState.showIdiomHint = false;
+        examState.showParaHint = false;
+        renderExamView();
+      } else {
+        examState.phase = "result";
+        renderExamView();
+      }
+    }
+
+    function renderExamView() {
+      examSetupSectionEl.style.display = examState.phase === "setup" ? "block" : "none";
+      examRunSectionEl.style.display = examState.phase === "running" ? "block" : "none";
+      examResultSectionEl.style.display = examState.phase === "result" ? "block" : "none";
+
+      if (examState.phase === "setup") {
+        updateExamAvailableCount();
+        return;
+      }
+
+      if (examState.phase === "running") {
+        const total = examState.queue.length;
+        const idx = examState.currentIndex;
+        const item = examState.queue[idx];
+        const langInfo = getLangInfo(item.lang);
+        const idiomInfo = analyzeItemIdioms(item);
+        const paraInfo = getParaphraseDisplayInfo(item);
+        const attempt = examState.currentAttempt;
+
+        const clearedSoFar = examState.results.filter(r => r.passed).length + (attempt && attempt.passed ? 1 : 0);
+        const progressPct = Math.round(((idx + (attempt ? 1 : 0)) / total) * 100);
+
+        examProgressTextEl.textContent = `第 ${idx + 1} / ${total} 問`;
+        examClearCountTextEl.textContent = `クリア: ${clearedSoFar}問（80%以上で合格）`;
+        examProgressBarEl.style.width = `${progressPct}%`;
+
+        const tagBadge = item.tag ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>` : "";
+        const statusBadge = item.status === "mastered"
+          ? `<span class="badge-sm status-mastered">覚えた</span>`
+          : `<span class="badge-sm status-review">要復習</span>`;
+
+        // 答えを見ずに使える補助ヒント（イディオムの日本語意味 / 英検3級〜準2級言い換え）
+        let hintButtonsHtml = "";
+        if (!attempt) {
+          if (idiomInfo.list.length > 0) {
+            hintButtonsHtml += `<button type="button" class="btn-sm btn-idiom-btn" id="examIdiomHintBtn">💡 使う慣用表現ヒント</button>`;
+          }
+          if (paraInfo.text && !paraInfo.isSame) {
+            hintButtonsHtml += `<button type="button" class="btn-sm btn-para-panel" id="examParaHintBtn">🔄 やさしい表現ヒント</button>`;
+          }
+        }
+
+        let hintContentHtml = "";
+        if (!attempt && examState.showIdiomHint && idiomInfo.list.length > 0) {
+          const hintLines = idiomInfo.list.map(e =>
+            `<div>・<strong>${escapeHtml(e.base)}</strong>${e.meaning ? `（${escapeHtml(e.meaning)}）` : ""}</div>`
+          ).join("");
+          hintContentHtml += `<div class="exam-hint-box"><strong>💡 慣用表現ヒント:</strong>${hintLines}</div>`;
+        }
+        if (!attempt && examState.showParaHint && paraInfo.text && !paraInfo.isSame) {
+          hintContentHtml += `<div class="paraphrase-box" style="margin-bottom:12px;"><div class="paraphrase-title">🔄 やさしい言い換えヒント（英検3級〜準2級）</div><div class="paraphrase-text">${escapeHtml(paraInfo.text)}</div></div>`;
+        }
+
+        let actionOrGradeHtml = "";
+        if (!attempt) {
+          const micBtnText = isExamListening
+            ? `⏹️ 聞き取り中...（タップで停止）`
+            : `🎤 ${langInfo.label}で発音して回答する`;
+          actionOrGradeHtml = `
+            <div class="exam-speak-area">
+              <button type="button" class="btn-exam-mic ${isExamListening ? "listening" : ""}" id="examSpeakBtn">${micBtnText}</button>
+              <button type="button" class="btn-exam-skip" id="examGiveUpBtn">わからない（答えを見る・不合格扱い）</button>
+            </div>
+          `;
+        } else {
+          const isPass = attempt.passed;
+          const highlightedEnHtml = renderHighlightedEnHtml(item.en, idiomInfo.ranges, highlightIdiomsOptEl.checked);
+          const verdictText = attempt.skipped
+            ? "👀 パス（未回答）"
+            : isPass
+              ? "🎉 CLEAR!（合格）"
+              : "❌ 80%未満（不合格）";
+
+          let detailHtml = "";
+          if (attempt.error) {
+            detailHtml = `<div style="color:var(--red); font-size:0.84rem; margin-bottom:6px;">${escapeHtml(attempt.error)}</div>`;
+          } else if (!attempt.skipped) {
+            detailHtml = `
+              <div class="pron-diff ${langInfo.rtl ? "rtl" : ""}">${attempt.tokensHtml}</div>
+              <div class="pron-heard">あなたの発音認識: ${escapeHtml(attempt.heard || "(なし)")}</div>
+            `;
+          }
+
+          const nextBtnLabel = idx + 1 < total ? "次の問題へ ➔" : "🏆 試験結果を見る";
+
+          actionOrGradeHtml = `
+            <div class="exam-grade-box ${isPass ? "passed" : "failed"}">
+              <div class="exam-verdict-row">
+                <span class="exam-verdict-badge ${isPass ? "passed" : "failed"}">${verdictText}</span>
+                <span class="exam-verdict-score">${attempt.score}%</span>
+              </div>
+              ${detailHtml}
+              <div class="exam-answer-card">
+                <div class="answer-revealed-label">正解の${langInfo.label}</div>
+                <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+                <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
+              </div>
+              <div class="exam-nav-actions">
+                <button type="button" class="btn-exam-retry" id="examRetryBtn">🔄 もう一度発音</button>
+                <button type="button" class="btn-exam-next" id="examNextBtn">${nextBtnLabel}</button>
+              </div>
+            </div>
+          `;
+        }
+
+        examQuestionCardEl.innerHTML = `
+          <div class="exam-q-meta">
+            <span class="badge-sm lang-badge">${langInfo.flag} ${langInfo.label}</span>
+            ${tagBadge}
+            ${statusBadge}
+          </div>
+          <div class="exam-q-prompt-label">次の日本語を「${langInfo.label}」で発音してください</div>
+          <div class="exam-q-jp">${escapeHtml(item.jp)}</div>
+          ${hintButtonsHtml ? `<div class="exam-hint-bar">${hintButtonsHtml}</div>` : ""}
+          ${hintContentHtml}
+          ${actionOrGradeHtml}
+        `;
+
+        const idiomHintBtn = document.getElementById("examIdiomHintBtn");
+        if (idiomHintBtn) {
+          idiomHintBtn.addEventListener("click", () => {
+            examState.showIdiomHint = !examState.showIdiomHint;
+            renderExamView();
+          });
+        }
+
+        const paraHintBtn = document.getElementById("examParaHintBtn");
+        if (paraHintBtn) {
+          paraHintBtn.addEventListener("click", () => {
+            examState.showParaHint = !examState.showParaHint;
+            renderExamView();
+          });
+        }
+
+        const speakBtn = document.getElementById("examSpeakBtn");
+        if (speakBtn) {
+          speakBtn.addEventListener("click", runExamSpeechCheck);
+        }
+
+        const giveUpBtn = document.getElementById("examGiveUpBtn");
+        if (giveUpBtn) {
+          giveUpBtn.addEventListener("click", () => {
+            stopRecognition();
+            examState.currentAttempt = {
+              passed: false,
+              score: 0,
+              heard: "",
+              tokensHtml: "",
+              skipped: true
+            };
+            playGradeSound(false);
+            renderExamView();
+          });
+        }
+
+        const answerSpeakBtn = document.getElementById("examAnswerSpeakBtn");
+        if (answerSpeakBtn) {
+          answerSpeakBtn.addEventListener("click", () => {
+            speak(item.en, item.lang);
+          });
+        }
+
+        const retryBtn = document.getElementById("examRetryBtn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            examState.currentAttempt = null;
+            renderExamView();
+          });
+        }
+
+        const nextBtn = document.getElementById("examNextBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", advanceExamQuestion);
+        }
+
+        return;
+      }
+
+      if (examState.phase === "result") {
+        const results = examState.results;
+        const total = results.length;
+        const passedCount = results.filter(r => r.passed).length;
+        const passRate = total === 0 ? 0 : Math.round((passedCount / total) * 100);
+        const avgScore = total === 0 ? 0 : Math.round(results.reduce((sum, r) => sum + r.score, 0) / total);
+        const failedItems = results.filter(r => !r.passed).map(r => r.item);
+
+        const reviewListHtml = results.map((r, i) => {
+          const langInfo = getLangInfo(r.item.lang);
+          const badge = r.passed
+            ? `<span class="badge-sm status-mastered">✅ CLEAR (${r.score}%)</span>`
+            : `<span class="badge-sm status-review">❌ 不合格 (${r.score}%)</span>`;
+          return `
+            <div class="exam-review-item">
+              <div class="exam-review-top">
+                <span style="font-size:0.78rem; color:var(--sub); font-weight:700;">Q${i + 1} ・ ${langInfo.flag} ${langInfo.label}</span>
+                ${badge}
+              </div>
+              <div style="font-size:0.9rem; font-weight:700;">${escapeHtml(r.item.jp)}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-size:0.9rem; color:#174ea6; font-weight:600;">${escapeHtml(r.item.en)}</span>
+                <button type="button" class="btn-mini exam-res-speak" data-idx="${i}">🔊</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        examResultCardEl.innerHTML = `
+          <div class="exam-result-hero">
+            <div style="font-size:0.85rem; font-weight:700; color:var(--sub);">試験終了！</div>
+            <div class="exam-result-big">${passedCount} / ${total} 問クリア</div>
+            <div class="exam-result-sub">合格率 ${passRate}% ・ 平均一致率 ${avgScore}%</div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            ${failedItems.length > 0 ? `<button type="button" class="btn-exam-retry" id="examRetryFailedBtn">🔥 不合格の${failedItems.length}問だけ再テスト</button>` : ""}
+            <button type="button" class="btn-exam-next" id="examRestartSameBtn">🔁 条件設定に戻る</button>
+          </div>
+
+          <div>${reviewListHtml}</div>
+        `;
+
+        examResultCardEl.querySelectorAll(".exam-res-speak").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const r = results[Number(btn.dataset.idx)];
+            if (r) speak(r.item.en, r.item.lang);
+          });
+        });
+
+        const retryFailedBtn = document.getElementById("examRetryFailedBtn");
+        if (retryFailedBtn) {
+          retryFailedBtn.addEventListener("click", () => {
+            startExamWithQueue(failedItems);
+          });
+        }
+
+        document.getElementById("examRestartSameBtn").addEventListener("click", () => {
+          examState.phase = "setup";
+          populateExamSetupSelectors();
+          renderExamView();
+        });
+      }
+    }
+
+    // 試験モード開閉・設定イベント
+    document.getElementById("openExamModeBtn").addEventListener("click", openExamMode);
+    document.getElementById("closeExamModeBtn").addEventListener("click", closeExamMode);
+
+    examLangSelectEl.addEventListener("change", () => {
+      const selectedLang = examLangSelectEl.value;
+      const langFiltered = selectedLang === "ALL" ? items : items.filter(i => i.lang === selectedLang);
+      const tags = [...new Set(langFiltered.map(i => (i.tag || "").trim()).filter(Boolean))];
+      const hasUntagged = langFiltered.some(i => !(i.tag || "").trim());
+
+      examTagSelectEl.innerHTML = `<option value="ALL">すべてのカテゴリー（タグ）</option>`;
+      tags.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = `# ${t}`;
+        examTagSelectEl.appendChild(opt);
+      });
+      if (hasUntagged) {
+        const opt = document.createElement("option");
+        opt.value = "__UNTAGGED__";
+        opt.textContent = "タグなし";
+        examTagSelectEl.appendChild(opt);
+      }
+      updateExamAvailableCount();
+    });
+
+    examTagSelectEl.addEventListener("change", updateExamAvailableCount);
+    examStatusSelectEl.addEventListener("change", updateExamAvailableCount);
+    startExamBtnEl.addEventListener("click", () => startExamWithQueue(null));
+
+    // デフォルト表示（日本語スタート / 外国語スタート）切替
+    document.querySelectorAll(".side-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextSide = btn.dataset.side;
+        if (nextSide === defaultSide) return;
+        stopRecognition();
+        defaultSide = nextSide;
+        saveDefaultSide(defaultSide);
+        editingIdiomIds.clear();
+        openParaphraseIds.clear();
+        editingParaphraseIds.clear();
+        items.forEach(i => i.revealed = false);
+        saveItems();
+        render();
+      });
+    });
 
     highlightIdiomsOptEl.addEventListener("change", () => {
       render();
@@ -3173,7 +4378,7 @@
       const customIdioms = parseIdiomInputString(singleIdiomInput.value);
 
       if (!jp || !en) {
-        alert("外国語と日本語の両方を入力してください。");
+        alert("日本語と外国語の両方を入力してください。");
         return;
       }
 
@@ -3210,7 +4415,7 @@
       currentLang = lang;
       if (tag) currentTag = tag;
       render();
-      singleEnInput.focus();
+      singleJpInput.focus();
     });
 
     // バックアップ保存
