@@ -389,6 +389,14 @@
       font-weight: 700;
     }
 
+    .btn.sort-active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      font-weight: 700;
+    }
+    .btn.sort-active:hover { background: #1557b0; }
+
     .btn-restore-active {
       background: var(--blue-light);
       color: var(--blue);
@@ -417,6 +425,26 @@
       cursor: pointer;
     }
 
+    /* 並べ替えモード案内バー */
+    .sort-banner {
+      display: none;
+      background: var(--blue-light);
+      color: #174ea6;
+      border: 1px solid #aecbfa;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sort-banner.show {
+      display: flex;
+    }
+
     /* チェックリスト */
     .list {
       background: var(--card);
@@ -429,17 +457,91 @@
     .item {
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
+      background: var(--card);
       transition: background 0.15s;
     }
 
     .item:last-child { border-bottom: none; }
     .item.revealed { background: var(--checked-bg); }
 
+    .item.dragging {
+      background: var(--blue-light);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.22);
+      position: relative;
+      z-index: 10;
+      opacity: 0.95;
+    }
+
     .item-main {
       display: flex;
       align-items: flex-start;
       gap: 12px;
       cursor: pointer;
+    }
+
+    .item.sort-mode .item-main {
+      align-items: center;
+      cursor: default;
+    }
+
+    /* ドラッグハンドル & 上下並べ替えボタン */
+    .drag-handle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 36px;
+      color: var(--sub);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      flex-shrink: 0;
+      border-radius: 6px;
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .sort-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-sort {
+      width: 32px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: #f8f9fa;
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .btn-sort:hover:not(:disabled) {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .btn-sort:disabled {
+      opacity: 0.3;
+      cursor: default;
     }
 
     .item-checkbox {
@@ -762,7 +864,7 @@
       <!-- バックアップ管理パネル -->
       <div class="panel-area" id="backupArea">
         <div class="hint">
-          登録したフレーズ・言語・タグ・学習状況をファイル（JSON）として保存・復元できます。
+          登録したフレーズ・言語・タグ・学習状況・並び順をファイル（JSON）として保存・復元できます。
         </div>
         <div class="backup-actions">
           <button class="btn btn-primary" id="exportBtn">📥 バックアップを保存</button>
@@ -786,10 +888,17 @@
         <button class="btn" data-filter="mastered">覚えた</button>
       </div>
       <div class="actions">
+        <button class="btn" id="sortModeBtn">🔃 並べ替え</button>
         <button class="btn" id="shuffleBtn">🔀 シャッフル</button>
         <button class="btn" id="restoreOrderBtn" disabled>↩️ 元の順</button>
         <button class="btn" id="resetChecksBtn">チェック全解除</button>
       </div>
+    </div>
+
+    <!-- 並べ替えモード案内バー -->
+    <div class="sort-banner" id="sortBanner">
+      <span>左の「≡」をドラッグ、または「▲▼」で順番を変更（自動保存）</span>
+      <button type="button" class="btn-sm" id="finishSortBtn" style="font-weight:700; color:var(--blue);">完了</button>
     </div>
 
     <!-- リスト本体 -->
@@ -849,6 +958,7 @@
     let currentTag = "ALL";
     let currentFilter = "all";
     let shuffledIds = null;
+    let isSortMode = false;
 
     // 発音判定の状態管理（セッション内保持）
     const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -873,6 +983,8 @@
     const tagSuggestionsEl = document.getElementById("tagSuggestions");
     const langFilterBarEl = document.getElementById("langFilterBar");
     const tagFilterBarEl = document.getElementById("tagFilterBar");
+    const sortModeBtn = document.getElementById("sortModeBtn");
+    const sortBannerEl = document.getElementById("sortBanner");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const restoreOrderBtn = document.getElementById("restoreOrderBtn");
 
@@ -960,7 +1072,6 @@
         return { score, tokensHtml: htmlParts.join(""), level };
       }
 
-      // 単語ベース判定（英語・欧州言語・韓国語・アラビア語など）
       const rawTargetWords = targetText.trim().split(/\s+/).filter(Boolean);
       const spokenNormWords = spokenText
         .trim()
@@ -968,7 +1079,6 @@
         .map(normalizeToken)
         .filter(Boolean);
 
-      // 縮約形などの軽い揺れを許容するため、アポストロフィ無し版も照合用に用意
       const spokenPool = spokenNormWords.map(w => ({ raw: w, plain: w.replace(/'/g, "") }));
 
       let totalScoredWords = 0;
@@ -1009,14 +1119,12 @@
         return;
       }
 
-      // すでに同じフレーズで録音中なら停止
       if (listeningItemId === item.id) {
         stopRecognition();
         render();
         return;
       }
 
-      // 別の録音や音声再生があれば止める
       stopRecognition();
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -1040,7 +1148,6 @@
         let bestEval = null;
         let bestHeard = "";
 
-        // 複数候補（maxAlternatives）から最もスコアが高いものを採用
         for (let i = 0; i < resultList.length; i++) {
           const transcript = resultList[i].transcript || "";
           const ev = evaluatePronunciation(item.en, transcript, item.lang);
@@ -1096,11 +1203,104 @@
       }
     }
 
+    // --- カスタム並べ替えロジック ---
+    function moveVisibleItem(filteredList, visibleIndex, direction) {
+      const targetVisibleIndex = visibleIndex + direction;
+      if (targetVisibleIndex < 0 || targetVisibleIndex >= filteredList.length) return;
+
+      const itemA = filteredList[visibleIndex];
+      const itemB = filteredList[targetVisibleIndex];
+
+      const idxA = items.findIndex(i => i.id === itemA.id);
+      const idxB = items.findIndex(i => i.id === itemB.id);
+      if (idxA === -1 || idxB === -1) return;
+
+      [items[idxA], items[idxB]] = [items[idxB], items[idxA]];
+      saveItems();
+      render();
+    }
+
+    function commitDomOrderToItems(originalFilteredList) {
+      const domIds = Array.from(listEl.querySelectorAll(".item[data-id]")).map(el => el.dataset.id);
+      if (domIds.length !== originalFilteredList.length) return;
+
+      const isChanged = domIds.some((id, idx) => id !== originalFilteredList[idx].id);
+      if (!isChanged) return;
+
+      const itemMap = new Map(items.map(i => [i.id, i]));
+      const visibleIdSet = new Set(domIds);
+      const visibleIndicesInItems = [];
+
+      items.forEach((item, idx) => {
+        if (visibleIdSet.has(item.id)) {
+          visibleIndicesInItems.push(idx);
+        }
+      });
+
+      if (visibleIndicesInItems.length !== domIds.length) return;
+
+      domIds.forEach((id, i) => {
+        const targetPos = visibleIndicesInItems[i];
+        items[targetPos] = itemMap.get(id);
+      });
+
+      saveItems();
+    }
+
+    function attachDragHandlers(handleEl, itemEl, originalFilteredList) {
+      handleEl.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        handleEl.setPointerCapture(e.pointerId);
+        itemEl.classList.add("dragging");
+
+        const onPointerMove = (moveEvent) => {
+          const clientY = moveEvent.clientY;
+          const siblings = Array.from(listEl.querySelectorAll(".item[data-id]")).filter(el => el !== itemEl);
+
+          for (const sib of siblings) {
+            const rect = sib.getBoundingClientRect();
+            const midY = rect.top + rect.height / 2;
+            const currentAll = Array.from(listEl.querySelectorAll(".item[data-id]"));
+            const myIdx = currentAll.indexOf(itemEl);
+            const sibIdx = currentAll.indexOf(sib);
+
+            if (myIdx < sibIdx && clientY > midY) {
+              listEl.insertBefore(itemEl, sib.nextSibling);
+              break;
+            } else if (myIdx > sibIdx && clientY < midY) {
+              listEl.insertBefore(itemEl, sib);
+              break;
+            }
+          }
+        };
+
+        const onPointerUp = () => {
+          itemEl.classList.remove("dragging");
+          handleEl.removeEventListener("pointermove", onPointerMove);
+          handleEl.removeEventListener("pointerup", onPointerUp);
+          handleEl.removeEventListener("pointercancel", onPointerUp);
+          commitDomOrderToItems(originalFilteredList);
+          render();
+        };
+
+        handleEl.addEventListener("pointermove", onPointerMove);
+        handleEl.addEventListener("pointerup", onPointerUp);
+        handleEl.addEventListener("pointercancel", onPointerUp);
+      });
+    }
+
     function updateOrderButtons() {
       const isShuffled = Array.isArray(shuffledIds);
       shuffleBtn.classList.toggle("active", isShuffled);
       restoreOrderBtn.disabled = !isShuffled;
       restoreOrderBtn.classList.toggle("btn-restore-active", isShuffled);
+
+      sortModeBtn.classList.toggle("sort-active", isSortMode);
+      sortModeBtn.textContent = isSortMode ? "✓ 並べ替え完了" : "🔃 並べ替え";
+      sortBannerEl.classList.toggle("show", isSortMode);
     }
 
     function getOrderedItems() {
@@ -1365,9 +1565,11 @@
       }
 
       listEl.innerHTML = "";
-      filtered.forEach(item => {
+      filtered.forEach((item, visibleIndex) => {
         const div = document.createElement("div");
-        div.className = `item ${item.revealed ? "revealed" : ""}`;
+        const showRevealed = !isSortMode && item.revealed;
+        div.className = `item ${showRevealed ? "revealed" : ""} ${isSortMode ? "sort-mode" : ""}`;
+        div.dataset.id = item.id;
 
         const langInfo = getLangInfo(item.lang);
         const statusBadge = item.status === "mastered"
@@ -1382,6 +1584,38 @@
         if (typeof item.bestScore === "number") {
           const scClass = item.bestScore >= 80 ? "score-high" : item.bestScore >= 50 ? "score-mid" : "score-low";
           scoreBadge = `<span class="badge-sm score-badge ${scClass}">🎤 最高${item.bestScore}%</span>`;
+        }
+
+        if (isSortMode) {
+          div.innerHTML = `
+            <div class="item-main">
+              <div class="drag-handle" title="ドラッグして移動">≡</div>
+              <div class="item-content">
+                <div class="jp-text">${escapeHtml(item.jp)}</div>
+                <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}</div>
+              </div>
+              <div class="sort-btns">
+                <button type="button" class="btn-sort btn-sort-up" title="1つ上へ" ${visibleIndex === 0 ? "disabled" : ""}>▲</button>
+                <button type="button" class="btn-sort btn-sort-down" title="1つ下へ" ${visibleIndex === filtered.length - 1 ? "disabled" : ""}>▼</button>
+              </div>
+            </div>
+          `;
+
+          const handleEl = div.querySelector(".drag-handle");
+          attachDragHandlers(handleEl, div, filtered);
+
+          div.querySelector(".btn-sort-up").addEventListener("click", (e) => {
+            e.stopPropagation();
+            moveVisibleItem(filtered, visibleIndex, -1);
+          });
+
+          div.querySelector(".btn-sort-down").addEventListener("click", (e) => {
+            e.stopPropagation();
+            moveVisibleItem(filtered, visibleIndex, 1);
+          });
+
+          listEl.appendChild(div);
+          return;
         }
 
         const langOptionsHtml = LANGUAGES.map(l =>
@@ -1685,6 +1919,7 @@
             stopRecognition();
             items = validItems;
             shuffledIds = null;
+            isSortMode = false;
             currentLang = "ALL";
             currentTag = "ALL";
             saveItems();
@@ -1711,8 +1946,26 @@
       });
     });
 
+    // 並べ替えモード切替
+    sortModeBtn.addEventListener("click", () => {
+      if (!isSortMode) {
+        stopRecognition();
+        shuffledIds = null; // カスタム順を直接編集するためシャッフル解除
+        isSortMode = true;
+      } else {
+        isSortMode = false;
+      }
+      render();
+    });
+
+    document.getElementById("finishSortBtn").addEventListener("click", () => {
+      isSortMode = false;
+      render();
+    });
+
     // シャッフル（元の順番を壊さず表示順のみランダム化）
     shuffleBtn.addEventListener("click", () => {
+      isSortMode = false;
       const ids = items.map(i => i.id);
       for (let i = ids.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
