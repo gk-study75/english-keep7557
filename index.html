@@ -216,7 +216,7 @@
     /* 折りたたみメニュー */
     .tool-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -228,8 +228,11 @@
       color: var(--blue);
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 0;
-      font-size: 0.9rem;
+      padding: 4px 2px;
+      font-size: 0.88rem;
+    }
+    .toggle-link:hover {
+      text-decoration: underline;
     }
 
     .panel-area {
@@ -315,6 +318,25 @@
       padding: 3px 9px;
       font-size: 0.75rem;
       cursor: pointer;
+    }
+    .tag-suggest-btn:hover {
+      background: #d2e3fc;
+    }
+
+    /* タグ一括変更プレビュー */
+    .rename-summary-box {
+      background: var(--blue-light);
+      color: #174ea6;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 8px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* 一括登録オプション */
@@ -496,7 +518,7 @@
       color: #fff;
       border-color: var(--blue);
     }
-    .btn-primary:hover { background: #1557b0; }
+    .btn-primary:hover:not(:disabled) { background: #1557b0; }
 
     .btn-paste {
       background: var(--blue-light);
@@ -1556,10 +1578,11 @@
         </div>
       </div>
 
-      <!-- 登録 ＆ バックアップ管理 -->
+      <!-- 登録 ＆ タグ一括変更 ＆ バックアップ管理 -->
       <div class="card">
         <div class="tool-row">
           <button class="toggle-link" id="toggleImportBtn">＋ フレーズを追加</button>
+          <button class="toggle-link" id="toggleTagManageBtn">🏷️ タグ一括変更</button>
           <button class="toggle-link" id="toggleBackupBtn">💾 バックアップ・復元</button>
         </div>
 
@@ -1624,6 +1647,33 @@
             </div>
             <button class="btn btn-primary" id="addSingleBtn">1件追加する</button>
           </div>
+        </div>
+
+        <!-- 🏷️ タグ一括変更パネル -->
+        <div class="panel-area" id="tagManageArea">
+          <div class="hint" style="margin-top:0;">
+            同じタグが付いたフレーズのタグ名をまとめて変更・統合・解除できます。
+          </div>
+          <div class="form-grid">
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkRenameLangSelect">対象言語</label>
+              <select id="bulkRenameLangSelect" class="select-input"></select>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkRenameFromSelect">変更元のタグ</label>
+              <select id="bulkRenameFromSelect" class="select-input"></select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="bulkRenameToInput">変更後のタグ名（既存タグ名を入れると統合、空欄でタグ一括解除）</label>
+            <input type="text" id="bulkRenameToInput" class="text-input" placeholder="新しいタグ名を入力" />
+          </div>
+          <div class="tag-suggestions" id="bulkRenameSuggestions"></div>
+          <div class="rename-summary-box" id="bulkRenameSummary">
+            <span>対象フレーズ数</span>
+            <span id="bulkRenameCountText">0件</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="executeBulkRenameBtn">まとめて変更する</button>
         </div>
 
         <!-- バックアップ管理パネル -->
@@ -2461,8 +2511,8 @@
       phase: "setup", // "setup" | "running" | "result"
       queue: [],
       currentIndex: 0,
-      results: [], // [{ item, passed, score, heard, tokensHtml, error, skipped }]
-      currentAttempt: null, // { passed, score, heard, tokensHtml, error, skipped }
+      results: [],
+      currentAttempt: null,
       showIdiomHint: false,
       showParaHint: false
     };
@@ -2472,6 +2522,7 @@
     const listEl = document.getElementById("phraseList");
     const highlightIdiomsOptEl = document.getElementById("highlightIdiomsOpt");
     const importArea = document.getElementById("importArea");
+    const tagManageArea = document.getElementById("tagManageArea");
     const backupArea = document.getElementById("backupArea");
     const bulkInput = document.getElementById("bulkInput");
     const bulkLangSelect = document.getElementById("bulkLangSelect");
@@ -2492,6 +2543,14 @@
     const sortBannerEl = document.getElementById("sortBanner");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const restoreOrderBtn = document.getElementById("restoreOrderBtn");
+
+    // タグ一括変更要素
+    const bulkRenameLangSelectEl = document.getElementById("bulkRenameLangSelect");
+    const bulkRenameFromSelectEl = document.getElementById("bulkRenameFromSelect");
+    const bulkRenameToInputEl = document.getElementById("bulkRenameToInput");
+    const bulkRenameSuggestionsEl = document.getElementById("bulkRenameSuggestions");
+    const bulkRenameCountTextEl = document.getElementById("bulkRenameCountText");
+    const executeBulkRenameBtnEl = document.getElementById("executeBulkRenameBtn");
 
     const progressLabelEl = document.getElementById("progressLabel");
     const progressPercentEl = document.getElementById("progressPercent");
@@ -2561,7 +2620,6 @@
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
         if (isPass) {
-          // 80%以上クリア：明るい上昇チャイム (C5 - E5 - G5 - C6)
           const notes = [523.25, 659.25, 783.99, 1046.5];
           notes.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
@@ -2577,7 +2635,6 @@
             osc.stop(now + idx * 0.08 + 0.36);
           });
         } else {
-          // 80%未満：控えめなリトライ促し音
           const notes = [330, 261.63];
           notes.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
@@ -3083,6 +3140,108 @@
       });
     }
 
+    // --- 🏷️ タグ一括変更パネルのUI更新＆実行ロジック ---
+    function getBulkRenameMatchingItems() {
+      const langVal = bulkRenameLangSelectEl.value || "ALL";
+      const fromVal = bulkRenameFromSelectEl.value;
+      if (!fromVal) return [];
+      return items.filter(item => {
+        if (langVal !== "ALL" && item.lang !== langVal) return false;
+        const t = (item.tag || "").trim();
+        if (fromVal === "__UNTAGGED__") return t === "";
+        return t === fromVal;
+      });
+    }
+
+    function updateBulkRenameCountAndSuggestions() {
+      const langVal = bulkRenameLangSelectEl.value || "ALL";
+      const fromVal = bulkRenameFromSelectEl.value;
+      const matches = getBulkRenameMatchingItems();
+      bulkRenameCountTextEl.textContent = `${matches.length}件`;
+      executeBulkRenameBtnEl.disabled = matches.length === 0 || !fromVal;
+
+      const scopedItems = langVal === "ALL" ? items : items.filter(i => i.lang === langVal);
+      const otherTags = [...new Set(scopedItems.map(i => (i.tag || "").trim()).filter(t => t && t !== fromVal))];
+
+      bulkRenameSuggestionsEl.innerHTML = "";
+      otherTags.forEach(tag => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-suggest-btn";
+        btn.textContent = `→ # ${tag} に統合`;
+        btn.addEventListener("click", () => {
+          bulkRenameToInputEl.value = tag;
+        });
+        bulkRenameSuggestionsEl.appendChild(btn);
+      });
+    }
+
+    function populateBulkRenameControls(preferSyncWithFilter = false) {
+      const prevLang = preferSyncWithFilter && currentLang !== "ALL"
+        ? currentLang
+        : (bulkRenameLangSelectEl.value || "ALL");
+
+      const usedLangCodes = [...new Set(items.map(i => i.lang))];
+      bulkRenameLangSelectEl.innerHTML = `<option value="ALL">🌐 すべての言語</option>`;
+      LANGUAGES.filter(l => usedLangCodes.includes(l.code)).forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l.code;
+        opt.textContent = `${l.flag} ${l.label}`;
+        bulkRenameLangSelectEl.appendChild(opt);
+      });
+      if ([...bulkRenameLangSelectEl.options].some(o => o.value === prevLang)) {
+        bulkRenameLangSelectEl.value = prevLang;
+      }
+
+      const activeLang = bulkRenameLangSelectEl.value;
+      const scopedItems = activeLang === "ALL" ? items : items.filter(i => i.lang === activeLang);
+
+      const tagCounts = new Map();
+      let untaggedCount = 0;
+      scopedItems.forEach(i => {
+        const t = (i.tag || "").trim();
+        if (t) {
+          tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+        } else {
+          untaggedCount++;
+        }
+      });
+
+      const prevFrom = preferSyncWithFilter && currentTag !== "ALL"
+        ? currentTag
+        : bulkRenameFromSelectEl.value;
+
+      bulkRenameFromSelectEl.innerHTML = "";
+      tagCounts.forEach((count, tag) => {
+        const opt = document.createElement("option");
+        opt.value = tag;
+        opt.textContent = `# ${tag}（${count}件）`;
+        bulkRenameFromSelectEl.appendChild(opt);
+      });
+      if (untaggedCount > 0) {
+        const opt = document.createElement("option");
+        opt.value = "__UNTAGGED__";
+        opt.textContent = `タグなし（${untaggedCount}件）`;
+        bulkRenameFromSelectEl.appendChild(opt);
+      }
+
+      if (bulkRenameFromSelectEl.options.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "対象のフレーズがありません";
+        bulkRenameFromSelectEl.appendChild(opt);
+      } else if ([...bulkRenameFromSelectEl.options].some(o => o.value === prevFrom)) {
+        bulkRenameFromSelectEl.value = prevFrom;
+      }
+
+      if (preferSyncWithFilter) {
+        const selectedFrom = bulkRenameFromSelectEl.value;
+        bulkRenameToInputEl.value = selectedFrom && selectedFrom !== "__UNTAGGED__" ? selectedFrom : "";
+      }
+
+      updateBulkRenameCountAndSuggestions();
+    }
+
     function updateProgress(scopedItems) {
       const total = scopedItems.length;
       const mastered = scopedItems.filter(i => i.status === "mastered").length;
@@ -3263,6 +3422,7 @@
       const orderedItems = getOrderedItems();
       const langScoped = orderedItems.filter(matchesCurrentLang);
       renderTagControls(langScoped);
+      populateBulkRenameControls(false);
 
       const scoped = langScoped.filter(matchesCurrentTag);
       updateProgress(scoped);
@@ -3883,7 +4043,6 @@
             skipped: false
           };
 
-          // 最高スコア更新＆クリア時の自動「覚えた」反映
           let changed = false;
           if (currentItem.bestScore === null || currentItem.bestScore === undefined || bestEval.score > currentItem.bestScore) {
             currentItem.bestScore = bestEval.score;
@@ -4018,7 +4177,6 @@
           ? `<span class="badge-sm status-mastered">覚えた</span>`
           : `<span class="badge-sm status-review">要復習</span>`;
 
-        // 答えを見ずに使える補助ヒント（イディオムの日本語意味 / 英検3級〜準2級言い換え）
         let hintButtonsHtml = "";
         if (!attempt) {
           if (idiomInfo.list.length > 0) {
@@ -4281,15 +4439,82 @@
       render();
     });
 
-    // パネル開閉
+    // パネル開閉（3パネル排他制御）
     document.getElementById("toggleImportBtn").addEventListener("click", () => {
       importArea.classList.toggle("open");
+      tagManageArea.classList.remove("open");
       backupArea.classList.remove("open");
+    });
+
+    document.getElementById("toggleTagManageBtn").addEventListener("click", () => {
+      const willOpen = !tagManageArea.classList.contains("open");
+      tagManageArea.classList.toggle("open");
+      importArea.classList.remove("open");
+      backupArea.classList.remove("open");
+      if (willOpen) {
+        populateBulkRenameControls(true);
+      }
     });
 
     document.getElementById("toggleBackupBtn").addEventListener("click", () => {
       backupArea.classList.toggle("open");
       importArea.classList.remove("open");
+      tagManageArea.classList.remove("open");
+    });
+
+    // タグ一括変更イベント
+    bulkRenameLangSelectEl.addEventListener("change", () => {
+      populateBulkRenameControls(false);
+    });
+
+    bulkRenameFromSelectEl.addEventListener("change", () => {
+      const val = bulkRenameFromSelectEl.value;
+      bulkRenameToInputEl.value = val && val !== "__UNTAGGED__" ? val : "";
+      updateBulkRenameCountAndSuggestions();
+    });
+
+    executeBulkRenameBtnEl.addEventListener("click", () => {
+      const fromVal = bulkRenameFromSelectEl.value;
+      if (!fromVal) return;
+
+      const newTag = bulkRenameToInputEl.value.trim();
+      const targets = getBulkRenameMatchingItems();
+      if (targets.length === 0) {
+        alert("対象のフレーズが見つかりません。");
+        return;
+      }
+
+      if (fromVal === "__UNTAGGED__" && newTag === "") {
+        alert("すでに「タグなし」の状態です。新しいタグ名を入力してください。");
+        return;
+      }
+
+      if (fromVal === newTag) {
+        alert("変更前と変更後のタグ名が同じです。新しいタグ名を入力してください。");
+        return;
+      }
+
+      const fromLabel = fromVal === "__UNTAGGED__" ? "タグなし" : `# ${fromVal}`;
+      const toLabel = newTag === "" ? "タグなし（タグ解除）" : `# ${newTag}`;
+      const langVal = bulkRenameLangSelectEl.value;
+      const langScopeLabel = langVal === "ALL" ? "全言語" : getLangInfo(langVal).label;
+
+      if (!confirm(`【${langScopeLabel}】の ${targets.length}件のフレーズを\n「${fromLabel}」 → 「${toLabel}」\nに一括変更しますか？`)) {
+        return;
+      }
+
+      targets.forEach(item => {
+        item.tag = newTag;
+      });
+
+      if (currentTag === fromVal) {
+        currentTag = newTag === "" ? "ALL" : newTag;
+      }
+
+      saveItems();
+      bulkRenameToInputEl.value = "";
+      render();
+      alert(`${targets.length}件のタグを変更しました！`);
     });
 
     // 一括 / 1件モード切替
