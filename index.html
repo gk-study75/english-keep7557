@@ -18,9 +18,10 @@
       --purple-light: #f3e8fd;
       --green: #1e8e3e;
       --green-light: #e6f4ea;
-      --pink: #e91e63;
-      --pink-light: #fce4ec;
+      --orange: #e37400;
+      --orange-light: #fef3e0;
       --red: #d93025;
+      --red-light: #fce8e6;
       --checked-bg: #fef7e0;
     }
 
@@ -73,249 +74,6 @@
       padding: 14px;
       margin-bottom: 12px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    }
-
-    /* キャラ応援カード */
-    .char-card {
-      background: linear-gradient(135deg, #ffffff 0%, #fff8fb 100%);
-      border-color: #f8bbd0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .char-layout {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .char-avatar-wrap {
-      position: relative;
-      width: 88px;
-      height: 88px;
-      flex-shrink: 0;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .char-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #f48fb1;
-      background: #fce4ec;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.6rem;
-      box-shadow: 0 4px 10px rgba(233, 30, 99, 0.16);
-      animation: charBreathe 3.2s ease-in-out infinite;
-      transform-origin: bottom center;
-    }
-
-    .char-avatar.anim-jump {
-      animation: charJump 0.55s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
-    }
-
-    .char-avatar.anim-nod {
-      animation: charNod 0.5s ease-in-out !important;
-    }
-
-    .char-avatar.anim-squish {
-      animation: charSquish 0.45s ease !important;
-    }
-
-    @keyframes charBreathe {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.02); }
-    }
-
-    @keyframes charJump {
-      0% { transform: translateY(0) scale(1, 1); }
-      20% { transform: translateY(3px) scale(1.08, 0.92); }
-      50% { transform: translateY(-16px) scale(0.95, 1.06); }
-      75% { transform: translateY(2px) scale(1.04, 0.96); }
-      100% { transform: translateY(0) scale(1, 1); }
-    }
-
-    @keyframes charNod {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      30% { transform: rotate(-6deg) translateY(3px); }
-      65% { transform: rotate(5deg) translateY(-1px); }
-    }
-
-    @keyframes charSquish {
-      0% { transform: scale(1, 1); }
-      30% { transform: scale(1.14, 0.86); }
-      60% { transform: scale(0.92, 1.08); }
-      100% { transform: scale(1, 1); }
-    }
-
-    .sparkle {
-      position: absolute;
-      pointer-events: none;
-      font-size: 1.1rem;
-      animation: sparkleFloat 0.85s ease-out forwards;
-      z-index: 5;
-    }
-
-    @keyframes sparkleFloat {
-      0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
-      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25); }
-    }
-
-    .char-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .char-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 6px;
-    }
-
-    .char-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .char-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--pink);
-    }
-
-    .combo-badge {
-      display: none;
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #ff9800, #e91e63);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      animation: comboPop 0.3s ease;
-    }
-
-    .combo-badge.show { display: inline-block; }
-
-    @keyframes comboPop {
-      0% { transform: scale(0.6); }
-      70% { transform: scale(1.15); }
-      100% { transform: scale(1); }
-    }
-
-    .char-config-btn {
-      background: none;
-      border: 1px solid #f48fb1;
-      color: var(--pink);
-      border-radius: 12px;
-      padding: 2px 8px;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    .char-bubble {
-      position: relative;
-      background: #fff;
-      border: 1px solid #f8bbd0;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    }
-
-    .char-bubble::before {
-      content: "";
-      position: absolute;
-      left: -7px;
-      top: 16px;
-      width: 10px;
-      height: 10px;
-      background: #fff;
-      border-left: 1px solid #f8bbd0;
-      border-bottom: 1px solid #f8bbd0;
-      transform: rotate(45deg);
-    }
-
-    /* キャラ設定パネル */
-    .char-settings {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #f48fb1;
-    }
-
-    .char-settings.open { display: block; }
-
-    .img-slots {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 8px 0;
-    }
-
-    .img-slot {
-      border: 1px dashed #f48fb1;
-      border-radius: 8px;
-      padding: 8px 6px;
-      text-align: center;
-      background: #fff;
-    }
-
-    .img-slot-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--sub);
-      margin-bottom: 4px;
-    }
-
-    .img-slot-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fce4ec;
-      margin: 0 auto 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .img-slot-btn {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #f8f9fa;
-      cursor: pointer;
-    }
-
-    /* 紙吹雪 */
-    .confetti-piece {
-      position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 14px;
-      z-index: 9999;
-      pointer-events: none;
-      border-radius: 2px;
-      animation: confettiFall var(--dur) linear forwards;
-    }
-
-    @keyframes confettiFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
 
     /* 習熟度ダッシュボード */
@@ -715,7 +473,7 @@
     }
 
     .status-review {
-      background: #fce8e6;
+      background: var(--red-light);
       color: var(--red);
     }
 
@@ -734,6 +492,13 @@
       background: var(--blue-light);
       color: var(--blue);
     }
+
+    .score-badge {
+      font-weight: 700;
+    }
+    .score-high { background: var(--green-light); color: var(--green); }
+    .score-mid { background: var(--orange-light); color: var(--orange); }
+    .score-low { background: var(--red-light); color: var(--red); }
 
     /* トグル表示される外国語エリア */
     .en-panel {
@@ -776,11 +541,29 @@
       cursor: pointer;
     }
 
+    .btn-mic {
+      color: #c5221f;
+      border-color: #f28b82;
+      font-weight: 600;
+    }
+    .btn-mic:hover { background: var(--red-light); }
+    .btn-mic.listening {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      animation: micPulse 1.1s infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 48, 37, 0); }
+    }
+
     .btn-again {
       color: var(--red);
       border-color: #f28b82;
     }
-    .btn-again:hover { background: #fce8e6; }
+    .btn-again:hover { background: var(--red-light); }
 
     .btn-ok {
       color: var(--green);
@@ -814,6 +597,73 @@
     }
     .btn-del:hover { color: var(--red); }
 
+    /* 発音判定結果パネル */
+    .pron-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .pron-result.high { border-left: 4px solid var(--green); }
+    .pron-result.mid { border-left: 4px solid var(--orange); }
+    .pron-result.low { border-left: 4px solid var(--red); }
+    .pron-result.listening-box {
+      border-left: 4px solid var(--red);
+      background: #fff8f8;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .pron-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pron-score {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .pron-result.high .pron-score { color: var(--green); }
+    .pron-result.mid .pron-score { color: var(--orange); }
+    .pron-result.low .pron-score { color: var(--red); }
+
+    .pron-diff {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .pron-diff.rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .word-ok {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .word-ng {
+      color: var(--red);
+      background: var(--red-light);
+      padding: 0 3px;
+      border-radius: 4px;
+      text-decoration: underline wavy var(--red);
+    }
+
+    .pron-heard {
+      font-size: 0.78rem;
+      color: var(--sub);
+    }
+
     .empty {
       text-align: center;
       color: var(--sub);
@@ -830,70 +680,6 @@
         <input type="checkbox" id="autoSpeak" checked /> チェック時に音声再生
       </label>
     </header>
-
-    <!-- キャラ応援カード -->
-    <div class="card char-card">
-      <div class="char-layout">
-        <div class="char-avatar-wrap" id="charAvatarWrap" title="タップで応援！">
-          <div class="char-avatar" id="charAvatar">✨</div>
-        </div>
-        <div class="char-body">
-          <div class="char-header">
-            <div class="char-name-wrap">
-              <span class="char-name" id="charNameDisplay">応援パートナー</span>
-              <span class="combo-badge" id="comboBadge">🔥 0連続</span>
-            </div>
-            <button type="button" class="char-config-btn" id="toggleCharConfigBtn">⚙️ キャラ設定</button>
-          </div>
-          <div class="char-bubble" id="charMessage">今日も一緒に頑張ろうね！画像を設定すると私が応援するよ♪</div>
-        </div>
-      </div>
-
-      <!-- キャラ設定パネル -->
-      <div class="char-settings" id="charSettings">
-        <div class="form-grid">
-          <div class="field-group" style="margin-bottom:0;">
-            <label for="charNameInput">キャラの名前</label>
-            <input type="text" id="charNameInput" class="text-input" placeholder="例：ミナ、応援パートナー" />
-          </div>
-          <div class="field-group" style="margin-bottom:0;">
-            <label for="charPersonaSelect">性格・口調</label>
-            <select id="charPersonaSelect" class="select-input">
-              <option value="gentle">🌸 優しいお姉さん系</option>
-              <option value="energetic">⚡ 元気な後輩系</option>
-              <option value="tsundere">💢 ちょっとツンデレ系</option>
-              <option value="cool">❄️ クールだけど褒める系</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="hint" style="margin-bottom:4px;">
-          キャラ画像をスマホから選択できます（「通常」1枚だけでもOK！表情差分を入れると反応で切り替わります）
-        </div>
-        <div class="img-slots">
-          <div class="img-slot">
-            <div class="img-slot-label">通常（必須）</div>
-            <div class="img-slot-thumb" id="thumbNormal">😊</div>
-            <button type="button" class="img-slot-btn" data-slot="normal">画像を選ぶ</button>
-          </div>
-          <div class="img-slot">
-            <div class="img-slot-label">喜び（任意）</div>
-            <div class="img-slot-thumb" id="thumbHappy">😆</div>
-            <button type="button" class="img-slot-btn" data-slot="happy">画像を選ぶ</button>
-          </div>
-          <div class="img-slot">
-            <div class="img-slot-label">応援（任意）</div>
-            <div class="img-slot-thumb" id="thumbCheer">💪</div>
-            <button type="button" class="img-slot-btn" data-slot="cheer">画像を選ぶ</button>
-          </div>
-        </div>
-        <input type="file" id="charImgFileInput" accept="image/*" style="display:none;" />
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-          <button type="button" class="btn-del" id="clearCharImgsBtn" style="margin-left:0;">画像をリセット</button>
-          <button type="button" class="btn btn-primary" id="closeCharConfigBtn" style="padding:4px 14px; font-size:0.8rem;">閉じる</button>
-        </div>
-      </div>
-    </div>
 
     <!-- 習熟度ビジュアルダッシュボード -->
     <div class="card">
@@ -1012,11 +798,10 @@
 
   <script>
     const STORAGE_KEY = "keep_active_recall_v1";
-    const CHAR_STORAGE_KEY = "keep_active_recall_char_v1";
 
     const LANGUAGES = [
       { code: "en-US", label: "英語", flag: "🇺🇸" },
-      { code: "zh-CN", label: "中国語", flag: "🇨🇳" },
+      { code: "zh-CN", label: "中国語", flag: "🇨🇳", charLevel: true },
       { code: "ko-KR", label: "韓国語", flag: "🇰🇷" },
       { code: "es-ES", label: "スペイン語", flag: "🇪🇸" },
       { code: "fr-FR", label: "フランス語", flag: "🇫🇷" },
@@ -1028,45 +813,6 @@
     ];
 
     const LANG_MAP = Object.fromEntries(LANGUAGES.map(l => [l.code, l]));
-
-    const PERSONAS = {
-      gentle: {
-        greet: ["おかえりなさい！今日も自分のペースで進めようね🌸", "来てくれて嬉しいな。1フレーズだけでも立派な前進だよ✨", "今日もコツコツ積み上げていこうね！応援してるよ♪"],
-        ok: ["すごい！完璧に覚えられたね✨", "さすが！ちゃんと身についてるよ🌸", "その調子！どんどん成長してるね♪", "バッチリ！発音もイメージできたかな？"],
-        combo: ["すごい集中力！{n}連続マスターだよ✨", "絶好調だね！{n}連続クリア、本当に尊敬しちゃう🌸", "{n}連続達成！この勢いでどんどん行こう♪"],
-        again: ["大丈夫、思い出す練習が一番記憶に残るんだよ🌸", "惜しい！次に出会ったときはきっと言えるよ✨", "焦らなくて大丈夫。何回でも一緒に付き合うからね♪"],
-        add: ["新しいフレーズを{n}件追加したんだね！一緒に覚えよう✨", "{n}件も登録お疲れさま！少しずつマスターしていこうね🌸"],
-        tap: ["無理しすぎないで、息抜きもしてね🌸", "いつも頑張ってるの、ちゃんと見てるよ✨", "コツコツ続けられるのって本当にすごい才能だよ♪", "ちょっと疲れたら深呼吸してね。応援してるよ！"],
-        complete: ["🎉 全フレーズマスター達成おめでとう！！本当にすごいよ、最高のご褒美をあげたいな✨"]
-      },
-      energetic: {
-        greet: ["待ってましたー！今日もバリバリ覚えちゃいましょ！⚡", "お疲れさまです！まずは1問、サクッと行きましょー！", "おおっ、今日も勉強えらいですっ！全力で応援しますね🔥"],
-        ok: ["ナイスですっ！完璧じゃないですかー！✨", "おおーっ！さすがです、一瞬で覚えちゃいましたね！", "バッチリ決まりましたね！その調子ですー！😆", "すごーい！どんどんマスター増やしましょ！"],
-        combo: ["やばいっ！{n}連続マスターですって！？天才ですか！？🔥", "絶好調すぎますー！{n}連続クリア、止まりませんね！⚡", "{n}連続達成！めっちゃカッコいいですっ✨"],
-        again: ["どんまいです！今の悔しさが次につながるんですよー！💪", "あとちょっと！もう1周したら絶対覚えられますよ！", "大丈夫大丈夫！忘れるのも勉強のうちですっ✨"],
-        add: ["おおっ、{n}件も新しいフレーズ！やる気満々ですねー！🔥", "{n}件追加完了！全部やっつけちゃいましょー！"],
-        tap: ["えへへ、呼んでくれました？今日も応援してますよ！✨", "水分とってます？休憩も大事ですよー！", "毎日ちょっとずつでも続けてるの、ほんと尊敬しますっ！", "よっしゃー！もう1フレーズだけ頑張りましょ！💪"],
-        complete: ["🎉 うわあああ！100%完全制覇おめでとうございますっ！！最高すぎますー！！🎊"]
-      },
-      tsundere: {
-        greet: ["べ、別にあんたを待ってたわけじゃないんだからね！…ほら、早く始めるわよ。", "ちゃんと来たのね。まあ、サボらないのは偉いんじゃない？", "今日も勉強？ふーん、少しは見直してあげてもいいわよ。"],
-        ok: ["な、何よ、ちゃんと覚えてるじゃない…ちょっと見直したわ✨", "ふふん、まあこれくらいできて当然よね！…すごいけど。", "完璧じゃない。…べ、別に褒めてるわけじゃないんだからね！", "やるじゃない。あんたにしては上出来よ♪"],
-        combo: ["ちょ、ちょっと！{n}連続って本気出しすぎじゃない！？…すごいけど！🔥", "{n}連続クリア！？な、何よ急にカッコいいじゃない…！", "ま、また正解！？{n}連続とか、あんた実は天才なの？"],
-        again: ["ほら、だから復習が大事って言ったでしょ！次は絶対に覚えてよね！", "べ、別に責めてるわけじゃないわよ。もう一回やればいいだけでしょ！", "悔しかったら次で一発で当てなさいよね！応援くらいはしてあげるから。"],
-        add: ["{n}件も追加して、ちゃんと全部覚えるんでしょうね？付き合ってあげるけど。", "新しいフレーズが{n}件ね。ふーん、まあ頑張りなさいよ。"],
-        tap: ["な、何タップしてるのよ！集中しなさい！", "無理して倒れたりしないでよね…心配するわけじゃないけど！", "あんたが頑張ってるの、ちょっとくらいは認めてあげてもいいわよ。", "たまには休みなさいよね。効率落ちるでしょ？"],
-        complete: ["🎉 全問マスターですって！？…ほ、本当におめでとう。あんた、最高にカッコいいわよ✨"]
-      },
-      cool: {
-        greet: ["来たな。今日も淡々と、確実に積み上げていこう。", "準備はいいか？少しの時間でも記憶は定着する。", "よく来たな。今日の分、静かに片付けてしまおう。"],
-        ok: ["悪くない。しっかり頭に入っているな。", "完璧だ。その感覚を忘れるなよ。", "見事だ。着実にレベルが上がっている。", "スムーズに出てきたな。いい仕上がりだ。"],
-        combo: ["{n}連続か…大したものだ。この集中力を維持しろ。", "{n}連続マスター。お前の本気、見せてもらったよ。", "圧巻の{n}連続だ。もう誰にも止められないな。"],
-        again: ["気に病むな。間違えた瞬間こそ記憶が一番強くなる。", "惜しかったな。次で確実に仕留めよう。", "一度忘れた方が、思い出したときに深く刻まれる。もう一回だ。"],
-        add: ["{n}件追加したな。新しい武器が増えたわけだ。", "{n}件の登録を確認。一つずつ自分のものにしていこう。"],
-        tap: ["なんだ、息抜きか？少し休んでから再開するのも戦略だ。", "お前の継続力は本物だ。自信を持っていい。", "焦る必要はない。昨日の自分より一歩前へ進めば十分だ。", "いつでもここで見守っている。好きなペースでやれ。"],
-        complete: ["🎉 全フレーズ完全制覇か。…お見事だ。心から敬意を表するよ。"]
-      }
-    };
 
     const DEFAULT_ITEMS = [
       {
@@ -1099,15 +845,16 @@
     ];
 
     let items = loadItems();
-    let charConfig = loadCharConfig();
     let currentLang = "ALL";
     let currentTag = "ALL";
     let currentFilter = "all";
-    let shuffledIds = null; // シャッフル時のみID順を保持（items本体の順は維持）
-    let comboCount = 0;
-    let activeImgSlot = "normal";
-    let moodResetTimer = null;
-    let wasComplete = false;
+    let shuffledIds = null;
+
+    // 発音判定の状態管理（セッション内保持）
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let activeRecognition = null;
+    let listeningItemId = null;
+    const pronResults = {}; // { [itemId]: { score, heard, tokensHtml, level, error } }
 
     const listEl = document.getElementById("phraseList");
     const autoSpeakEl = document.getElementById("autoSpeak");
@@ -1136,16 +883,6 @@
     const statReviewEl = document.getElementById("statReview");
     const statTotalEl = document.getElementById("statTotal");
 
-    const charAvatarWrap = document.getElementById("charAvatarWrap");
-    const charAvatarEl = document.getElementById("charAvatar");
-    const charNameDisplay = document.getElementById("charNameDisplay");
-    const charMessageEl = document.getElementById("charMessage");
-    const comboBadgeEl = document.getElementById("comboBadge");
-    const charSettingsEl = document.getElementById("charSettings");
-    const charNameInput = document.getElementById("charNameInput");
-    const charPersonaSelect = document.getElementById("charPersonaSelect");
-    const charImgFileInput = document.getElementById("charImgFileInput");
-
     LANGUAGES.forEach(l => {
       const opt = document.createElement("option");
       opt.value = l.code;
@@ -1166,7 +903,8 @@
           ...i,
           id: i.id || crypto.randomUUID(),
           lang: LANG_MAP[i.lang] ? i.lang : "en-US",
-          tag: (i.tag || "").trim()
+          tag: (i.tag || "").trim(),
+          bestScore: typeof i.bestScore === "number" ? i.bestScore : null
         }));
       } catch {
         return DEFAULT_ITEMS;
@@ -1177,162 +915,184 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     }
 
-    function loadCharConfig() {
-      const defaults = {
-        name: "応援パートナー",
-        persona: "gentle",
-        imgs: { normal: "", happy: "", cheer: "" }
-      };
-      const raw = localStorage.getItem(CHAR_STORAGE_KEY);
-      if (!raw) return defaults;
-      try {
-        const parsed = JSON.parse(raw);
-        return {
-          name: parsed.name || defaults.name,
-          persona: PERSONAS[parsed.persona] ? parsed.persona : "gentle",
-          imgs: {
-            normal: parsed.imgs?.normal || "",
-            happy: parsed.imgs?.happy || "",
-            cheer: parsed.imgs?.cheer || ""
-          }
-        };
-      } catch {
-        return defaults;
-      }
+    function speak(text, langCode) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCode || "en-US";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
     }
 
-    function saveCharConfig() {
-      try {
-        localStorage.setItem(CHAR_STORAGE_KEY, JSON.stringify(charConfig));
-      } catch {
-        alert("画像の保存容量を超えました。別の軽い画像を選ぶか、画像を1〜2枚に絞ってください。");
-      }
+    // --- 発音判定ロジック ---
+    function normalizeToken(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFKC")
+        .replace(/[’‘`]/g, "'")
+        .replace(/[^\p{L}\p{N}']/gu, "");
     }
 
-    function pickRandom(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
+    function evaluatePronunciation(targetText, spokenText, langCode) {
+      const langInfo = getLangInfo(langCode);
+      const isCharLevel = !!langInfo.charLevel;
 
-    function setAvatarImage(mood = "normal") {
-      const src = charConfig.imgs[mood] || charConfig.imgs.normal;
-      if (src) {
-        charAvatarEl.innerHTML = `<img src="${src}" alt="character" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />`;
-      } else {
-        const emojiMap = { normal: "😊", happy: "😆", cheer: "💪" };
-        charAvatarEl.textContent = emojiMap[mood] || "✨";
-      }
-    }
-
-    function renderCharSettingsUI() {
-      charNameDisplay.textContent = charConfig.name;
-      charNameInput.value = charConfig.name;
-      charPersonaSelect.value = charConfig.persona;
-
-      const slotMap = [
-        { key: "normal", id: "thumbNormal", fallback: "😊" },
-        { key: "happy", id: "thumbHappy", fallback: "😆" },
-        { key: "cheer", id: "thumbCheer", fallback: "💪" }
-      ];
-      slotMap.forEach(({ key, id, fallback }) => {
-        const el = document.getElementById(id);
-        if (charConfig.imgs[key]) {
-          el.innerHTML = `<img src="${charConfig.imgs[key]}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
-        } else {
-          el.textContent = fallback;
+      if (isCharLevel) {
+        const targetChars = Array.from(targetText).filter(ch => /[\p{L}\p{N}]/u.test(ch));
+        const spokenChars = Array.from(spokenText).filter(ch => /[\p{L}\p{N}]/u.test(ch));
+        if (targetChars.length === 0) {
+          return { score: 0, tokensHtml: escapeHtml(targetText), level: "low" };
         }
+        const spokenPool = [...spokenChars];
+        let matched = 0;
+        const htmlParts = Array.from(targetText).map(ch => {
+          if (!/[\p{L}\p{N}]/u.test(ch)) return escapeHtml(ch);
+          const idx = spokenPool.indexOf(ch);
+          if (idx !== -1) {
+            spokenPool.splice(idx, 1);
+            matched++;
+            return `<span class="word-ok">${escapeHtml(ch)}</span>`;
+          }
+          return `<span class="word-ng">${escapeHtml(ch)}</span>`;
+        });
+        const score = Math.round((matched / targetChars.length) * 100);
+        const level = score >= 80 ? "high" : score >= 50 ? "mid" : "low";
+        return { score, tokensHtml: htmlParts.join(""), level };
+      }
+
+      // 単語ベース判定（英語・欧州言語・韓国語・アラビア語など）
+      const rawTargetWords = targetText.trim().split(/\s+/).filter(Boolean);
+      const spokenNormWords = spokenText
+        .trim()
+        .split(/\s+/)
+        .map(normalizeToken)
+        .filter(Boolean);
+
+      // 縮約形などの軽い揺れを許容するため、アポストロフィ無し版も照合用に用意
+      const spokenPool = spokenNormWords.map(w => ({ raw: w, plain: w.replace(/'/g, "") }));
+
+      let totalScoredWords = 0;
+      let matchedWords = 0;
+
+      const htmlParts = rawTargetWords.map(word => {
+        const norm = normalizeToken(word);
+        if (!norm) return escapeHtml(word);
+        totalScoredWords++;
+        const plain = norm.replace(/'/g, "");
+        const idx = spokenPool.findIndex(s => s.raw === norm || s.plain === plain);
+        if (idx !== -1) {
+          spokenPool.splice(idx, 1);
+          matchedWords++;
+          return `<span class="word-ok">${escapeHtml(word)}</span>`;
+        }
+        return `<span class="word-ng">${escapeHtml(word)}</span>`;
       });
+
+      const score = totalScoredWords === 0 ? 0 : Math.round((matchedWords / totalScoredWords) * 100);
+      const level = score >= 80 ? "high" : score >= 50 ? "mid" : "low";
+      return { score, tokensHtml: htmlParts.join(" "), level };
     }
 
-    function playCharAnim(animClass) {
-      charAvatarEl.classList.remove("anim-jump", "anim-nod", "anim-squish");
-      void charAvatarEl.offsetWidth;
-      charAvatarEl.classList.add(animClass);
-      charAvatarEl.addEventListener("animationend", () => {
-        charAvatarEl.classList.remove(animClass);
-      }, { once: true });
-    }
-
-    function spawnSparkles(count = 5) {
-      const icons = ["✨", "⭐", "💖", "🎵"];
-      for (let i = 0; i < count; i++) {
-        const sp = document.createElement("span");
-        sp.className = "sparkle";
-        sp.textContent = pickRandom(icons);
-        sp.style.left = `${30 + Math.random() * 35}px`;
-        sp.style.top = `${20 + Math.random() * 30}px`;
-        sp.style.setProperty("--tx", `${(Math.random() - 0.5) * 90}px`);
-        sp.style.setProperty("--ty", `${-25 - Math.random() * 55}px`);
-        charAvatarWrap.appendChild(sp);
-        setTimeout(() => sp.remove(), 900);
+    function stopRecognition() {
+      if (activeRecognition) {
+        try {
+          activeRecognition.abort();
+        } catch {}
+        activeRecognition = null;
       }
+      listeningItemId = null;
     }
 
-    function launchConfetti() {
-      const colors = ["#fbbc04", "#34a853", "#4285f4", "#ea4335", "#e91e63", "#9c27b0"];
-      for (let i = 0; i < 42; i++) {
-        const c = document.createElement("div");
-        c.className = "confetti-piece";
-        c.style.left = `${Math.random() * 100}vw`;
-        c.style.background = pickRandom(colors);
-        c.style.setProperty("--dur", `${1.8 + Math.random() * 1.4}s`);
-        c.style.animationDelay = `${Math.random() * 0.45}s`;
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 3800);
-      }
-    }
-
-    function reactChar(type, count = 0) {
-      const p = PERSONAS[charConfig.persona] || PERSONAS.gentle;
-      clearTimeout(moodResetTimer);
-
-      if (type === "greet") {
-        setAvatarImage("normal");
-        charMessageEl.textContent = pickRandom(p.greet);
+    function togglePronunciationCheck(item) {
+      if (!SpeechRecognitionAPI) {
+        alert("お使いのブラウザは音声認識（発音判定）に対応していません。AndroidのChromeでお試しください。");
         return;
       }
 
-      if (type === "ok") {
-        setAvatarImage("happy");
-        playCharAnim("anim-jump");
-        spawnSparkles(comboCount >= 3 ? 8 : 5);
-        if (comboCount >= 3) {
-          charMessageEl.textContent = pickRandom(p.combo).replace("{n}", comboCount);
-        } else {
-          charMessageEl.textContent = pickRandom(p.ok);
-        }
-      } else if (type === "again") {
-        setAvatarImage("cheer");
-        playCharAnim("anim-nod");
-        charMessageEl.textContent = pickRandom(p.again);
-      } else if (type === "add") {
-        setAvatarImage("happy");
-        playCharAnim("anim-jump");
-        spawnSparkles(4);
-        charMessageEl.textContent = pickRandom(p.add).replace("{n}", count);
-      } else if (type === "tap") {
-        setAvatarImage("happy");
-        playCharAnim("anim-squish");
-        spawnSparkles(4);
-        charMessageEl.textContent = pickRandom(p.tap);
-      } else if (type === "complete") {
-        setAvatarImage("happy");
-        playCharAnim("anim-jump");
-        spawnSparkles(10);
-        launchConfetti();
-        charMessageEl.textContent = pickRandom(p.complete);
+      // すでに同じフレーズで録音中なら停止
+      if (listeningItemId === item.id) {
+        stopRecognition();
+        render();
+        return;
       }
 
-      moodResetTimer = setTimeout(() => {
-        setAvatarImage("normal");
-      }, 2800);
-    }
+      // 別の録音や音声再生があれば止める
+      stopRecognition();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
 
-    function updateComboBadge() {
-      if (comboCount >= 2) {
-        comboBadgeEl.textContent = `🔥 ${comboCount}連続`;
-        comboBadgeEl.classList.add("show");
-      } else {
-        comboBadgeEl.classList.remove("show");
+      const recognition = new SpeechRecognitionAPI();
+      recognition.lang = item.lang || "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
+
+      activeRecognition = recognition;
+      listeningItemId = item.id;
+      delete pronResults[item.id];
+      render();
+
+      let gotResult = false;
+
+      recognition.onresult = (event) => {
+        gotResult = true;
+        const resultList = event.results[0];
+        let bestEval = null;
+        let bestHeard = "";
+
+        // 複数候補（maxAlternatives）から最もスコアが高いものを採用
+        for (let i = 0; i < resultList.length; i++) {
+          const transcript = resultList[i].transcript || "";
+          const ev = evaluatePronunciation(item.en, transcript, item.lang);
+          if (!bestEval || ev.score > bestEval.score) {
+            bestEval = ev;
+            bestHeard = transcript;
+          }
+        }
+
+        if (bestEval) {
+          pronResults[item.id] = {
+            score: bestEval.score,
+            heard: bestHeard,
+            tokensHtml: bestEval.tokensHtml,
+            level: bestEval.level
+          };
+          if (item.bestScore === null || item.bestScore === undefined || bestEval.score > item.bestScore) {
+            item.bestScore = bestEval.score;
+            saveItems();
+          }
+        }
+      };
+
+      recognition.onerror = (event) => {
+        let msg = "音声を認識できませんでした。もう一度お試しください。";
+        if (event.error === "not-allowed") {
+          msg = "マイクの使用が許可されていません。ブラウザの設定でマイクを許可してください。";
+        } else if (event.error === "no-speech") {
+          msg = "声が聞き取れませんでした。マイクに向かってはっきり話してみてください。";
+        } else if (event.error === "network") {
+          msg = "音声認識の通信エラーが発生しました。ネット接続を確認してください。";
+        }
+        pronResults[item.id] = { error: msg };
+      };
+
+      recognition.onend = () => {
+        if (listeningItemId === item.id) {
+          listeningItemId = null;
+          activeRecognition = null;
+          if (!gotResult && !pronResults[item.id]) {
+            pronResults[item.id] = { error: "音声が認識されませんでした。もう一度お試しください。" };
+          }
+          render();
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        stopRecognition();
+        pronResults[item.id] = { error: "マイクの起動に失敗しました。少し待ってから再度押してください。" };
+        render();
       }
     }
 
@@ -1349,7 +1109,6 @@
       const ordered = [];
       const seen = new Set();
 
-      // シャッフル後に追加された新規アイテムは先頭に表示
       items.forEach(item => {
         if (!shuffledIds.includes(item.id)) {
           ordered.push(item);
@@ -1365,46 +1124,6 @@
       });
 
       return ordered;
-    }
-
-    function compressImageFile(file, callback) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxSize = 280;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSize) {
-            h = Math.round((h * maxSize) / w);
-            w = maxSize;
-          } else if (h >= w && h > maxSize) {
-            w = Math.round((w * maxSize) / h);
-            h = maxSize;
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          let dataUrl = canvas.toDataURL("image/webp", 0.85);
-          if (!dataUrl.startsWith("data:image/webp")) {
-            dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-          }
-          callback(dataUrl);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function speak(text, langCode) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = langCode || "en-US";
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
     }
 
     function cleanLine(str) {
@@ -1523,7 +1242,6 @@
         btn.textContent = label;
         btn.addEventListener("click", () => {
           currentLang = value;
-          wasComplete = false;
           render();
         });
         langFilterBarEl.appendChild(btn);
@@ -1552,7 +1270,6 @@
           btn.textContent = label;
           btn.addEventListener("click", () => {
             currentTag = value;
-            wasComplete = false;
             render();
           });
           tagFilterBarEl.appendChild(btn);
@@ -1577,7 +1294,7 @@
       });
     }
 
-    function updateProgress(scopedItems, triggerCelebrate = false) {
+    function updateProgress(scopedItems) {
       const total = scopedItems.length;
       const mastered = scopedItems.filter(i => i.status === "mastered").length;
       const review = total - mastered;
@@ -1596,21 +1313,37 @@
       statReviewEl.textContent = review;
       statTotalEl.textContent = total;
 
-      const isNowComplete = total > 0 && percent === 100;
-      if (isNowComplete) {
+      if (total > 0 && percent === 100) {
         progressBarEl.classList.add("complete");
         progressLabelEl.textContent = `🎉 ${scopeName}フレーズをマスター達成！`;
-        if (triggerCelebrate && !wasComplete) {
-          reactChar("complete");
-        }
       } else {
         progressBarEl.classList.remove("complete");
         progressLabelEl.textContent = `${scopeName}マスター達成率`;
       }
-      wasComplete = isNowComplete;
     }
 
-    function render(triggerCelebrate = false) {
+    function renderPronPanelHtml(item, langInfo) {
+      if (listeningItemId === item.id) {
+        return `<div class="pron-result listening-box">🎙️ 聞いています...（${langInfo.label}で発音してください）</div>`;
+      }
+      const res = pronResults[item.id];
+      if (!res) return "";
+      if (res.error) {
+        return `<div class="pron-result low">${escapeHtml(res.error)}</div>`;
+      }
+      const label = res.level === "high" ? "🎉 クリア！" : res.level === "mid" ? "👍 あと少し！" : "💪 もう一度！";
+      return `
+        <div class="pron-result ${res.level}">
+          <div class="pron-head">
+            <span class="pron-score">${label} 一致率 ${res.score}%</span>
+          </div>
+          <div class="pron-diff ${langInfo.rtl ? "rtl" : ""}">${res.tokensHtml}</div>
+          <div class="pron-heard">認識結果: ${escapeHtml(res.heard || "(なし)")}</div>
+        </div>
+      `;
+    }
+
+    function render() {
       updateOrderButtons();
       renderLangControls();
       const orderedItems = getOrderedItems();
@@ -1618,7 +1351,7 @@
       renderTagControls(langScoped);
 
       const scoped = langScoped.filter(matchesCurrentTag);
-      updateProgress(scoped, triggerCelebrate);
+      updateProgress(scoped);
 
       const filtered = scoped.filter(item => {
         if (currentFilter === "review") return item.status !== "mastered";
@@ -1645,26 +1378,37 @@
           ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>`
           : "";
 
+        let scoreBadge = "";
+        if (typeof item.bestScore === "number") {
+          const scClass = item.bestScore >= 80 ? "score-high" : item.bestScore >= 50 ? "score-mid" : "score-low";
+          scoreBadge = `<span class="badge-sm score-badge ${scClass}">🎤 最高${item.bestScore}%</span>`;
+        }
+
         const langOptionsHtml = LANGUAGES.map(l =>
           `<option value="${l.code}" ${l.code === item.lang ? "selected" : ""}>${l.flag} ${l.label}</option>`
         ).join("");
+
+        const isListening = listeningItemId === item.id;
+        const micLabel = isListening ? "⏹️ 停止" : "🎤 発音判定";
 
         div.innerHTML = `
           <div class="item-main">
             <input type="checkbox" class="item-checkbox" ${item.revealed ? "checked" : ""} />
             <div class="item-content">
               <div class="jp-text">${escapeHtml(item.jp)}</div>
-              <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}</div>
+              <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}${scoreBadge}</div>
               <div class="en-panel">
                 <div class="en-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div>
                 <div class="en-actions">
                   <button class="btn-sm btn-speak">🔊 発音</button>
+                  <button class="btn-sm btn-mic ${isListening ? "listening" : ""}">${micLabel}</button>
                   <button class="btn-sm btn-again">もう一度</button>
                   <button class="btn-sm btn-ok">覚えた</button>
                   <button class="btn-sm btn-tag-edit">🏷️ タグ</button>
                   <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
                   <button class="btn-del" title="削除">削除</button>
                 </div>
+                ${renderPronPanelHtml(item, langInfo)}
               </div>
             </div>
           </div>
@@ -1674,8 +1418,11 @@
         const mainArea = div.querySelector(".item-main");
 
         const toggleReveal = (e) => {
-          if (e.target.closest(".en-actions")) return;
+          if (e.target.closest(".en-actions") || e.target.closest(".pron-result")) return;
           item.revealed = !item.revealed;
+          if (!item.revealed && listeningItemId === item.id) {
+            stopRecognition();
+          }
           saveItems();
           render();
           if (item.revealed && autoSpeakEl.checked) {
@@ -1689,6 +1436,9 @@
         });
         checkbox.addEventListener("change", () => {
           item.revealed = checkbox.checked;
+          if (!item.revealed && listeningItemId === item.id) {
+            stopRecognition();
+          }
           saveItems();
           render();
           if (item.revealed && autoSpeakEl.checked) {
@@ -1698,29 +1448,31 @@
 
         div.querySelector(".btn-speak").addEventListener("click", (e) => {
           e.stopPropagation();
+          if (listeningItemId) stopRecognition();
           speak(item.en, item.lang);
+        });
+
+        div.querySelector(".btn-mic").addEventListener("click", (e) => {
+          e.stopPropagation();
+          togglePronunciationCheck(item);
         });
 
         div.querySelector(".btn-again").addEventListener("click", (e) => {
           e.stopPropagation();
+          if (listeningItemId === item.id) stopRecognition();
           item.status = "review";
           item.revealed = false;
-          comboCount = 0;
-          updateComboBadge();
           saveItems();
           render();
-          reactChar("again");
         });
 
         div.querySelector(".btn-ok").addEventListener("click", (e) => {
           e.stopPropagation();
+          if (listeningItemId === item.id) stopRecognition();
           item.status = "mastered";
           item.revealed = false;
-          comboCount++;
-          updateComboBadge();
           saveItems();
-          reactChar("ok");
-          render(true);
+          render();
         });
 
         div.querySelector(".btn-tag-edit").addEventListener("click", (e) => {
@@ -1743,10 +1495,12 @@
         div.querySelector(".btn-del").addEventListener("click", (e) => {
           e.stopPropagation();
           if (!confirm("このフレーズを削除しますか？")) return;
+          if (listeningItemId === item.id) stopRecognition();
           items = items.filter(i => i.id !== item.id);
           if (Array.isArray(shuffledIds)) {
             shuffledIds = shuffledIds.filter(id => id !== item.id);
           }
+          delete pronResults[item.id];
           saveItems();
           render();
         });
@@ -1760,58 +1514,6 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
-
-    // キャラ操作イベント
-    charAvatarWrap.addEventListener("click", () => reactChar("tap"));
-
-    document.getElementById("toggleCharConfigBtn").addEventListener("click", () => {
-      charSettingsEl.classList.toggle("open");
-    });
-
-    document.getElementById("closeCharConfigBtn").addEventListener("click", () => {
-      charSettingsEl.classList.remove("open");
-    });
-
-    charNameInput.addEventListener("input", () => {
-      charConfig.name = charNameInput.value.trim() || "応援パートナー";
-      charNameDisplay.textContent = charConfig.name;
-      saveCharConfig();
-    });
-
-    charPersonaSelect.addEventListener("change", () => {
-      charConfig.persona = charPersonaSelect.value;
-      saveCharConfig();
-      reactChar("greet");
-    });
-
-    document.querySelectorAll(".img-slot-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeImgSlot = btn.dataset.slot;
-        charImgFileInput.click();
-      });
-    });
-
-    charImgFileInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      compressImageFile(file, (dataUrl) => {
-        charConfig.imgs[activeImgSlot] = dataUrl;
-        saveCharConfig();
-        renderCharSettingsUI();
-        setAvatarImage(activeImgSlot === "normal" ? "normal" : activeImgSlot);
-        playCharAnim("anim-jump");
-        spawnSparkles(5);
-      });
-      charImgFileInput.value = "";
-    });
-
-    document.getElementById("clearCharImgsBtn").addEventListener("click", () => {
-      if (!confirm("設定したキャラ画像をすべてリセットしますか？")) return;
-      charConfig.imgs = { normal: "", happy: "", cheer: "" };
-      saveCharConfig();
-      renderCharSettingsUI();
-      setAvatarImage("normal");
-    });
 
     // パネル開閉
     document.getElementById("toggleImportBtn").addEventListener("click", () => {
@@ -1879,7 +1581,8 @@
           lang,
           tag,
           status: "review",
-          revealed: false
+          revealed: false,
+          bestScore: null
         });
       }
 
@@ -1890,7 +1593,6 @@
       currentLang = lang;
       if (tag) currentTag = tag;
       render();
-      reactChar("add", uniqueNew.length);
     });
 
     // 1件クイック追加実行
@@ -1918,7 +1620,8 @@
         lang,
         tag,
         status: "review",
-        revealed: false
+        revealed: false,
+        bestScore: null
       });
 
       saveItems();
@@ -1927,7 +1630,6 @@
       currentLang = lang;
       if (tag) currentTag = tag;
       render();
-      reactChar("add", 1);
       singleJpInput.focus();
     });
 
@@ -1970,7 +1672,8 @@
               lang: LANG_MAP[i.lang] ? i.lang : "en-US",
               tag: typeof i.tag === "string" ? i.tag.trim() : "",
               status: i.status === "mastered" ? "mastered" : "review",
-              revealed: false
+              revealed: false,
+              bestScore: typeof i.bestScore === "number" ? i.bestScore : null
             }));
 
           if (validItems.length === 0) {
@@ -1979,6 +1682,7 @@
           }
 
           if (confirm(`${validItems.length}件のフレーズを復元しますか？（現在のリストは上書きされます）`)) {
+            stopRecognition();
             items = validItems;
             shuffledIds = null;
             currentLang = "ALL";
@@ -2026,16 +1730,14 @@
 
     // チェック全解除
     document.getElementById("resetChecksBtn").addEventListener("click", () => {
+      stopRecognition();
       items.forEach(i => i.revealed = false);
       saveItems();
       render();
     });
 
     // 初期化
-    renderCharSettingsUI();
-    setAvatarImage("normal");
     render();
-    reactChar("greet");
   </script>
 </body>
 </html>
