@@ -323,7 +323,7 @@
       background: #d2e3fc;
     }
 
-    /* タグ一括変更プレビュー */
+    /* タグ管理（一括変更・一括削除） */
     .rename-summary-box {
       background: var(--blue-light);
       color: #174ea6;
@@ -337,6 +337,27 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .tag-manage-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-danger-divider {
+      margin: 14px 0 10px;
+      border-top: 1px dashed #f28b82;
+      padding-top: 10px;
+    }
+
+    .tag-danger-note {
+      font-size: 0.76rem;
+      color: var(--red);
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
 
     /* 一括登録オプション */
@@ -503,6 +524,30 @@
     }
     .btn.sort-active:hover { background: #1557b0; }
 
+    .btn.del-mode-active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      font-weight: 700;
+    }
+    .btn.del-mode-active:hover { background: #b3261e; }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      font-weight: 700;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b3261e; }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--red);
+      border-color: #f28b82;
+      font-weight: 700;
+    }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--red-light); }
+
     .btn-restore-active {
       background: var(--blue-light);
       color: var(--blue);
@@ -551,6 +596,40 @@
       display: flex;
     }
 
+    /* 選択削除モード案内バー */
+    .select-del-banner {
+      display: none;
+      background: var(--red-light);
+      color: #a50e0e;
+      border: 1px solid #f28b82;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .select-del-banner.show {
+      display: flex;
+    }
+
+    .select-del-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-del-banner-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     /* チェックリスト */
     .list {
       background: var(--card);
@@ -569,6 +648,7 @@
 
     .item:last-child { border-bottom: none; }
     .item.revealed { background: var(--checked-bg); }
+    .item.selected-del { background: #fdecea; }
 
     .item.dragging {
       background: var(--blue-light);
@@ -588,6 +668,11 @@
     .item.sort-mode .item-main {
       align-items: center;
       cursor: default;
+    }
+
+    .item.select-del-mode .item-main {
+      align-items: center;
+      cursor: pointer;
     }
 
     /* ドラッグハンドル & 上下並べ替えボタン */
@@ -656,6 +741,14 @@
       margin-top: 3px;
       cursor: pointer;
       accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .item-del-checkbox {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      accent-color: var(--red);
       flex-shrink: 0;
     }
 
@@ -1065,6 +1158,10 @@
       border: 1px solid var(--border);
       background: #fff;
       cursor: pointer;
+    }
+    .btn-sm:disabled {
+      opacity: 0.45;
+      cursor: default;
     }
 
     .btn-mic {
@@ -1578,11 +1675,11 @@
         </div>
       </div>
 
-      <!-- 登録 ＆ タグ一括変更 ＆ バックアップ管理 -->
+      <!-- 登録 ＆ タグ管理（一括変更・削除） ＆ バックアップ管理 -->
       <div class="card">
         <div class="tool-row">
           <button class="toggle-link" id="toggleImportBtn">＋ フレーズを追加</button>
-          <button class="toggle-link" id="toggleTagManageBtn">🏷️ タグ一括変更</button>
+          <button class="toggle-link" id="toggleTagManageBtn">🏷️ タグ一括変更・削除</button>
           <button class="toggle-link" id="toggleBackupBtn">💾 バックアップ・復元</button>
         </div>
 
@@ -1649,10 +1746,10 @@
           </div>
         </div>
 
-        <!-- 🏷️ タグ一括変更パネル -->
+        <!-- 🏷️ タグ一括変更・削除パネル -->
         <div class="panel-area" id="tagManageArea">
           <div class="hint" style="margin-top:0;">
-            同じタグが付いたフレーズのタグ名をまとめて変更・統合・解除できます。
+            同じタグに紐づくフレーズの<strong>タグ名を一括変更・統合</strong>したり、そのタグのフレーズ自体を<strong>まとめて削除</strong>できます。
           </div>
           <div class="form-grid">
             <div class="field-group" style="margin-bottom:0;">
@@ -1660,20 +1757,29 @@
               <select id="bulkRenameLangSelect" class="select-input"></select>
             </div>
             <div class="field-group" style="margin-bottom:0;">
-              <label for="bulkRenameFromSelect">変更元のタグ</label>
+              <label for="bulkRenameFromSelect">対象のタグ</label>
               <select id="bulkRenameFromSelect" class="select-input"></select>
             </div>
           </div>
+          <div class="rename-summary-box" id="bulkRenameSummary">
+            <span>この条件に一致するフレーズ</span>
+            <span id="bulkRenameCountText">0件</span>
+          </div>
           <div class="field-group">
-            <label for="bulkRenameToInput">変更後のタグ名（既存タグ名を入れると統合、空欄でタグ一括解除）</label>
+            <label for="bulkRenameToInput">変更後のタグ名（既存タグ名で統合・空欄でタグ一括解除）</label>
             <input type="text" id="bulkRenameToInput" class="text-input" placeholder="新しいタグ名を入力" />
           </div>
           <div class="tag-suggestions" id="bulkRenameSuggestions"></div>
-          <div class="rename-summary-box" id="bulkRenameSummary">
-            <span>対象フレーズ数</span>
-            <span id="bulkRenameCountText">0件</span>
+          <div class="tag-manage-actions">
+            <button type="button" class="btn btn-primary" id="executeBulkRenameBtn">🏷️ タグ名をまとめて変更</button>
           </div>
-          <button type="button" class="btn btn-primary" id="executeBulkRenameBtn">まとめて変更する</button>
+
+          <div class="tag-danger-divider">
+            <div class="tag-danger-note">
+              ⚠️ 下のボタンは、上の「対象言語 × 対象のタグ」に紐づく<strong>フレーズ本体をすべて削除</strong>します（元に戻せません）。
+            </div>
+            <button type="button" class="btn btn-danger-outline" id="executeBulkDeleteByTagBtn">🗑️ このタグのフレーズをまとめて削除</button>
+          </div>
         </div>
 
         <!-- バックアップ管理パネル -->
@@ -1703,10 +1809,24 @@
           <button class="btn" data-filter="mastered">覚えた</button>
         </div>
         <div class="actions">
+          <button class="btn" id="selectDelModeBtn">🗑️ 選択削除</button>
           <button class="btn" id="sortModeBtn">🔃 並べ替え</button>
           <button class="btn" id="shuffleBtn">🔀 シャッフル</button>
           <button class="btn" id="restoreOrderBtn" disabled>↩️ 元の順</button>
           <button class="btn" id="resetChecksBtn">表示を全閉じ</button>
+        </div>
+      </div>
+
+      <!-- 選択削除モード案内バー -->
+      <div class="select-del-banner" id="selectDelBanner">
+        <div class="select-del-banner-top">
+          <span id="selectDelStatusText">削除するフレーズにチェックを入れてください（選択中：0件）</span>
+          <button type="button" class="btn-sm" id="finishSelectDelBtn" style="font-weight:700; color:var(--text);">完了</button>
+        </div>
+        <div class="select-del-banner-actions">
+          <button type="button" class="btn-sm" id="selectAllVisibleDelBtn">☑️ 表示中を全選択</button>
+          <button type="button" class="btn-sm" id="clearSelectedDelBtn">⬜ 選択全解除</button>
+          <button type="button" class="btn-sm btn-danger" id="executeSelectedDelBtn" disabled>🗑️ 選択した0件を削除</button>
         </div>
       </div>
 
@@ -2493,6 +2613,9 @@
     let currentFilter = "all";
     let shuffledIds = null;
     let isSortMode = false;
+    let isSelectDeleteMode = false;
+    let lastFilteredItems = [];
+    const selectedDeleteIds = new Set();
     const editingIdiomIds = new Set();
     const openParaphraseIds = new Set();
     const editingParaphraseIds = new Set();
@@ -2539,18 +2662,23 @@
     const tagSuggestionsEl = document.getElementById("tagSuggestions");
     const langFilterBarEl = document.getElementById("langFilterBar");
     const tagFilterBarEl = document.getElementById("tagFilterBar");
+    const selectDelModeBtn = document.getElementById("selectDelModeBtn");
+    const selectDelBannerEl = document.getElementById("selectDelBanner");
+    const selectDelStatusTextEl = document.getElementById("selectDelStatusText");
+    const executeSelectedDelBtnEl = document.getElementById("executeSelectedDelBtn");
     const sortModeBtn = document.getElementById("sortModeBtn");
     const sortBannerEl = document.getElementById("sortBanner");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const restoreOrderBtn = document.getElementById("restoreOrderBtn");
 
-    // タグ一括変更要素
+    // タグ管理（一括変更・一括削除）要素
     const bulkRenameLangSelectEl = document.getElementById("bulkRenameLangSelect");
     const bulkRenameFromSelectEl = document.getElementById("bulkRenameFromSelect");
     const bulkRenameToInputEl = document.getElementById("bulkRenameToInput");
     const bulkRenameSuggestionsEl = document.getElementById("bulkRenameSuggestions");
     const bulkRenameCountTextEl = document.getElementById("bulkRenameCountText");
     const executeBulkRenameBtnEl = document.getElementById("executeBulkRenameBtn");
+    const executeBulkDeleteByTagBtnEl = document.getElementById("executeBulkDeleteByTagBtn");
 
     const progressLabelEl = document.getElementById("progressLabel");
     const progressPercentEl = document.getElementById("progressPercent");
@@ -2600,6 +2728,25 @@
 
     function saveItems() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function deleteItemsByIdSet(idSet) {
+      if (!idSet || idSet.size === 0) return;
+      if (listeningItemId && idSet.has(listeningItemId)) {
+        stopRecognition();
+      }
+      items = items.filter(i => !idSet.has(i.id));
+      if (Array.isArray(shuffledIds)) {
+        shuffledIds = shuffledIds.filter(id => !idSet.has(id));
+      }
+      idSet.forEach(id => {
+        delete pronResults[id];
+        editingIdiomIds.delete(id);
+        openParaphraseIds.delete(id);
+        editingParaphraseIds.delete(id);
+        selectedDeleteIds.delete(id);
+      });
+      saveItems();
     }
 
     function speak(text, langCode) {
@@ -2925,6 +3072,21 @@
       sortModeBtn.classList.toggle("sort-active", isSortMode);
       sortModeBtn.textContent = isSortMode ? "✓ 並べ替え完了" : "🔃 並べ替え";
       sortBannerEl.classList.toggle("show", isSortMode);
+
+      selectDelModeBtn.classList.toggle("del-mode-active", isSelectDeleteMode);
+      selectDelModeBtn.textContent = isSelectDeleteMode ? "✓ 選択削除終了" : "🗑️ 選択削除";
+      selectDelBannerEl.classList.toggle("show", isSelectDeleteMode);
+
+      // 存在するIDだけに選択セットを整理
+      const validIds = new Set(items.map(i => i.id));
+      Array.from(selectedDeleteIds).forEach(id => {
+        if (!validIds.has(id)) selectedDeleteIds.delete(id);
+      });
+
+      const count = selectedDeleteIds.size;
+      selectDelStatusTextEl.textContent = `削除するフレーズにチェックを入れてください（選択中：${count}件）`;
+      executeSelectedDelBtnEl.textContent = `🗑️ 選択した${count}件を削除`;
+      executeSelectedDelBtnEl.disabled = count === 0;
     }
 
     function getOrderedItems() {
@@ -3140,7 +3302,7 @@
       });
     }
 
-    // --- 🏷️ タグ一括変更パネルのUI更新＆実行ロジック ---
+    // --- 🏷️ タグ一括変更・削除パネルのUI更新＆実行ロジック ---
     function getBulkRenameMatchingItems() {
       const langVal = bulkRenameLangSelectEl.value || "ALL";
       const fromVal = bulkRenameFromSelectEl.value;
@@ -3157,8 +3319,13 @@
       const langVal = bulkRenameLangSelectEl.value || "ALL";
       const fromVal = bulkRenameFromSelectEl.value;
       const matches = getBulkRenameMatchingItems();
-      bulkRenameCountTextEl.textContent = `${matches.length}件`;
-      executeBulkRenameBtnEl.disabled = matches.length === 0 || !fromVal;
+      const count = matches.length;
+      bulkRenameCountTextEl.textContent = `${count}件`;
+      executeBulkRenameBtnEl.disabled = count === 0 || !fromVal;
+      executeBulkDeleteByTagBtnEl.disabled = count === 0 || !fromVal;
+      executeBulkDeleteByTagBtnEl.textContent = count > 0
+        ? `🗑️ このタグの${count}件をまとめて削除`
+        : "🗑️ このタグのフレーズをまとめて削除";
 
       const scopedItems = langVal === "ALL" ? items : items.filter(i => i.lang === langVal);
       const otherTags = [...new Set(scopedItems.map(i => (i.tag || "").trim()).filter(t => t && t !== fromVal))];
@@ -3432,6 +3599,7 @@
         if (currentFilter === "mastered") return item.status === "mastered";
         return true;
       });
+      lastFilteredItems = filtered;
 
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="empty">該当するフレーズがありません。</div>`;
@@ -3444,10 +3612,6 @@
 
       filtered.forEach((item, visibleIndex) => {
         const div = document.createElement("div");
-        const showRevealed = !isSortMode && item.revealed;
-        div.className = `item ${showRevealed ? "revealed" : ""} ${isSortMode ? "sort-mode" : ""}`;
-        div.dataset.id = item.id;
-
         const langInfo = getLangInfo(item.lang);
         const idiomInfo = analyzeItemIdioms(item);
         const highlightedEnHtml = renderHighlightedEnHtml(item.en, idiomInfo.ranges, enableIdiomHighlight);
@@ -3469,7 +3633,51 @@
           scoreBadge = `<span class="badge-sm score-badge ${scClass}">🎤 最高${item.bestScore}%</span>`;
         }
 
+        // --- 選択削除モード描画 ---
+        if (isSelectDeleteMode) {
+          const isChecked = selectedDeleteIds.has(item.id);
+          div.className = `item select-del-mode ${isChecked ? "selected-del" : ""}`;
+          div.dataset.id = item.id;
+
+          const primaryLineHtml = isJpFront
+            ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
+            : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
+
+          div.innerHTML = `
+            <div class="item-main">
+              <input type="checkbox" class="item-del-checkbox" ${isChecked ? "checked" : ""} />
+              <div class="item-content">
+                ${primaryLineHtml}
+                <div class="meta-badges" style="margin-top:6px;">${langBadge}${statusBadge}${tagBadge}</div>
+              </div>
+            </div>
+          `;
+
+          const delCb = div.querySelector(".item-del-checkbox");
+          const toggleSelect = () => {
+            if (selectedDeleteIds.has(item.id)) {
+              selectedDeleteIds.delete(item.id);
+            } else {
+              selectedDeleteIds.add(item.id);
+            }
+            render();
+          };
+
+          div.querySelector(".item-main").addEventListener("click", (e) => {
+            if (e.target === delCb) return;
+            toggleSelect();
+          });
+          delCb.addEventListener("change", toggleSelect);
+
+          listEl.appendChild(div);
+          return;
+        }
+
+        // --- 並べ替えモード描画 ---
         if (isSortMode) {
+          div.className = `item sort-mode`;
+          div.dataset.id = item.id;
+
           const primaryLineHtml = isJpFront
             ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
             : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
@@ -3504,6 +3712,10 @@
           listEl.appendChild(div);
           return;
         }
+
+        // --- 通常リコールモード描画 ---
+        div.className = `item ${item.revealed ? "revealed" : ""}`;
+        div.dataset.id = item.id;
 
         const langOptionsHtml = LANGUAGES.map(l =>
           `<option value="${l.code}" ${l.code === item.lang ? "selected" : ""}>${l.flag} ${l.label}</option>`
@@ -3824,16 +4036,7 @@
         div.querySelector(".btn-del").addEventListener("click", (e) => {
           e.stopPropagation();
           if (!confirm("このフレーズを削除しますか？")) return;
-          if (listeningItemId === item.id) stopRecognition();
-          items = items.filter(i => i.id !== item.id);
-          if (Array.isArray(shuffledIds)) {
-            shuffledIds = shuffledIds.filter(id => id !== item.id);
-          }
-          delete pronResults[item.id];
-          editingIdiomIds.delete(item.id);
-          openParaphraseIds.delete(item.id);
-          editingParaphraseIds.delete(item.id);
-          saveItems();
+          deleteItemsByIdSet(new Set([item.id]));
           render();
         });
 
@@ -3934,6 +4137,9 @@
     function openExamMode() {
       stopRecognition();
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      isSortMode = false;
+      isSelectDeleteMode = false;
+      selectedDeleteIds.clear();
       isExamMode = true;
       examState.phase = "setup";
       studyViewEl.style.display = "none";
@@ -4462,7 +4668,7 @@
       tagManageArea.classList.remove("open");
     });
 
-    // タグ一括変更イベント
+    // タグ一括変更・一括削除イベント
     bulkRenameLangSelectEl.addEventListener("change", () => {
       populateBulkRenameControls(false);
     });
@@ -4515,6 +4721,80 @@
       bulkRenameToInputEl.value = "";
       render();
       alert(`${targets.length}件のタグを変更しました！`);
+    });
+
+    executeBulkDeleteByTagBtnEl.addEventListener("click", () => {
+      const fromVal = bulkRenameFromSelectEl.value;
+      if (!fromVal) return;
+
+      const targets = getBulkRenameMatchingItems();
+      if (targets.length === 0) {
+        alert("削除対象のフレーズが見つかりません。");
+        return;
+      }
+
+      const fromLabel = fromVal === "__UNTAGGED__" ? "タグなし" : `# ${fromVal}`;
+      const langVal = bulkRenameLangSelectEl.value;
+      const langScopeLabel = langVal === "ALL" ? "全言語" : getLangInfo(langVal).label;
+
+      if (!confirm(`⚠️【${langScopeLabel}】の「${fromLabel}」に紐づく ${targets.length}件のフレーズをすべて完全に削除しますか？\n（この操作は元に戻せません）`)) {
+        return;
+      }
+
+      const idSet = new Set(targets.map(i => i.id));
+      deleteItemsByIdSet(idSet);
+
+      if (currentTag === fromVal) {
+        currentTag = "ALL";
+      }
+
+      bulkRenameToInputEl.value = "";
+      render();
+      alert(`${targets.length}件のフレーズを削除しました。`);
+    });
+
+    // 選択削除モードイベント
+    selectDelModeBtn.addEventListener("click", () => {
+      if (!isSelectDeleteMode) {
+        stopRecognition();
+        isSortMode = false;
+        isSelectDeleteMode = true;
+        selectedDeleteIds.clear();
+      } else {
+        isSelectDeleteMode = false;
+        selectedDeleteIds.clear();
+      }
+      render();
+    });
+
+    document.getElementById("finishSelectDelBtn").addEventListener("click", () => {
+      isSelectDeleteMode = false;
+      selectedDeleteIds.clear();
+      render();
+    });
+
+    document.getElementById("selectAllVisibleDelBtn").addEventListener("click", () => {
+      lastFilteredItems.forEach(item => selectedDeleteIds.add(item.id));
+      render();
+    });
+
+    document.getElementById("clearSelectedDelBtn").addEventListener("click", () => {
+      selectedDeleteIds.clear();
+      render();
+    });
+
+    executeSelectedDelBtnEl.addEventListener("click", () => {
+      const count = selectedDeleteIds.size;
+      if (count === 0) return;
+
+      if (!confirm(`選択した ${count}件のフレーズをまとめて削除しますか？\n（この操作は元に戻せません）`)) {
+        return;
+      }
+
+      deleteItemsByIdSet(new Set(selectedDeleteIds));
+      isSelectDeleteMode = false;
+      render();
+      alert(`${count}件のフレーズを削除しました。`);
     });
 
     // 一括 / 1件モード切替
@@ -4698,6 +4978,8 @@
             items = validItems;
             shuffledIds = null;
             isSortMode = false;
+            isSelectDeleteMode = false;
+            selectedDeleteIds.clear();
             editingIdiomIds.clear();
             openParaphraseIds.clear();
             editingParaphraseIds.clear();
@@ -4731,6 +5013,8 @@
     sortModeBtn.addEventListener("click", () => {
       if (!isSortMode) {
         stopRecognition();
+        isSelectDeleteMode = false;
+        selectedDeleteIds.clear();
         shuffledIds = null;
         isSortMode = true;
       } else {
