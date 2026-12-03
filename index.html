@@ -18,8 +18,14 @@
       --purple-light: #f3e8fd;
       --green: #1e8e3e;
       --green-light: #e6f4ea;
+      --teal: #00796b;
+      --teal-light: #e0f2f1;
+      --teal-border: #80cbc4;
       --orange: #e37400;
       --orange-light: #fef3e0;
+      --amber-bg: #fff8e1;
+      --amber-border: #ffe082;
+      --amber-text: #b06000;
       --red: #d93025;
       --red-light: #fce8e6;
       --checked-bg: #fef7e0;
@@ -57,7 +63,7 @@
       gap: 8px;
     }
 
-    .auto-speak-label {
+    .header-opt-label {
       font-size: 0.8rem;
       color: var(--sub);
       display: flex;
@@ -547,7 +553,7 @@
     .item-checkbox {
       width: 20px;
       height: 20px;
-      margin-top: 2px;
+      margin-top: 3px;
       cursor: pointer;
       accent-color: var(--blue);
       flex-shrink: 0;
@@ -555,16 +561,91 @@
 
     .item-content { flex: 1; min-width: 0; }
 
-    .jp-text {
-      font-size: 1rem;
-      line-height: 1.45;
+    /* デフォルト表示：外国語テキスト */
+    .en-main-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #174ea6;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .en-main-text.rtl {
+      direction: rtl;
+      text-align: right;
+      font-size: 1.18rem;
+    }
+
+    /* 文中の慣用表現ハイライト */
+    mark.idiom-hl {
+      background: #fff3cd;
+      color: #8a4b00;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border-bottom: 2px solid #f59e0b;
+      font-weight: 700;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
     }
 
     .meta-badges {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
-      margin-top: 5px;
+      align-items: center;
+    }
+
+    .quick-audio-btns {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8f9fa;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .btn-mini:hover { background: #e8eaed; }
+
+    .btn-mini-para {
+      color: var(--teal);
+      border-color: var(--teal-border);
+      background: #fff;
+      font-weight: 600;
+    }
+    .btn-mini-para:hover { background: var(--teal-light); }
+    .btn-mini-para.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .btn-mini-mic {
+      color: #c5221f;
+      border-color: #f28b82;
+      background: #fff;
+      font-weight: 600;
+    }
+    .btn-mini-mic:hover { background: var(--red-light); }
+    .btn-mini-mic.listening {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      animation: micPulse 1.1s infinite;
     }
 
     .badge-sm {
@@ -595,6 +676,13 @@
       color: var(--blue);
     }
 
+    .idiom-count-badge {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      font-weight: 700;
+    }
+
     .score-badge {
       font-weight: 700;
     }
@@ -602,32 +690,246 @@
     .score-mid { background: var(--orange-light); color: var(--orange); }
     .score-low { background: var(--red-light); color: var(--red); }
 
-    /* トグル表示される外国語エリア */
-    .en-panel {
+    /* パラフレーズ（英検3級〜準2級レベル）表示ボックス */
+    .paraphrase-box {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--teal-light);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .paraphrase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .paraphrase-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .paraphrase-level-tag {
+      background: #fff;
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      border-radius: 6px;
+      padding: 0 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .paraphrase-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .btn-para-mini {
+      background: #fff;
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-para-mini:hover { background: #b2dfdb; }
+
+    .paraphrase-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #004d40;
+      line-height: 1.48;
+      word-break: break-word;
+    }
+
+    .paraphrase-note {
+      font-size: 0.74rem;
+      color: #00695c;
+      margin-top: 4px;
+    }
+
+    .paraphrase-editor {
+      margin-top: 6px;
+    }
+
+    .paraphrase-edit-input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--teal-border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* タップ展開される日本語・慣用表現エリア */
+    .reveal-panel {
       display: none;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px dashed #d6c58b;
     }
 
-    .item.revealed .en-panel { display: block; }
+    .item.revealed .reveal-panel { display: block; }
 
-    .en-text {
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: #174ea6;
+    .jp-revealed-box {
+      background: #fff;
+      border: 1px solid #eadca6;
+      border-radius: 8px;
+      padding: 8px 11px;
       margin-bottom: 10px;
+    }
+
+    .jp-revealed-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 2px;
+    }
+
+    .jp-revealed-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
       line-height: 1.45;
-      word-break: break-word;
     }
 
-    .en-text.rtl {
-      direction: rtl;
-      text-align: right;
-      font-size: 1.2rem;
+    /* ピックアップ慣用表現カード */
+    .idiom-pickup-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
     }
 
-    .en-actions {
+    .idiom-pickup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .idiom-pickup-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--amber-text);
+    }
+
+    .btn-idiom-edit-inline {
+      background: #fff;
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-idiom-edit-inline:hover { background: #ffecb3; }
+
+    .idiom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .idiom-chip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #f3d98b;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .idiom-chip-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .idiom-phrase {
+      font-weight: 800;
+      color: #8a4b00;
+    }
+
+    .idiom-matched-note {
+      font-size: 0.74rem;
+      color: var(--sub);
+      margin-left: 4px;
+    }
+
+    .idiom-meaning {
+      color: var(--text);
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .btn-idiom-speak {
+      border: 1px solid #f3d98b;
+      background: #fffdf5;
+      color: #8a4b00;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-idiom-speak:hover { background: #ffecb3; }
+
+    .idiom-empty-note {
+      font-size: 0.78rem;
+      color: #8d6e63;
+    }
+
+    /* イディオムインライン編集パネル */
+    .idiom-editor {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--amber-border);
+    }
+
+    .idiom-edit-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 5px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    @media (max-width: 480px) {
+      .idiom-edit-row { grid-template-columns: 1fr; }
+    }
+
+    .idiom-edit-input {
+      padding: 5px 8px;
+      border: 1px solid #d7ccc8;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .panel-actions {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
@@ -679,6 +981,25 @@
     }
     .btn-tag-edit:hover { background: var(--blue-light); }
 
+    .btn-idiom-btn {
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+      background: #fffdf5;
+    }
+    .btn-idiom-btn:hover { background: var(--amber-bg); }
+
+    .btn-para-panel {
+      color: var(--teal);
+      border-color: var(--teal-border);
+      background: #f4fbfa;
+    }
+    .btn-para-panel:hover { background: var(--teal-light); }
+    .btn-para-panel.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
     .lang-select-sm {
       padding: 4px 6px;
       font-size: 0.78rem;
@@ -701,8 +1022,8 @@
 
     /* 発音判定結果パネル */
     .pron-result {
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: 8px;
+      padding: 9px 11px;
       border-radius: 8px;
       background: #fff;
       border: 1px solid var(--border);
@@ -724,22 +1045,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .pron-score {
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
     .pron-result.high .pron-score { color: var(--green); }
     .pron-result.mid .pron-score { color: var(--orange); }
     .pron-result.low .pron-score { color: var(--red); }
 
     .pron-diff {
-      margin-bottom: 6px;
-      font-size: 0.92rem;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
       word-break: break-word;
     }
 
@@ -778,8 +1099,8 @@
   <div class="container">
     <header>
       <h1>Keep風 多言語リコール帳</h1>
-      <label class="auto-speak-label">
-        <input type="checkbox" id="autoSpeak" checked /> チェック時に音声再生
+      <label class="header-opt-label">
+        <input type="checkbox" id="highlightIdiomsOpt" checked /> 💡 慣用表現を強調
       </label>
     </header>
 
@@ -820,7 +1141,7 @@
           </div>
           <div class="field-group" style="margin-bottom:0;">
             <label for="bulkTagInput">タグ（ジャンル）※空欄OK</label>
-            <input type="text" id="bulkTagInput" class="text-input" placeholder="例：接客、英検、挨拶" />
+            <input type="text" id="bulkTagInput" class="text-input" placeholder="例：接客、宿泊税、英検" />
           </div>
         </div>
         <div class="tag-suggestions" id="tagSuggestions"></div>
@@ -836,13 +1157,13 @@
               <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
             </label>
           </div>
-          <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;1. お荷物はいくつですか？ / How many pieces of luggage do you have?&#10;・チェックインですか？ : Vous êtes ici pour l'enregistrement ?"></textarea>
+          <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;お荷物はいくつですか？ / How many pieces of luggage do you have?&#10;※3列目に「/ 慣用表現: 意味」を書くと手動登録もできます"></textarea>
           <div class="preview-box" id="previewBox">
             <div class="preview-summary" id="previewSummary"></div>
             <ul class="preview-list" id="previewList"></ul>
           </div>
           <div class="hint">
-            ※行頭の番号・箇条書き・☐は自動削除。区切り文字は <strong>/ ／ | : ： → = タブ</strong> に対応。
+            ※英文中の句動詞・慣用表現の自動検出や、英検3級〜準2級レベルへのパラフレーズ変換に対応しています。
           </div>
           <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
         </div>
@@ -850,12 +1171,20 @@
         <!-- 1件クイック追加 -->
         <div id="singleModeArea" style="display:none;">
           <div class="field-group">
-            <label for="singleJpInput">日本語（問題）</label>
-            <input type="text" id="singleJpInput" class="text-input" placeholder="例：チェックアウトを延長できますか？" />
+            <label for="singleEnInput">外国語（デフォルト表示・英検2級〜準1級レベル）</label>
+            <input type="text" id="singleEnInput" class="text-input" placeholder="例：Apologies for springing this on you at check-in." />
           </div>
           <div class="field-group">
-            <label for="singleEnInput">外国語（答え）</label>
-            <input type="text" id="singleEnInput" class="text-input" placeholder="例：Can I extend my check-out?" />
+            <label for="singleJpInput">日本語（タップで表示）</label>
+            <input type="text" id="singleJpInput" class="text-input" placeholder="例：チェックイン時に突然のご案内となり恐縮です。" />
+          </div>
+          <div class="field-group">
+            <label for="singleSimpleInput">やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
+            <input type="text" id="singleSimpleInput" class="text-input" placeholder="例：Sorry for telling you this suddenly at check-in." />
+          </div>
+          <div class="field-group">
+            <label for="singleIdiomInput">ピックアップ慣用表現・意味 ※空欄なら自動検出</label>
+            <input type="text" id="singleIdiomInput" class="text-input" placeholder="例：spring ... on: 〜に突然伝える" />
           </div>
           <button class="btn btn-primary" id="addSingleBtn">1件追加する</button>
         </div>
@@ -864,7 +1193,7 @@
       <!-- バックアップ管理パネル -->
       <div class="panel-area" id="backupArea">
         <div class="hint">
-          登録したフレーズ・言語・タグ・学習状況・並び順をファイル（JSON）として保存・復元できます。
+          登録したフレーズ・言語・タグ・慣用表現・パラフレーズ・学習状況・並び順をファイル（JSON）として保存・復元できます。
         </div>
         <div class="backup-actions">
           <button class="btn btn-primary" id="exportBtn">📥 バックアップを保存</button>
@@ -891,7 +1220,7 @@
         <button class="btn" id="sortModeBtn">🔃 並べ替え</button>
         <button class="btn" id="shuffleBtn">🔀 シャッフル</button>
         <button class="btn" id="restoreOrderBtn" disabled>↩️ 元の順</button>
-        <button class="btn" id="resetChecksBtn">チェック全解除</button>
+        <button class="btn" id="resetChecksBtn">表示を全閉じ</button>
       </div>
     </div>
 
@@ -923,6 +1252,635 @@
 
     const LANG_MAP = Object.fromEntries(LANGUAGES.map(l => [l.code, l]));
 
+    // --- 英語 慣用表現・句動詞 自動検出辞書 ---
+    const IRREGULAR_VERBS = {
+      be: "be|am|is|are|was|were|been|being",
+      have: "have|has|had|having",
+      do: "do|does|did|done|doing",
+      go: "go|goes|went|gone|going",
+      come: "come|comes|came|coming",
+      take: "take|takes|took|taken|taking",
+      make: "make|makes|made|making",
+      get: "get|gets|got|gotten|getting",
+      put: "put|puts|putting",
+      set: "set|sets|setting",
+      run: "run|runs|ran|running",
+      fall: "fall|falls|fell|fallen|falling",
+      bear: "bear|bears|bore|borne|bearing",
+      spring: "spring|springs|sprang|sprung|springing",
+      bring: "bring|brings|brought|bringing",
+      keep: "keep|keeps|kept|keeping",
+      hold: "hold|holds|held|holding",
+      stand: "stand|stands|stood|standing",
+      cut: "cut|cuts|cutting",
+      let: "let|lets|letting",
+      pay: "pay|pays|paid|paying",
+      lay: "lay|lays|laid|laying",
+      see: "see|sees|saw|seen|seeing",
+      give: "give|gives|gave|given|giving",
+      find: "find|finds|found|finding",
+      leave: "leave|leaves|left|leaving",
+      feel: "feel|feels|felt|feeling",
+      meet: "meet|meets|met|meeting",
+      send: "send|sends|sent|sending",
+      spend: "spend|spends|spent|spending",
+      build: "build|builds|built|building",
+      catch: "catch|catches|caught|catching",
+      teach: "teach|teaches|taught|teaching",
+      buy: "buy|buys|bought|buying",
+      think: "think|thinks|thought|thinking",
+      seek: "seek|seeks|sought|seeking",
+      stick: "stick|sticks|stuck|sticking",
+      strike: "strike|strikes|struck|striking",
+      hang: "hang|hangs|hung|hanging",
+      wear: "wear|wears|wore|worn|wearing",
+      tear: "tear|tears|tore|torn|tearing",
+      break: "break|breaks|broke|broken|breaking",
+      speak: "speak|speaks|spoke|spoken|speaking",
+      choose: "choose|chooses|chose|chosen|choosing",
+      draw: "draw|draws|drew|drawn|drawing",
+      drive: "drive|drives|drove|driven|driving",
+      grow: "grow|grows|grew|grown|growing",
+      throw: "throw|throws|threw|thrown|throwing",
+      wind: "wind|winds|wound|winding",
+      lead: "lead|leads|led|leading",
+      deal: "deal|deals|dealt|dealing",
+      chip: "chip|chips|chipped|chipping",
+      wrap: "wrap|wraps|wrapped|wrapping",
+      step: "step|steps|stepped|stepping",
+      drop: "drop|drops|dropped|dropping",
+      stop: "stop|stops|stopped|stopping",
+      slip: "slip|slips|slipped|slipping",
+      pin: "pin|pins|pinned|pinning",
+      pan: "pan|pans|panned|panning",
+      stem: "stem|stems|stemmed|stemming",
+      fit: "fit|fits|fitted|fitting",
+      opt: "opt|opts|opted|opting",
+      zero: "zero|zeroes|zeroed|zeroing"
+    };
+
+    function v(baseVerb) {
+      const lower = baseVerb.toLowerCase();
+      if (IRREGULAR_VERBS[lower]) {
+        return `(?:${IRREGULAR_VERBS[lower]})`;
+      }
+      if (lower.endsWith("e")) {
+        const stem = lower.slice(0, -1);
+        return `${stem}(?:e|es|ed|ing)`;
+      }
+      if (/[^aeiou]y$/.test(lower)) {
+        const stem = lower.slice(0, -1);
+        return `${stem}(?:y|ies|ied|ying)`;
+      }
+      return `${lower}(?:s|es|ed|ing)?`;
+    }
+
+    const OBJ_GAP = `(?:\\s+(?:[a-zA-Z0-9'-]+)){1,3}\\s+`;
+    const OPT_OBJ_GAP = `(?:\\s+(?:[a-zA-Z0-9'-]+)){0,3}\\s+`;
+
+    const RAW_EN_IDIOM_DEFS = [
+      [`${v("factor")}${OPT_OBJ_GAP}into\\b`, "factor ... into", "〜に織り込む・計算に入れる"],
+      [`${v("spring")}${OBJ_GAP}on\\b`, "spring ... on", "〜に突然持ちかける・不意打ちで伝える"],
+      [`${v("bear")}\\s+with\\b`, "bear with", "（事情・手間などに）我慢して付き合う・少し待つ"],
+      [`${v("chip")}\\s+in\\b`, "chip in", "（費用・労力を）出し合う・協力する"],
+      [`${v("earmark")}${OPT_OBJ_GAP}for\\b`, "earmark ... for", "（資金・予算を）〜専用に充てる・確保する"],
+      [`${v("put")}${OPT_OBJ_GAP}toward(?:s)?\\b`, "put ... toward", "（お金・時間を）〜に充てる・役立てる"],
+      [`${v("go")}(?:\\s+directly)?\\s+toward(?:s)?\\b`, "go toward", "〜の費用に充てられる・〜に役立つ"],
+      [`${v("roll")}\\s+out\\b`, "roll out", "（新サービス・設備を）本格展開する・導入する"],
+      [`${v("fall")}\\s+into\\b`, "fall into", "（分類・段階に）当てはまる・属する"],
+      [`${v("come")}\\s+out\\s+to\\b`, "come out to", "（合計・計算結果が）〜になる"],
+      [`\\bas\\s+a\\s+general\\s+rule\\b`, "as a general rule", "原則として・一般的には"],
+      [`\\bfor\\s+years\\s+to\\s+come\\b`, "for years to come", "これから先何年も・将来にわたって"],
+      [`\\brather\\s+than\\b`, "rather than", "〜というよりはむしろ・〜ではなく"],
+      [`${v("make")}\\s+sure\\b`, "make sure", "必ず〜するようにする・確かめる"],
+      [`${v("see")}\\s+what\\s+I\\s+can\\s+do\\b`, "see what I can do", "できるだけのことをしてみる・対応を検討する"],
+      [`\\bout\\s+of\\s+(?:our|my)\\s+control\\b`, "out of one's control", "（こちらの）管理の及ばない・やむを得ない"],
+      [`${v("have")}\\s+a\\s+point\\b`, "have a point", "一理ある・もっともな意見だ"],
+      [`${v("store")}${OPT_OBJ_GAP}at\\s+the\\s+front\\s+desk\\b`, "store ... at the front desk", "フロントで〜をお預かりする"],
+      [`${v("take")}\\s+into\\s+account\\b`, "take into account", "〜を考慮に入れる"],
+      [`${v("take")}\\s+advantage\\s+of\\b`, "take advantage of", "〜をうまく活用する・利用する"],
+      [`${v("make")}\\s+the\\s+most\\s+of\\b`, "make the most of", "〜を最大限に活かす"],
+      [`${v("make")}\\s+up\\s+for\\b`, "make up for", "〜の埋め合わせをする・補う"],
+      [`${v("come")}\\s+up\\s+with\\b`, "come up with", "（案・解決策を）考え出す・提案する"],
+      [`${v("keep")}\\s+in\\s+mind\\b`, "keep in mind", "〜を心に留めておく・覚えておく"],
+      [`${v("bear")}\\s+in\\s+mind\\b`, "bear in mind", "〜を念頭に置く・留意する"],
+      [`${v("look")}\\s+forward\\s+to\\b`, "look forward to", "〜を楽しみに待つ"],
+      [`${v("look")}\\s+into\\b`, "look into", "〜を調査する・確認する"],
+      [`${v("look")}\\s+after\\b`, "look after", "〜の世話をする・対応する"],
+      [`${v("look")}\\s+over\\b`, "look over", "〜にざっと目を通す"],
+      [`${v("find")}\\s+out\\b`, "find out", "〜を調べ出す・突き止める"],
+      [`${v("figure")}\\s+out\\b`, "figure out", "〜を理解する・解決策を見いだす"],
+      [`${v("sort")}\\s+out\\b`, "sort out", "（問題・手配を）整理する・解決する"],
+      [`${v("iron")}\\s+out\\b`, "iron out", "（細かな問題・食い違いを）解消する"],
+      [`${v("work")}\\s+out\\b`, "work out", "うまくいく・解決する・算出する"],
+      [`${v("turn")}\\s+out\\b`, "turn out", "（結果的に）〜だと判明する"],
+      [`${v("end")}\\s+up\\b`, "end up", "結局〜することになる"],
+      [`${v("wind")}\\s+up\\b`, "wind up", "結局〜に落ち着く・締めくくる"],
+      [`${v("wrap")}\\s+up\\b`, "wrap up", "〜を締めくくる・完了させる"],
+      [`${v("follow")}\\s+up\\b`, "follow up", "フォローアップする・追加対応する"],
+      [`${v("follow")}\\s+through\\b`, "follow through", "最後までやり遂げる"],
+      [`${v("reach")}\\s+out\\b`, "reach out", "連絡を取る・手を差し伸べる"],
+      [`${v("fill")}\\s+out\\b`, "fill out", "（書類・フォームに）記入する"],
+      [`${v("fill")}\\s+in\\b`, "fill in", "（空欄を）埋める・代理を務める"],
+      [`${v("hand")}\\s+over\\b`, "hand over", "〜を引き渡す・手渡す"],
+      [`${v("pick")}\\s+up\\b`, "pick up", "〜を受け取る・迎えに行く・習得する"],
+      [`${v("drop")}\\s+off\\b`, "drop off", "〜を届ける・降ろす"],
+      [`${v("check")}\\s+in\\b`, "check in", "チェックインする・到着手続きをする"],
+      [`${v("check")}\\s+out\\b`, "check out", "チェックアウトする・確認する"],
+      [`${v("settle")}\\s+in\\b`, "settle in", "落ち着く・慣れる"],
+      [`${v("settle")}\\s+on\\b`, "settle on", "〜に決める"],
+      [`${v("set")}\\s+up\\b`, "set up", "〜を設定する・準備する"],
+      [`${v("put")}\\s+off\\b`, "put off", "〜を延期する・先延ばしにする"],
+      [`${v("call")}\\s+off\\b`, "call off", "〜を中止する"],
+      [`${v("bring")}\\s+up\\b`, "bring up", "（話題を）持ち出す"],
+      [`${v("point")}\\s+out\\b`, "point out", "〜を指摘する"],
+      [`${v("rule")}\\s+out\\b`, "rule out", "〜を除外する"],
+      [`${v("phase")}\\s+out\\b`, "phase out", "〜を段階的に廃止する"],
+      [`${v("cut")}\\s+back\\b`, "cut back", "〜を削減する・減らす"],
+      [`${v("carry")}\\s+out\\b`, "carry out", "（計画・作業を）実行する"],
+      [`${v("run")}\\s+out\\s+of\\b`, "run out of", "〜を使い果たす・切らす"],
+      [`${v("run")}\\s+into\\b`, "run into", "（問題・人に）出くわす"],
+      [`${v("deal")}\\s+with\\b`, "deal with", "〜に対処する・扱う"],
+      [`${v("cope")}\\s+with\\b`, "cope with", "（困難に）うまく対処する"],
+      [`${v("comply")}\\s+with\\b`, "comply with", "（規則・要望に）従う・準拠する"],
+      [`${v("abide")}\\s+by\\b`, "abide by", "（ルール・決定を）守る"],
+      [`${v("adhere")}\\s+to\\b`, "adhere to", "（方針・規則を）忠実に守る"],
+      [`${v("account")}\\s+for\\b`, "account for", "〜の割合を占める・〜を説明する"],
+      [`${v("allow")}\\s+for\\b`, "allow for", "〜を見込む・考慮に入れる"],
+      [`${v("opt")}\\s+for\\b`, "opt for", "〜を選ぶ"],
+      [`${v("cater")}\\s+to\\b`, "cater to", "（ニーズ・客層に）応える"],
+      [`${v("stem")}\\s+from\\b`, "stem from", "〜に起因する・由来する"],
+      [`${v("result")}\\s+in\\b`, "result in", "（結果として）〜を引き起こす"],
+      [`${v("lead")}\\s+to\\b`, "lead to", "〜につながる"],
+      [`${v("amount")}\\s+to\\b`, "amount to", "合計〜になる・〜に等しい"],
+      [`${v("boil")}\\s+down\\s+to\\b`, "boil down to", "要するに〜ということになる"],
+      [`${v("come")}\\s+down\\s+to\\b`, "come down to", "結局〜に帰着する"],
+      [`${v("live")}\\s+up\\s+to\\b`, "live up to", "（期待・評判に）応える"],
+      [`${v("keep")}\\s+up\\s+with\\b`, "keep up with", "〜に遅れずについていく"],
+      [`${v("catch")}\\s+up\\s+on\\b`, "catch up on", "〜の遅れを取り戻す"],
+      [`${v("brush")}\\s+up\\s+on\\b`, "brush up on", "〜を復習する・磨き直す"],
+      [`${v("get")}\\s+around\\s+to\\b`, "get around to", "（ようやく）〜する時間を作る"],
+      [`${v("get")}\\s+through\\b`, "get through", "〜を乗り切る・（電話が）つながる"],
+      [`${v("get")}\\s+across\\b`, "get across", "（意図・考えを）伝える"],
+      [`${v("give")}\\s+up\\b`, "give up", "〜をあきらめる・手放す"],
+      [`${v("give")}\\s+in\\b`, "give in", "折れる・要求をのむ"],
+      [`${v("go")}\\s+over\\b`, "go over", "〜を詳しく確認する・見直す"],
+      [`${v("go")}\\s+through\\b`, "go through", "〜を経験する・ひと通り確認する"],
+      [`${v("hold")}\\s+on(?:to)?\\b`, "hold onto", "〜を保管しておく・手放さない"],
+      [`${v("hold")}\\s+up\\b`, "hold up", "遅らせる・足止めする"],
+      [`${v("lay")}\\s+out\\b`, "lay out", "（条件・計画を）明確に示す・説明する"],
+      [`${v("let")}${OBJ_GAP}down\\b`, "let ... down", "〜をがっかりさせる"],
+      [`${v("miss")}\\s+out\\s+on\\b`, "miss out on", "〜の機会を逃す"],
+      [`${v("pass")}\\s+on\\b`, "pass on", "（伝言・情報を）伝える・見送る"],
+      [`${v("pay")}\\s+attention\\s+to\\b`, "pay attention to", "〜に注意を払う"],
+      [`${v("pull")}\\s+off\\b`, "pull off", "（難しいことを）うまくやり遂げる"],
+      [`${v("put")}\\s+up\\s+with\\b`, "put up with", "〜を我慢する"],
+      [`${v("see")}\\s+to\\b`, "see to", "〜を手配する・対処する"],
+      [`${v("show")}\\s+up\\b`, "show up", "現れる・到着する"],
+      [`${v("stand")}\\s+out\\b`, "stand out", "際立つ・目立つ"],
+      [`${v("stick")}\\s+to\\b`, "stick to", "（規則・方針を）貫く・守る"],
+      [`${v("take")}\\s+care\\s+of\\b`, "take care of", "〜の対応をする・処理する"],
+      [`${v("take")}\\s+over\\b`, "take over", "〜を引き継ぐ"],
+      [`${v("think")}\\s+over\\b`, "think over", "〜をよく考える"],
+      [`${v("try")}\\s+out\\b`, "try out", "〜を試してみる"],
+      [`${v("wear")}\\s+out\\b`, "wear out", "すり減らす・疲れ果てさせる"],
+      [`${v("ward")}\\s+off\\b`, "ward off", "（トラブル・危険を）未然に防ぐ"],
+      [`${v("stave")}\\s+off\\b`, "stave off", "〜を食い止める・かわす"],
+      [`${v("hinge")}\\s+on\\b`, "hinge on", "〜次第である・〜にかかっている"],
+      [`${v("embark")}\\s+on\\b`, "embark on", "（新しい取り組みに）乗り出す"],
+      [`${v("delve")}\\s+into\\b`, "delve into", "〜を掘り下げて調べる"],
+      [`${v("zero")}\\s+in\\s+on\\b`, "zero in on", "〜に的を絞る"],
+      [`${v("narrow")}\\s+down\\b`, "narrow down", "〜を絞り込む"],
+      [`${v("step")}\\s+in\\b`, "step in", "介入する・助けに入る"],
+      [`${v("back")}\\s+up\\b`, "back up", "〜を裏付ける・支援する"],
+      [`${v("taper")}\\s+off\\b`, "taper off", "次第に減少する"],
+      [`${v("ramp")}\\s+up\\b`, "ramp up", "〜を段階的に強化する・増やす"],
+      [`${v("shore")}\\s+up\\b`, "shore up", "〜を補強する・下支えする"],
+      [`${v("water")}\\s+down\\b`, "water down", "（表現・内容を）和らげる・薄める"],
+      [`\\bin\\s+advance\\b`, "in advance", "事前に・前もって"],
+      [`\\bahead\\s+of\\s+time\\b`, "ahead of time", "予定より早く・前もって"],
+      [`\\bright\\s+away\\b`, "right away", "すぐに・直ちに"],
+      [`\\bat\\s+the\\s+time\\s+of\\b`, "at the time of", "〜の時点で・〜の際に"],
+      [`\\bon\\s+behalf\\s+of\\b`, "on behalf of", "〜を代表して・〜に代わって"],
+      [`\\bin\\s+charge\\s+of\\b`, "in charge of", "〜を担当して"],
+      [`\\bin\\s+terms\\s+of\\b`, "in terms of", "〜の観点から・〜に関しては"],
+      [`\\bwith\\s+regard\\s+to\\b`, "with regard to", "〜に関して"],
+      [`\\bin\\s+accordance\\s+with\\b`, "in accordance with", "〜に従って・準拠して"],
+      [`\\bon\\s+top\\s+of\\b`, "on top of", "〜に加えて"],
+      [`\\bby\\s+any\\s+chance\\b`, "by any chance", "もしかして・よろしければ"],
+      [`\\bfeel\\s+free\\s+to\\b`, "feel free to", "遠慮なく〜してください"],
+      [`\\bdo\\s+not\\s+hesitate\\s+to\\b`, "do not hesitate to", "遠慮なく〜してください"],
+      [`\\bdon't\\s+hesitate\\s+to\\b`, "don't hesitate to", "遠慮なく〜してください"],
+      [`\\bexempt\\s+from\\b`, "exempt from", "〜を免除されて"],
+      [`\\bsubject\\s+to\\b`, "subject to", "〜の対象となる・〜次第で"],
+      [`\\bprior\\s+to\\b`, "prior to", "〜より前に"],
+      [`\\bup\\s+to\\b`, "up to", "最大〜まで・〜次第で"],
+      [`\\bat\\s+least\\b`, "at least", "少なくとも"],
+      [`\\bso\\s+far\\b`, "so far", "今のところ"],
+      [`\\bfor\\s+the\\s+time\\s+being\\b`, "for the time being", "当面の間・差し当たり"],
+      [`\\bin\\s+the\\s+meantime\\b`, "in the meantime", "その間に・差し当たり"],
+      [`\\bon\\s+the\\s+spot\\b`, "on the spot", "その場で・即座に"],
+      [`\\baround\\s+the\\s+clock\\b`, "around the clock", "24時間体制で・昼夜を問わず"]
+    ];
+
+    const COMPILED_EN_IDIOMS = RAW_EN_IDIOM_DEFS.map(([pat, base, meaning]) => ({
+      regex: new RegExp(pat, "gi"),
+      base,
+      meaning
+    }));
+
+    // --- 英検2級〜準1級 → 英検3級〜準2級 パラフレーズ変換エンジン ---
+    const PARAPHRASE_RULES = [
+      // 長い句・定型文・文脈表現（優先適用）
+      [/\bapologies for springing this on you\b/gi, "sorry for telling you this suddenly"],
+      [/\bspringing this on you\b/gi, "telling you this suddenly"],
+      [/\bspring this on you\b/gi, "tell you this suddenly"],
+      [/\bapologies for\b/gi, "sorry for"],
+      [/\bthank you so much for bearing with us\b/gi, "thank you very much for your patience"],
+      [/\bthank you for bearing with us\b/gi, "thank you for your patience"],
+      [/\bbearing with us\b/gi, "being patient with us"],
+      [/\bbear with us\b/gi, "be patient with us"],
+      [/\bbearing with me\b/gi, "being patient with me"],
+      [/\bbear with me\b/gi, "be patient with me"],
+      [/\bstore your luggage at the front desk\b/gi, "keep your bags at the front desk"],
+      [/\byou have a point there\b/gi, "that's a good point"],
+      [/\byou have a point\b/gi, "you are right"],
+      [/\bunder local ordinances in\b/gi, "by local rules in"],
+      [/\bunder local ordinances\b/gi, "by local rules"],
+      [/\ba municipal accommodation tax applies to all overnight stays\b/gi, "a city hotel tax is required for all overnight guests"],
+      [/\bmunicipal accommodation tax\b/gi, "city hotel tax"],
+      [/\baccommodation tax\b/gi, "hotel tax"],
+      [/\bapplies to\b/gi, "is for"],
+      [/\bapply to\b/gi, "are for"],
+      [/\bapplied to\b/gi, "was for"],
+      [/\bisn't factored into\b/gi, "isn't included in"],
+      [/\bis not factored into\b/gi, "is not included in"],
+      [/\baren't factored into\b/gi, "aren't included in"],
+      [/\bare not factored into\b/gi, "are not included in"],
+      [/\bfactored into\b/gi, "included in"],
+      [/\bneeds to be settled separately upon check-in\b/gi, "needs to be paid separately at check-in"],
+      [/\bneeds to be settled separately upon check-out\b/gi, "needs to be paid separately at check-out"],
+      [/\bsettled separately\b/gi, "paid separately"],
+      [/\bsettled\b/gi, "paid"],
+      [/\bupon check-in\b/gi, "at check-in"],
+      [/\bupon check-out\b/gi, "at check-out"],
+      [/\bupon arrival\b/gi, "when you arrive"],
+      [/\bas a general rule\b/gi, "usually"],
+      [/\bat the time of check-in\b/gi, "at check-in"],
+      [/\bat the time of check-out\b/gi, "at check-out"],
+      [/\bat the time of\b/gi, "during"],
+      [/\bfalls into three tiers of\b/gi, "has three levels of"],
+      [/\bfalls into\b/gi, "is divided into"],
+      [/\bdepending on the room rate\b/gi, "depending on the room price"],
+      [/\broom rates\b/gi, "room prices"],
+      [/\broom rate\b/gi, "room price"],
+      [/\bbooking rates\b/gi, "booking prices"],
+      [/\bbooking rate\b/gi, "booking price"],
+      [/\bspecifically,\b/gi, "for example,"],
+      [/\bcarry a (\d+-yen) tax\b/gi, "have a $1 tax"],
+      [/\bcarry (\d+ yen)\b/gi, "have $1"],
+      [/\bcomes out to under\b/gi, "is under"],
+      [/\bcomes out to\b/gi, "is"],
+      [/\bthe stay is exempt from this levy\b/gi, "you don't need to pay this tax"],
+      [/\bis exempt from this levy\b/gi, "doesn't need to pay this tax"],
+      [/\bis exempt from\b/gi, "doesn't need to pay"],
+      [/\bare exempt from\b/gi, "don't need to pay"],
+      [/\bexempt from\b/gi, "free from"],
+      [/\bthis levy\b/gi, "this tax"],
+      [/\blevy\b/gi, "tax"],
+      [/\brather than being a surcharge imposed by the hotel\b/gi, "instead of being an extra fee from the hotel"],
+      [/\brather than\b/gi, "instead of"],
+      [/\bsurcharge\b/gi, "extra fee"],
+      [/\bmandatory\b/gi, "required"],
+      [/\bacross all properties\b/gi, "at all hotels"],
+      [/\bproperties\b/gi, "hotels"],
+      [/\bevery yen collected\b/gi, "all the money collected"],
+      [/\bgoes directly toward\b/gi, "goes directly to"],
+      [/\bupgrading\b/gi, "improving"],
+      [/\btourism infrastructure\b/gi, "tourism services"],
+      [/\benhancing the city's appeal\b/gi, "making the city more attractive"],
+      [/\benhancing\b/gi, "improving"],
+      [/\bthe revenue is earmarked for\b/gi, "the money is used for"],
+      [/\bis earmarked for\b/gi, "is used for"],
+      [/\bare earmarked for\b/gi, "are used for"],
+      [/\bexpanding multilingual signage\b/gi, "adding signs in many languages"],
+      [/\bmultilingual signage\b/gi, "signs in many languages"],
+      [/\brolling out\b/gi, "starting"],
+      [/\bthe funds are also put toward\b/gi, "the money is also used for"],
+      [/\bput toward\b/gi, "used for"],
+      [/\bthe upkeep of local attractions\b/gi, "taking care of popular places"],
+      [/\bstreet cleanliness\b/gi, "keeping streets clean"],
+      [/\bstronger disaster preparedness\b/gi, "getting ready for disasters"],
+      [/\bit serves as vital funding to\b/gi, "it is important money to"],
+      [/\bserves as\b/gi, "works as"],
+      [/\bvital funding\b/gi, "important money"],
+      [/\bseamless\b/gi, "smooth"],
+      [/\bchipping in to foster sustainable tourism\b/gi, "helping to support good tourism"],
+      [/\bpreserving the charm of osaka for years to come\b/gi, "protecting the charm of Osaka for many years"],
+      [/\bfor years to come\b/gi, "for many years"],
+
+      // 汎用的な英検2級〜準1級イディオム・句動詞 → 英検3級〜準2級表現
+      [/\bsee what I can do\b/gi, "try my best to help"],
+      [/\bout of our control\b/gi, "something we cannot control"],
+      [/\bout of my control\b/gi, "something I cannot control"],
+      [/\bdo not hesitate to\b/gi, "please feel free to"],
+      [/\bdon't hesitate to\b/gi, "please feel free to"],
+      [/\bin accordance with\b/gi, "by following"],
+      [/\bwith regard to\b/gi, "about"],
+      [/\bin terms of\b/gi, "about"],
+      [/\bon behalf of\b/gi, "for"],
+      [/\bin charge of\b/gi, "responsible for"],
+      [/\bprior to\b/gi, "before"],
+      [/\bin advance\b/gi, "beforehand"],
+      [/\bahead of time\b/gi, "early"],
+      [/\bfor the time being\b/gi, "for now"],
+      [/\bin the meantime\b/gi, "while waiting"],
+      [/\bon the spot\b/gi, "right there"],
+      [/\baround the clock\b/gi, "24 hours a day"],
+      [/\btake into account\b/gi, "think about"],
+      [/\btake advantage of\b/gi, "use"],
+      [/\bmake the most of\b/gi, "enjoy or use well"],
+      [/\bmake up for\b/gi, "cover for"],
+      [/\bcome up with\b/gi, "think of"],
+      [/\bkeep in mind\b/gi, "remember"],
+      [/\bbear in mind\b/gi, "remember"],
+      [/\blook into\b/gi, "check"],
+      [/\blooking into\b/gi, "checking"],
+      [/\blooked into\b/gi, "checked"],
+      [/\bfigure out\b/gi, "understand"],
+      [/\bfiguring out\b/gi, "understanding"],
+      [/\bfigured out\b/gi, "understood"],
+      [/\bsort out\b/gi, "fix"],
+      [/\bsorted out\b/gi, "fixed"],
+      [/\biron out\b/gi, "fix"],
+      [/\bturn out\b/gi, "become"],
+      [/\bturned out\b/gi, "became"],
+      [/\bend up\b/gi, "finally"],
+      [/\bended up\b/gi, "finally"],
+      [/\bwind up\b/gi, "finally"],
+      [/\bwrap up\b/gi, "finish"],
+      [/\bwrapped up\b/gi, "finished"],
+      [/\bfollow up\b/gi, "check again"],
+      [/\breach out\b/gi, "contact"],
+      [/\bhand over\b/gi, "give"],
+      [/\bput off\b/gi, "delay"],
+      [/\bcall off\b/gi, "cancel"],
+      [/\bcalled off\b/gi, "canceled"],
+      [/\bbring up\b/gi, "mention"],
+      [/\bpoint out\b/gi, "show"],
+      [/\bpointed out\b/gi, "showed"],
+      [/\brule out\b/gi, "remove"],
+      [/\bcarry out\b/gi, "do"],
+      [/\bcarried out\b/gi, "did"],
+      [/\bdeal with\b/gi, "handle"],
+      [/\bdealing with\b/gi, "handling"],
+      [/\bdealt with\b/gi, "handled"],
+      [/\bcope with\b/gi, "handle"],
+      [/\bcomply with\b/gi, "follow"],
+      [/\babide by\b/gi, "follow"],
+      [/\badhere to\b/gi, "follow"],
+      [/\bopt for\b/gi, "choose"],
+      [/\bopted for\b/gi, "chose"],
+      [/\bstem from\b/gi, "come from"],
+      [/\bstems from\b/gi, "comes from"],
+      [/\bresult in\b/gi, "cause"],
+      [/\bresults in\b/gi, "causes"],
+      [/\bresulted in\b/gi, "caused"],
+      [/\bamount to\b/gi, "equal"],
+      [/\bamounts to\b/gi, "equals"],
+      [/\bput up with\b/gi, "stand"],
+      [/\bward off\b/gi, "prevent"],
+      [/\bstave off\b/gi, "stop"],
+      [/\bdelve into\b/gi, "check closely"],
+      [/\bstep in\b/gi, "help"],
+
+      // 単語レベルの英検2級〜準1級 → 英検3級〜準2級 語彙置換
+      [/\bluggage\b/gi, "bags"],
+      [/\bbaggage\b/gi, "bags"],
+      [/\bbeverages\b/gi, "drinks"],
+      [/\bbeverage\b/gi, "drink"],
+      [/\bcomplimentary\b/gi, "free"],
+      [/\badditional\b/gi, "extra"],
+      [/\bassistance\b/gi, "help"],
+      [/\bassist\b/gi, "help"],
+      [/\bassisting\b/gi, "helping"],
+      [/\bassisted\b/gi, "helped"],
+      [/\bpurchase\b/gi, "buy"],
+      [/\bpurchases\b/gi, "buys"],
+      [/\bpurchased\b/gi, "bought"],
+      [/\bpurchasing\b/gi, "buying"],
+      [/\bobtain\b/gi, "get"],
+      [/\bobtained\b/gi, "got"],
+      [/\bacquire\b/gi, "get"],
+      [/\bprovide\b/gi, "give"],
+      [/\bprovides\b/gi, "gives"],
+      [/\bprovided\b/gi, "gave"],
+      [/\bproviding\b/gi, "giving"],
+      [/\brequire\b/gi, "need"],
+      [/\brequires\b/gi, "needs"],
+      [/\brequired\b/gi, "needed"],
+      [/\binform\b/gi, "tell"],
+      [/\binformed\b/gi, "told"],
+      [/\bnotify\b/gi, "tell"],
+      [/\bnotified\b/gi, "told"],
+      [/\binquire\b/gi, "ask"],
+      [/\binquiries\b/gi, "questions"],
+      [/\binquiry\b/gi, "question"],
+      [/\brequest\b/gi, "ask for"],
+      [/\brequested\b/gi, "asked for"],
+      [/\bdepart\b/gi, "leave"],
+      [/\bdeparture\b/gi, "leaving"],
+      [/\breside\b/gi, "live"],
+      [/\bsufficient\b/gi, "enough"],
+      [/\bapproximately\b/gi, "about"],
+      [/\bimmediately\b/gi, "right away"],
+      [/\bpromptly\b/gi, "quickly"],
+      [/\bprohibited\b/gi, "not allowed"],
+      [/\bpermitted\b/gi, "allowed"],
+      [/\bpenalty\b/gi, "fine"],
+      [/\bdesignated\b/gi, "special"],
+      [/\bextension\b/gi, "more time"],
+      [/\bextend\b/gi, "make longer"],
+      [/\binconvenience\b/gi, "trouble"],
+      [/\bcurrently\b/gi, "now"],
+      [/\bunfortunately\b/gi, "I'm sorry, but"],
+      [/\bnevertheless\b/gi, "however"],
+      [/\bconsequently\b/gi, "so"],
+      [/\bfurthermore\b/gi, "also"],
+      [/\bmoreover\b/gi, "also"],
+      [/\bin addition,\b/gi, "also,"]
+    ];
+
+    function preserveSentenceCase(text) {
+      return text
+        .replace(/\s{2,}/g, " ")
+        .replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g, m => m.toUpperCase())
+        .trim();
+    }
+
+    function generateSimpleParaphrase(enText) {
+      if (!enText || !enText.trim()) return "";
+      let result = enText;
+      PARAPHRASE_RULES.forEach(([regex, replacement]) => {
+        result = result.replace(regex, (match, ...args) => {
+          // キャプチャグループがある場合は通常のreplaceに任せる
+          if (typeof replacement === "string" && /\$\d/.test(replacement)) {
+            return match.replace(regex, replacement);
+          }
+          const isCapitalized = /^[A-Z]/.test(match) && !/^I(?:'|\b)/.test(match);
+          if (isCapitalized && replacement.length > 0) {
+            return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+          }
+          return replacement;
+        });
+      });
+      return preserveSentenceCase(result);
+    }
+
+    function getParaphraseDisplayInfo(item) {
+      if (typeof item.simpleEn === "string" && item.simpleEn.trim()) {
+        return {
+          text: item.simpleEn.trim(),
+          isCustom: true,
+          isSame: false
+        };
+      }
+      if (item.lang !== "en-US") {
+        return {
+          text: "",
+          isCustom: false,
+          isSame: false,
+          nonEnglish: true
+        };
+      }
+      const generated = generateSimpleParaphrase(item.en);
+      const isSame = generated.toLowerCase() === (item.en || "").trim().toLowerCase();
+      return {
+        text: generated,
+        isCustom: false,
+        isSame
+      };
+    }
+
+    function buildCustomIdiomRegex(phrase) {
+      const escaped = phrase.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const withGap = escaped.replace(/\s*\\\.\\\.\\\.\s*/g, "(?:\\s+\\S+){1,3}\\s+");
+      return new RegExp(withGap, "gi");
+    }
+
+    function analyzeItemIdioms(item) {
+      const text = item.en || "";
+      const hasCustom = Array.isArray(item.idioms) && item.idioms.length > 0;
+      const candidates = [];
+
+      if (hasCustom) {
+        item.idioms.forEach(entry => {
+          if (!entry || !entry.phrase) return;
+          const rx = buildCustomIdiomRegex(entry.phrase);
+          let m;
+          let foundRange = false;
+          while ((m = rx.exec(text)) !== null) {
+            foundRange = true;
+            candidates.push({
+              start: m.index,
+              end: m.index + m[0].length,
+              matchedText: m[0],
+              base: entry.phrase,
+              meaning: entry.meaning || ""
+            });
+          }
+          if (!foundRange) {
+            candidates.push({
+              start: -1,
+              end: -1,
+              matchedText: entry.phrase,
+              base: entry.phrase,
+              meaning: entry.meaning || ""
+            });
+          }
+        });
+      } else if (item.lang === "en-US") {
+        COMPILED_EN_IDIOMS.forEach(def => {
+          def.regex.lastIndex = 0;
+          let m;
+          while ((m = def.regex.exec(text)) !== null) {
+            candidates.push({
+              start: m.index,
+              end: m.index + m[0].length,
+              matchedText: m[0],
+              base: def.base,
+              meaning: def.meaning
+            });
+          }
+        });
+      }
+
+      const ranged = candidates
+        .filter(c => c.start >= 0)
+        .sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.start - b.start);
+
+      const acceptedRanges = [];
+      ranged.forEach(c => {
+        const overlaps = acceptedRanges.some(r => !(c.end <= r.start || c.start >= r.end));
+        if (!overlaps) {
+          acceptedRanges.push(c);
+        }
+      });
+
+      acceptedRanges.sort((a, b) => a.start - b.start);
+
+      const nonRanged = candidates.filter(c => c.start < 0);
+      const allPicked = [...acceptedRanges, ...nonRanged];
+
+      const uniqueList = [];
+      const seenBases = new Set();
+      allPicked.forEach(c => {
+        const key = c.base.toLowerCase();
+        if (!seenBases.has(key)) {
+          seenBases.add(key);
+          uniqueList.push(c);
+        }
+      });
+
+      return { ranges: acceptedRanges, list: uniqueList, isCustom: hasCustom };
+    }
+
+    function renderHighlightedEnHtml(text, ranges, enableHighlight) {
+      if (!enableHighlight || !ranges || ranges.length === 0) {
+        return escapeHtml(text);
+      }
+      let html = "";
+      let cursor = 0;
+      ranges.forEach(r => {
+        if (r.start > cursor) {
+          html += escapeHtml(text.slice(cursor, r.start));
+        }
+        const tip = r.meaning ? ` title="${escapeHtml(r.base + " : " + r.meaning)}"` : "";
+        html += `<mark class="idiom-hl"${tip}>${escapeHtml(text.slice(r.start, r.end))}</mark>`;
+        cursor = r.end;
+      });
+      if (cursor < text.length) {
+        html += escapeHtml(text.slice(cursor));
+      }
+      return html;
+    }
+
+    function parseIdiomInputString(rawStr) {
+      if (!rawStr || !rawStr.trim()) return [];
+      return rawStr
+        .split(/[,、;；\n]+/)
+        .map(part => part.trim())
+        .filter(Boolean)
+        .map(part => {
+          const m = part.split(/\s*[:：=→]\s*/);
+          if (m.length >= 2) {
+            return { phrase: m[0].trim(), meaning: m.slice(1).join(" / ").trim() };
+          }
+          return { phrase: part, meaning: "" };
+        })
+        .filter(x => x.phrase);
+    }
+
     const DEFAULT_ITEMS = [
       {
         id: crypto.randomUUID(),
@@ -935,10 +1893,10 @@
       },
       {
         id: crypto.randomUUID(),
-        jp: "チェックインですか？",
-        en: "Vous êtes ici pour l'enregistrement ?",
-        lang: "fr-FR",
-        tag: "接客",
+        jp: "突然のご案内となり恐縮ですが、何卒ご理解とご協力をお願い申し上げます。",
+        en: "Apologies for springing this on you at check-in, and thank you so much for bearing with us.",
+        lang: "en-US",
+        tag: "宿泊税",
         status: "review",
         revealed: false
       },
@@ -959,15 +1917,18 @@
     let currentFilter = "all";
     let shuffledIds = null;
     let isSortMode = false;
+    const editingIdiomIds = new Set();
+    const openParaphraseIds = new Set();
+    const editingParaphraseIds = new Set();
 
     // 発音判定の状態管理（セッション内保持）
     const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     let activeRecognition = null;
     let listeningItemId = null;
-    const pronResults = {}; // { [itemId]: { score, heard, tokensHtml, level, error } }
+    const pronResults = {};
 
     const listEl = document.getElementById("phraseList");
-    const autoSpeakEl = document.getElementById("autoSpeak");
+    const highlightIdiomsOptEl = document.getElementById("highlightIdiomsOpt");
     const importArea = document.getElementById("importArea");
     const backupArea = document.getElementById("backupArea");
     const bulkInput = document.getElementById("bulkInput");
@@ -980,6 +1941,8 @@
     const previewListEl = document.getElementById("previewList");
     const singleJpInput = document.getElementById("singleJpInput");
     const singleEnInput = document.getElementById("singleEnInput");
+    const singleSimpleInput = document.getElementById("singleSimpleInput");
+    const singleIdiomInput = document.getElementById("singleIdiomInput");
     const tagSuggestionsEl = document.getElementById("tagSuggestions");
     const langFilterBarEl = document.getElementById("langFilterBar");
     const tagFilterBarEl = document.getElementById("tagFilterBar");
@@ -1016,7 +1979,9 @@
           id: i.id || crypto.randomUUID(),
           lang: LANG_MAP[i.lang] ? i.lang : "en-US",
           tag: (i.tag || "").trim(),
-          bestScore: typeof i.bestScore === "number" ? i.bestScore : null
+          bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
+          idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
+          simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined
         }));
       } catch {
         return DEFAULT_ITEMS;
@@ -1357,9 +2322,31 @@
           }
           if (parts.length >= 2) {
             const left = parts[0].trim();
-            const right = parts.slice(1).join(" / ").trim();
-            if (left && right) {
-              parsedPairs.push(isSwap ? { jp: right, en: left } : { jp: left, en: right });
+            const second = parts[1].trim();
+            let simpleEn;
+            let idioms;
+
+            if (parts.length >= 3) {
+              const extras = parts.slice(2).map(s => s.trim()).filter(Boolean);
+              const remainingForIdioms = [];
+              extras.forEach(ext => {
+                if (/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i.test(ext)) {
+                  simpleEn = ext.replace(/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i, "").trim();
+                } else {
+                  remainingForIdioms.push(ext);
+                }
+              });
+              if (remainingForIdioms.length > 0) {
+                idioms = parseIdiomInputString(remainingForIdioms.join(" / "));
+              }
+            }
+
+            if (left && second) {
+              parsedPairs.push(
+                isSwap
+                  ? { jp: second, en: left, idioms, simpleEn }
+                  : { jp: left, en: second, idioms, simpleEn }
+              );
             }
           }
         });
@@ -1409,7 +2396,7 @@
       previewSummaryEl.innerHTML = `追加予定：${uniqueNew.length}件${skipText}`;
       const sample = uniqueNew.slice(0, 3);
       previewListEl.innerHTML = sample.map(p =>
-        `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span></li>`
+        `<li><span class="preview-en">${escapeHtml(p.en)}</span> → ${escapeHtml(p.jp)}</li>`
       ).join("") + (uniqueNew.length > 3 ? `<li>…ほか ${uniqueNew.length - 3}件</li>` : "");
     }
 
@@ -1543,6 +2530,130 @@
       `;
     }
 
+    function renderParaphraseBoxHtml(item) {
+      if (!openParaphraseIds.has(item.id)) return "";
+
+      const info = getParaphraseDisplayInfo(item);
+      const isEditing = editingParaphraseIds.has(item.id);
+      const currentVal = info.text || "";
+
+      if (isEditing) {
+        return `
+          <div class="paraphrase-box">
+            <div class="paraphrase-header">
+              <span class="paraphrase-title">🔄 パラフレーズ編集 <span class="paraphrase-level-tag">英検3級〜準2級レベル</span></span>
+            </div>
+            <div class="paraphrase-editor">
+              <input type="text" class="paraphrase-edit-input" placeholder="英検3級〜準2級レベルのやさしい英文を入力" value="${escapeHtml(currentVal)}" />
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-sm btn-primary btn-para-save" style="color:#fff;">保存</button>
+                ${info.isCustom ? `<button type="button" class="btn-sm btn-para-auto">自動変換に戻す</button>` : ""}
+                <button type="button" class="btn-sm btn-para-cancel">閉じる</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (info.nonEnglish && !info.text) {
+        return `
+          <div class="paraphrase-box">
+            <div class="paraphrase-header">
+              <span class="paraphrase-title">🔄 やさしい言い換え <span class="paraphrase-level-tag">カスタム入力</span></span>
+              <div class="paraphrase-actions">
+                <button type="button" class="btn-para-mini btn-para-edit">✏️ 入力</button>
+                <button type="button" class="btn-para-mini btn-para-close">✕</button>
+              </div>
+            </div>
+            <div class="paraphrase-note">自動パラフレーズは英語専用です。「✏️ 入力」から手動で言い換えを保存できます。</div>
+          </div>
+        `;
+      }
+
+      const bodyHtml = info.isSame
+        ? `<div class="paraphrase-text">${escapeHtml(info.text)}</div><div class="paraphrase-note">✨ すでに英検3級〜準2級レベルのシンプルな表現です（「✏️ 編集」で別表現も登録可）</div>`
+        : `<div class="paraphrase-text">${escapeHtml(info.text)}</div>`;
+
+      return `
+        <div class="paraphrase-box">
+          <div class="paraphrase-header">
+            <span class="paraphrase-title">🔄 やさしい言い換え <span class="paraphrase-level-tag">英検3級〜準2級レベル</span></span>
+            <div class="paraphrase-actions">
+              <button type="button" class="btn-para-mini btn-para-speak" title="言い換えを発音">🔊</button>
+              <button type="button" class="btn-para-mini btn-para-edit">✏️ 編集</button>
+              <button type="button" class="btn-para-mini btn-para-close">✕</button>
+            </div>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    function renderIdiomSectionHtml(item, idiomInfo) {
+      const isEditing = editingIdiomIds.has(item.id);
+      const list = idiomInfo.list;
+
+      if (list.length === 0 && !isEditing) {
+        return "";
+      }
+
+      let chipsHtml = "";
+      if (list.length > 0) {
+        chipsHtml = `<div class="idiom-list">` + list.map(entry => {
+          const matchedDiffers = entry.matchedText && entry.matchedText.toLowerCase() !== entry.base.toLowerCase();
+          const matchedNote = matchedDiffers ? `<span class="idiom-matched-note">（文中: ${escapeHtml(entry.matchedText)}）</span>` : "";
+          const meaningHtml = entry.meaning ? `<span class="idiom-meaning">${escapeHtml(entry.meaning)}</span>` : "";
+          const speakPhrase = entry.matchedText || entry.base.replace(/\s*\.\.\.\s*/g, " ");
+          return `
+            <div class="idiom-chip-row">
+              <div class="idiom-chip-info">
+                <span class="idiom-phrase">${escapeHtml(entry.base)}</span>${matchedNote}
+                ${meaningHtml}
+              </div>
+              <button type="button" class="btn-idiom-speak" data-phrase="${escapeHtml(speakPhrase)}" title="イディオムを発音">🔊</button>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      } else {
+        chipsHtml = `<div class="idiom-empty-note">登録された慣用表現はありません。下の欄から追加できます。</div>`;
+      }
+
+      let editorHtml = "";
+      if (isEditing) {
+        const currentRows = list.length > 0 ? list : [{ base: "", meaning: "" }];
+        const rowsHtml = currentRows.map((entry, idx) => `
+          <div class="idiom-edit-row" data-row-idx="${idx}">
+            <input type="text" class="idiom-edit-input idiom-in-phrase" placeholder="慣用表現（例: bear with）" value="${escapeHtml(entry.base)}" />
+            <input type="text" class="idiom-edit-input idiom-in-meaning" placeholder="意味（例: 〜を辛抱強く待つ）" value="${escapeHtml(entry.meaning || "")}" />
+            <button type="button" class="btn-sm btn-idiom-row-del" title="行を削除">✕</button>
+          </div>
+        `).join("");
+
+        editorHtml = `
+          <div class="idiom-editor">
+            <div class="idiom-edit-rows">${rowsHtml}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+              <button type="button" class="btn-sm btn-idiom-add-row">＋ 行を追加</button>
+              <button type="button" class="btn-sm btn-primary btn-idiom-save" style="color:#fff;">保存</button>
+              ${idiomInfo.isCustom ? `<button type="button" class="btn-sm btn-idiom-auto">自動検出に戻す</button>` : ""}
+              <button type="button" class="btn-sm btn-idiom-cancel">閉じる</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="idiom-pickup-box">
+          <div class="idiom-pickup-header">
+            <span class="idiom-pickup-title">💡 ピックアップ慣用表現・イディオム</span>
+            <button type="button" class="btn-idiom-edit-inline">${isEditing ? "編集中" : "✏️ 編集・追加"}</button>
+          </div>
+          ${chipsHtml}
+          ${editorHtml}
+        </div>
+      `;
+    }
+
     function render() {
       updateOrderButtons();
       renderLangControls();
@@ -1564,7 +2675,9 @@
         return;
       }
 
+      const enableIdiomHighlight = highlightIdiomsOptEl.checked;
       listEl.innerHTML = "";
+
       filtered.forEach((item, visibleIndex) => {
         const div = document.createElement("div");
         const showRevealed = !isSortMode && item.revealed;
@@ -1572,12 +2685,18 @@
         div.dataset.id = item.id;
 
         const langInfo = getLangInfo(item.lang);
+        const idiomInfo = analyzeItemIdioms(item);
+        const highlightedEnHtml = renderHighlightedEnHtml(item.en, idiomInfo.ranges, enableIdiomHighlight);
+
         const statusBadge = item.status === "mastered"
           ? `<span class="badge-sm status-mastered">覚えた</span>`
           : `<span class="badge-sm status-review">要復習</span>`;
         const langBadge = `<span class="badge-sm lang-badge">${langInfo.flag} ${langInfo.label}</span>`;
         const tagBadge = item.tag
           ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>`
+          : "";
+        const idiomBadge = idiomInfo.list.length > 0
+          ? `<span class="badge-sm idiom-count-badge">💡 慣用${idiomInfo.list.length}</span>`
           : "";
 
         let scoreBadge = "";
@@ -1591,7 +2710,8 @@
             <div class="item-main">
               <div class="drag-handle" title="ドラッグして移動">≡</div>
               <div class="item-content">
-                <div class="jp-text">${escapeHtml(item.jp)}</div>
+                <div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div>
+                <div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>
                 <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}</div>
               </div>
               <div class="sort-btns">
@@ -1623,26 +2743,43 @@
         ).join("");
 
         const isListening = listeningItemId === item.id;
-        const micLabel = isListening ? "⏹️ 停止" : "🎤 発音判定";
+        const isParaOpen = openParaphraseIds.has(item.id);
+        const micMiniLabel = isListening ? "⏹️ 停止" : "🎤 判定";
+        const micFullLabel = isListening ? "⏹️ 停止" : "🎤 発音判定";
+        const showParaMiniBtn = item.lang === "en-US" || typeof item.simpleEn === "string";
 
         div.innerHTML = `
           <div class="item-main">
             <input type="checkbox" class="item-checkbox" ${item.revealed ? "checked" : ""} />
             <div class="item-content">
-              <div class="jp-text">${escapeHtml(item.jp)}</div>
-              <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}${scoreBadge}</div>
-              <div class="en-panel">
-                <div class="en-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div>
-                <div class="en-actions">
-                  <button class="btn-sm btn-speak">🔊 発音</button>
-                  <button class="btn-sm btn-mic ${isListening ? "listening" : ""}">${micLabel}</button>
-                  <button class="btn-sm btn-again">もう一度</button>
-                  <button class="btn-sm btn-ok">覚えた</button>
-                  <button class="btn-sm btn-tag-edit">🏷️ タグ</button>
-                  <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
-                  <button class="btn-del" title="削除">削除</button>
+              <div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+              <div class="meta-row">
+                <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
+                <div class="quick-audio-btns">
+                  ${showParaMiniBtn ? `<button type="button" class="btn-mini btn-mini-para ${isParaOpen ? "active" : ""}" title="英検3級〜準2級レベルに言い換え">🔄 易しく</button>` : ""}
+                  <button type="button" class="btn-mini btn-mini-speak" title="音声を聞く">🔊</button>
+                  <button type="button" class="btn-mini btn-mini-mic ${isListening ? "listening" : ""}" title="発音判定">${micMiniLabel}</button>
                 </div>
-                ${renderPronPanelHtml(item, langInfo)}
+              </div>
+              ${renderParaphraseBoxHtml(item)}
+              ${renderPronPanelHtml(item, langInfo)}
+              <div class="reveal-panel">
+                <div class="jp-revealed-box">
+                  <div class="jp-revealed-label">日本語訳</div>
+                  <div class="jp-revealed-text">${escapeHtml(item.jp)}</div>
+                </div>
+                ${renderIdiomSectionHtml(item, idiomInfo)}
+                <div class="panel-actions">
+                  <button type="button" class="btn-sm btn-speak">🔊 発音</button>
+                  <button type="button" class="btn-sm btn-mic ${isListening ? "listening" : ""}">${micFullLabel}</button>
+                  <button type="button" class="btn-sm btn-para-panel ${isParaOpen ? "active" : ""}">🔄 言い換え</button>
+                  <button type="button" class="btn-sm btn-again">もう一度</button>
+                  <button type="button" class="btn-sm btn-ok">覚えた</button>
+                  <button type="button" class="btn-sm btn-idiom-btn">💡 イディオム</button>
+                  <button type="button" class="btn-sm btn-tag-edit">🏷️ タグ</button>
+                  <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
+                  <button type="button" class="btn-del" title="削除">削除</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1651,17 +2788,22 @@
         const checkbox = div.querySelector(".item-checkbox");
         const mainArea = div.querySelector(".item-main");
 
+        // タップ時は日本語表示の開閉のみ（音声は鳴らさない）
         const toggleReveal = (e) => {
-          if (e.target.closest(".en-actions") || e.target.closest(".pron-result")) return;
+          if (
+            e.target.closest(".quick-audio-btns") ||
+            e.target.closest(".paraphrase-box") ||
+            e.target.closest(".reveal-panel") ||
+            e.target.closest(".pron-result")
+          ) {
+            return;
+          }
           item.revealed = !item.revealed;
-          if (!item.revealed && listeningItemId === item.id) {
-            stopRecognition();
+          if (!item.revealed) {
+            editingIdiomIds.delete(item.id);
           }
           saveItems();
           render();
-          if (item.revealed && autoSpeakEl.checked) {
-            speak(item.en, item.lang);
-          }
         };
 
         mainArea.addEventListener("click", (e) => {
@@ -1670,16 +2812,109 @@
         });
         checkbox.addEventListener("change", () => {
           item.revealed = checkbox.checked;
-          if (!item.revealed && listeningItemId === item.id) {
-            stopRecognition();
+          if (!item.revealed) {
+            editingIdiomIds.delete(item.id);
           }
           saveItems();
           render();
-          if (item.revealed && autoSpeakEl.checked) {
-            speak(item.en, item.lang);
-          }
         });
 
+        // パラフレーズ専用ボタン（クイック＆展開パネル共通）
+        const toggleParaphrase = (e) => {
+          e.stopPropagation();
+          if (openParaphraseIds.has(item.id)) {
+            openParaphraseIds.delete(item.id);
+            editingParaphraseIds.delete(item.id);
+          } else {
+            openParaphraseIds.add(item.id);
+          }
+          render();
+        };
+
+        const miniParaBtn = div.querySelector(".btn-mini-para");
+        if (miniParaBtn) {
+          miniParaBtn.addEventListener("click", toggleParaphrase);
+        }
+        div.querySelector(".btn-para-panel").addEventListener("click", toggleParaphrase);
+
+        // パラフレーズボックス内のイベント
+        const paraBoxEl = div.querySelector(".paraphrase-box");
+        if (paraBoxEl) {
+          paraBoxEl.addEventListener("click", (e) => e.stopPropagation());
+
+          const paraSpeakBtn = paraBoxEl.querySelector(".btn-para-speak");
+          if (paraSpeakBtn) {
+            paraSpeakBtn.addEventListener("click", () => {
+              if (listeningItemId) stopRecognition();
+              const info = getParaphraseDisplayInfo(item);
+              if (info.text) speak(info.text, item.lang);
+            });
+          }
+
+          const paraEditBtn = paraBoxEl.querySelector(".btn-para-edit");
+          if (paraEditBtn) {
+            paraEditBtn.addEventListener("click", () => {
+              editingParaphraseIds.add(item.id);
+              render();
+            });
+          }
+
+          const paraCloseBtn = paraBoxEl.querySelector(".btn-para-close");
+          if (paraCloseBtn) {
+            paraCloseBtn.addEventListener("click", () => {
+              openParaphraseIds.delete(item.id);
+              editingParaphraseIds.delete(item.id);
+              render();
+            });
+          }
+
+          const paraSaveBtn = paraBoxEl.querySelector(".btn-para-save");
+          if (paraSaveBtn) {
+            paraSaveBtn.addEventListener("click", () => {
+              const val = paraBoxEl.querySelector(".paraphrase-edit-input").value.trim();
+              if (val) {
+                item.simpleEn = val;
+              } else {
+                delete item.simpleEn;
+              }
+              editingParaphraseIds.delete(item.id);
+              saveItems();
+              render();
+            });
+          }
+
+          const paraAutoBtn = paraBoxEl.querySelector(".btn-para-auto");
+          if (paraAutoBtn) {
+            paraAutoBtn.addEventListener("click", () => {
+              delete item.simpleEn;
+              editingParaphraseIds.delete(item.id);
+              saveItems();
+              render();
+            });
+          }
+
+          const paraCancelBtn = paraBoxEl.querySelector(".btn-para-cancel");
+          if (paraCancelBtn) {
+            paraCancelBtn.addEventListener("click", () => {
+              editingParaphraseIds.delete(item.id);
+              render();
+            });
+          }
+        }
+
+        // クイック発音＆判定ボタン
+        div.querySelector(".btn-mini-speak").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (listeningItemId) stopRecognition();
+          speak(item.en, item.lang);
+        });
+
+        div.querySelector(".btn-mini-mic").addEventListener("click", (e) => {
+          e.stopPropagation();
+          togglePronunciationCheck(item);
+        });
+
+        // 展開パネル内ボタン
         div.querySelector(".btn-speak").addEventListener("click", (e) => {
           e.stopPropagation();
           if (listeningItemId) stopRecognition();
@@ -1696,6 +2931,9 @@
           if (listeningItemId === item.id) stopRecognition();
           item.status = "review";
           item.revealed = false;
+          editingIdiomIds.delete(item.id);
+          openParaphraseIds.delete(item.id);
+          editingParaphraseIds.delete(item.id);
           saveItems();
           render();
         });
@@ -1705,9 +2943,91 @@
           if (listeningItemId === item.id) stopRecognition();
           item.status = "mastered";
           item.revealed = false;
+          editingIdiomIds.delete(item.id);
+          openParaphraseIds.delete(item.id);
+          editingParaphraseIds.delete(item.id);
           saveItems();
           render();
         });
+
+        const toggleIdiomEditor = (e) => {
+          e.stopPropagation();
+          if (editingIdiomIds.has(item.id)) {
+            editingIdiomIds.delete(item.id);
+          } else {
+            editingIdiomIds.add(item.id);
+          }
+          render();
+        };
+
+        div.querySelector(".btn-idiom-btn").addEventListener("click", toggleIdiomEditor);
+        const inlineEditBtn = div.querySelector(".btn-idiom-edit-inline");
+        if (inlineEditBtn) {
+          inlineEditBtn.addEventListener("click", toggleIdiomEditor);
+        }
+
+        // イディオム個別発音ボタン
+        div.querySelectorAll(".btn-idiom-speak").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (listeningItemId) stopRecognition();
+            speak(btn.dataset.phrase, item.lang);
+          });
+        });
+
+        // イディオムインライン編集イベント
+        const editorEl = div.querySelector(".idiom-editor");
+        if (editorEl) {
+          editorEl.addEventListener("click", (e) => e.stopPropagation());
+
+          editorEl.querySelectorAll(".btn-idiom-row-del").forEach(btn => {
+            btn.addEventListener("click", () => {
+              btn.closest(".idiom-edit-row").remove();
+            });
+          });
+
+          editorEl.querySelector(".btn-idiom-add-row").addEventListener("click", () => {
+            const rowsContainer = editorEl.querySelector(".idiom-edit-rows");
+            const row = document.createElement("div");
+            row.className = "idiom-edit-row";
+            row.innerHTML = `
+              <input type="text" class="idiom-edit-input idiom-in-phrase" placeholder="慣用表現（例: bear with）" />
+              <input type="text" class="idiom-edit-input idiom-in-meaning" placeholder="意味（例: 〜を辛抱強く待つ）" />
+              <button type="button" class="btn-sm btn-idiom-row-del" title="行を削除">✕</button>
+            `;
+            row.querySelector(".btn-idiom-row-del").addEventListener("click", () => row.remove());
+            rowsContainer.appendChild(row);
+          });
+
+          editorEl.querySelector(".btn-idiom-save").addEventListener("click", () => {
+            const rows = Array.from(editorEl.querySelectorAll(".idiom-edit-row"));
+            const updated = rows
+              .map(r => ({
+                phrase: r.querySelector(".idiom-in-phrase").value.trim(),
+                meaning: r.querySelector(".idiom-in-meaning").value.trim()
+              }))
+              .filter(x => x.phrase);
+            item.idioms = updated;
+            editingIdiomIds.delete(item.id);
+            saveItems();
+            render();
+          });
+
+          const autoBtn = editorEl.querySelector(".btn-idiom-auto");
+          if (autoBtn) {
+            autoBtn.addEventListener("click", () => {
+              delete item.idioms;
+              editingIdiomIds.delete(item.id);
+              saveItems();
+              render();
+            });
+          }
+
+          editorEl.querySelector(".btn-idiom-cancel").addEventListener("click", () => {
+            editingIdiomIds.delete(item.id);
+            render();
+          });
+        }
 
         div.querySelector(".btn-tag-edit").addEventListener("click", (e) => {
           e.stopPropagation();
@@ -1735,6 +3055,9 @@
             shuffledIds = shuffledIds.filter(id => id !== item.id);
           }
           delete pronResults[item.id];
+          editingIdiomIds.delete(item.id);
+          openParaphraseIds.delete(item.id);
+          editingParaphraseIds.delete(item.id);
           saveItems();
           render();
         });
@@ -1748,6 +3071,10 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
+
+    highlightIdiomsOptEl.addEventListener("change", () => {
+      render();
+    });
 
     // パネル開閉
     document.getElementById("toggleImportBtn").addEventListener("click", () => {
@@ -1808,7 +3135,7 @@
       }
 
       for (let i = uniqueNew.length - 1; i >= 0; i--) {
-        items.unshift({
+        const newObj = {
           id: crypto.randomUUID(),
           jp: uniqueNew[i].jp,
           en: uniqueNew[i].en,
@@ -1817,7 +3144,14 @@
           status: "review",
           revealed: false,
           bestScore: null
-        });
+        };
+        if (uniqueNew[i].idioms && uniqueNew[i].idioms.length > 0) {
+          newObj.idioms = uniqueNew[i].idioms;
+        }
+        if (uniqueNew[i].simpleEn) {
+          newObj.simpleEn = uniqueNew[i].simpleEn;
+        }
+        items.unshift(newObj);
       }
 
       saveItems();
@@ -1833,11 +3167,13 @@
     document.getElementById("addSingleBtn").addEventListener("click", () => {
       const jp = singleJpInput.value.trim();
       const en = singleEnInput.value.trim();
+      const simpleEn = singleSimpleInput.value.trim();
       const lang = bulkLangSelect.value;
       const tag = bulkTagInput.value.trim();
+      const customIdioms = parseIdiomInputString(singleIdiomInput.value);
 
       if (!jp || !en) {
-        alert("日本語と外国語の両方を入力してください。");
+        alert("外国語と日本語の両方を入力してください。");
         return;
       }
 
@@ -1847,7 +3183,7 @@
         return;
       }
 
-      items.unshift({
+      const newObj = {
         id: crypto.randomUUID(),
         jp,
         en,
@@ -1856,15 +3192,25 @@
         status: "review",
         revealed: false,
         bestScore: null
-      });
+      };
+      if (customIdioms.length > 0) {
+        newObj.idioms = customIdioms;
+      }
+      if (simpleEn) {
+        newObj.simpleEn = simpleEn;
+      }
+
+      items.unshift(newObj);
 
       saveItems();
       singleJpInput.value = "";
       singleEnInput.value = "";
+      singleSimpleInput.value = "";
+      singleIdiomInput.value = "";
       currentLang = lang;
       if (tag) currentTag = tag;
       render();
-      singleJpInput.focus();
+      singleEnInput.focus();
     });
 
     // バックアップ保存
@@ -1907,7 +3253,9 @@
               tag: typeof i.tag === "string" ? i.tag.trim() : "",
               status: i.status === "mastered" ? "mastered" : "review",
               revealed: false,
-              bestScore: typeof i.bestScore === "number" ? i.bestScore : null
+              bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
+              idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
+              simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined
             }));
 
           if (validItems.length === 0) {
@@ -1920,6 +3268,9 @@
             items = validItems;
             shuffledIds = null;
             isSortMode = false;
+            editingIdiomIds.clear();
+            openParaphraseIds.clear();
+            editingParaphraseIds.clear();
             currentLang = "ALL";
             currentTag = "ALL";
             saveItems();
@@ -1950,7 +3301,7 @@
     sortModeBtn.addEventListener("click", () => {
       if (!isSortMode) {
         stopRecognition();
-        shuffledIds = null; // カスタム順を直接編集するためシャッフル解除
+        shuffledIds = null;
         isSortMode = true;
       } else {
         isSortMode = false;
@@ -1963,7 +3314,7 @@
       render();
     });
 
-    // シャッフル（元の順番を壊さず表示順のみランダム化）
+    // シャッフル
     shuffleBtn.addEventListener("click", () => {
       isSortMode = false;
       const ids = items.map(i => i.id);
@@ -1981,9 +3332,12 @@
       render();
     });
 
-    // チェック全解除
+    // 表示を全閉じ
     document.getElementById("resetChecksBtn").addEventListener("click", () => {
       stopRecognition();
+      editingIdiomIds.clear();
+      openParaphraseIds.clear();
+      editingParaphraseIds.clear();
       items.forEach(i => i.revealed = false);
       saveItems();
       render();
