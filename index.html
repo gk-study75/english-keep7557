@@ -21,6 +21,9 @@
       --teal: #00796b;
       --teal-light: #e0f2f1;
       --teal-border: #80cbc4;
+      --indigo: #3949ab;
+      --indigo-light: #e8eaf6;
+      --indigo-border: #9fa8da;
       --orange: #e37400;
       --orange-light: #fef3e0;
       --amber-bg: #fff8e1;
@@ -1123,6 +1126,18 @@
       border-color: var(--teal);
     }
 
+    .btn-mini-polite {
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+      background: #fff;
+    }
+    .btn-mini-polite:hover { background: var(--indigo-light); }
+    .btn-mini-polite.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
     .btn-mini-mic {
       color: #c5221f;
       border-color: #f28b82;
@@ -1262,6 +1277,67 @@
       background: #fff;
       color: var(--text);
       margin-bottom: 6px;
+    }
+
+    /* 他言語向け 本格・丁寧表現ボックス */
+    .paraphrase-box.polite-box {
+      background: var(--indigo-light);
+      border-color: var(--indigo-border);
+      border-left-color: var(--indigo);
+    }
+    .paraphrase-box.polite-box .paraphrase-title { color: var(--indigo); }
+    .paraphrase-box.polite-box .paraphrase-level-tag {
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+    }
+    .paraphrase-box.polite-box .btn-para-mini {
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+    }
+    .paraphrase-box.polite-box .btn-para-mini:hover { background: #c5cae9; }
+    .paraphrase-box.polite-box .paraphrase-text { color: #1a237e; }
+    .paraphrase-box.polite-box .paraphrase-note { color: #283593; }
+    .paraphrase-box.polite-box .paraphrase-edit-input { border-color: var(--indigo-border); }
+
+    .btn-polite-btn {
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+      background: #f3f4fc;
+    }
+    .btn-polite-btn:hover { background: var(--indigo-light); }
+
+    .preview-polite {
+      color: var(--indigo);
+      font-size: 0.76rem;
+      margin-left: 4px;
+    }
+
+    .exam-polite-subbox {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--indigo-light);
+      border: 1px solid var(--indigo-border);
+      border-left: 3px solid var(--indigo);
+    }
+    .exam-polite-subbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .exam-polite-subbox-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+    .exam-polite-subbox-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1a237e;
+      line-height: 1.45;
+      word-break: break-word;
     }
 
     /* タップ展開される裏面エリア */
@@ -1981,13 +2057,13 @@
                 <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
               </label>
             </div>
-            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;いらっしゃいませ！ / Добро пожаловать! / 読み: ダブロー パジャーラヴァチ！&#10;※3列目以降に「/ 読み: カタカナ」「/ 言い換え: 易しい表現」「/ 慣用表現: 意味」を登録可"></textarea>
+            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例（英語以外）：&#10;チェックアウトは10時です。 / Выезд до 10 утра. / 読み: ヴィーイズト ダ ヂシチー ウトラー。 / 本格: Выезд из номера до 10 утра. / 本格読み: ヴィーイズト イズ ノーミラ ダ ヂシチー ウトラー。"></textarea>
             <div class="preview-box" id="previewBox">
               <div class="preview-summary" id="previewSummary"></div>
               <ul class="preview-list" id="previewList"></ul>
             </div>
             <div class="hint">
-              ※3列目に「/ 読み: カタカナ」を書くと発音ガイド専用欄に登録されます（音声再生・発音判定には干渉しません）。英語は慣用表現の自動検出・言い換えにも対応。
+              ※「/ 読み: カタカナ」「/ 本格: 丁寧な表現」「/ 本格読み: カタカナ」を付けると専用欄へ自動登録されます（英語は慣用表現の自動検出・易しい言い換えに対応）。
             </div>
             <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
           </div>
@@ -1999,16 +2075,26 @@
               <input type="text" id="singleJpInput" class="text-input" placeholder="例：チェックイン時に突然のご案内となり恐縮です。" />
             </div>
             <div class="field-group">
-              <label for="singleEnInput">外国語（英検2級〜準1級レベル）</label>
+              <label for="singleEnInput" id="singleEnLabel">外国語（英検2級〜準1級レベル）</label>
               <input type="text" id="singleEnInput" class="text-input" placeholder="例：Apologies for springing this on you at check-in." />
             </div>
             <div class="field-group">
               <label for="singleKanaInput">🗣️ カタカナ発音ガイド ※他言語に便利・空欄OK</label>
               <input type="text" id="singleKanaInput" class="text-input" placeholder="例：ダブロー パジャーラヴァチ！" />
             </div>
-            <div class="field-group">
-              <label for="singleSimpleInput">やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
+            <div class="field-group" id="singleSimpleField">
+              <label for="singleSimpleInput">🔄 やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
               <input type="text" id="singleSimpleInput" class="text-input" placeholder="例：Sorry for telling you this suddenly at check-in." />
+            </div>
+            <div id="singlePoliteFields" style="display:none;">
+              <div class="field-group">
+                <label for="singlePoliteInput">⬆️ 本格・丁寧表現（プロ水準）※空欄OK</label>
+                <input type="text" id="singlePoliteInput" class="text-input" placeholder="例：Выезд из номера до 10 утра." />
+              </div>
+              <div class="field-group">
+                <label for="singlePoliteKanaInput">🗣️ 本格表現のカタカナ読み ※空欄OK</label>
+                <input type="text" id="singlePoliteKanaInput" class="text-input" placeholder="例：ヴィーイズト イズ ノーミラ ダ ヂシチー ウトラー。" />
+              </div>
             </div>
             <div class="field-group">
               <label for="singleIdiomInput">ピックアップ慣用表現・意味 ※空欄なら自動検出</label>
@@ -2964,25 +3050,37 @@
     }
 
     function getParaphraseDisplayInfo(item) {
-      if (typeof item.simpleEn === "string" && item.simpleEn.trim()) {
-        return {
-          text: item.simpleEn.trim(),
-          isCustom: true,
-          isSame: false
-        };
-      }
       if (item.lang !== "en-US") {
+        const politeText = (typeof item.politeEn === "string" && item.politeEn.trim())
+          ? item.politeEn.trim()
+          : (typeof item.simpleEn === "string" && item.simpleEn.trim() ? item.simpleEn.trim() : "");
+        const politeKana = (typeof item.politeKana === "string" && item.politeKana.trim())
+          ? item.politeKana.trim()
+          : "";
         return {
-          text: "",
-          isCustom: false,
+          mode: "polite",
+          text: politeText,
+          kana: politeKana,
+          isCustom: !!politeText,
           isSame: false,
           nonEnglish: true
+        };
+      }
+      if (typeof item.simpleEn === "string" && item.simpleEn.trim()) {
+        return {
+          mode: "simple",
+          text: item.simpleEn.trim(),
+          kana: "",
+          isCustom: true,
+          isSame: false
         };
       }
       const generated = generateSimpleParaphrase(item.en);
       const isSame = generated.toLowerCase() === (item.en || "").trim().toLowerCase();
       return {
+        mode: "simple",
         text: generated,
+        kana: "",
         isCustom: false,
         isSame
       };
@@ -3210,6 +3308,11 @@
     const singleEnInput = document.getElementById("singleEnInput");
     const singleKanaInput = document.getElementById("singleKanaInput");
     const singleSimpleInput = document.getElementById("singleSimpleInput");
+    const singleEnLabelEl = document.getElementById("singleEnLabel");
+    const singleSimpleFieldEl = document.getElementById("singleSimpleField");
+    const singlePoliteFieldsEl = document.getElementById("singlePoliteFields");
+    const singlePoliteInput = document.getElementById("singlePoliteInput");
+    const singlePoliteKanaInput = document.getElementById("singlePoliteKanaInput");
     const singleIdiomInput = document.getElementById("singleIdiomInput");
     const tagSuggestionsEl = document.getElementById("tagSuggestions");
     const langFilterBarEl = document.getElementById("langFilterBar");
@@ -3297,7 +3400,9 @@
           bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
           idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
           simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined,
-          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined
+          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
+          politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
+          politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined
         }));
       } catch {
         return DEFAULT_ITEMS;
@@ -3855,6 +3960,8 @@
             const second = parts[1].trim();
             let simpleEn;
             let kana;
+            let politeEn;
+            let politeKana;
             let idioms;
 
             if (parts.length >= 3) {
@@ -3863,6 +3970,10 @@
               extras.forEach(ext => {
                 if (/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i.test(ext)) {
                   simpleEn = ext.replace(/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i, "").trim();
+                } else if (/^(?:🗣️\s*|⬆️\s*)?(?:本格読み|丁寧読み|上級読み|本格発音|丁寧発音|polite_?kana|formal_?kana)\s*[:：=]\s*/i.test(ext)) {
+                  politeKana = ext.replace(/^(?:🗣️\s*|⬆️\s*)?(?:本格読み|丁寧読み|上級読み|本格発音|丁寧発音|polite_?kana|formal_?kana)\s*[:：=]\s*/i, "").trim();
+                } else if (/^(?:⬆️\s*)?(?:本格|丁寧|上級|プロ|formal|polite|advanced)\s*[:：=]\s*/i.test(ext)) {
+                  politeEn = ext.replace(/^(?:⬆️\s*)?(?:本格|丁寧|上級|プロ|formal|polite|advanced)\s*[:：=]\s*/i, "").trim();
                 } else if (/^(?:🗣️\s*)?(?:読み|よみ|発音|カタカナ|kana|pron|reading)\s*[:：=]\s*/i.test(ext)) {
                   kana = ext.replace(/^(?:🗣️\s*)?(?:読み|よみ|発音|カタカナ|kana|pron|reading)\s*[:：=]\s*/i, "").trim();
                 } else {
@@ -3877,8 +3988,8 @@
             if (left && second) {
               parsedPairs.push(
                 isSwap
-                  ? { jp: second, en: left, idioms, simpleEn, kana }
-                  : { jp: left, en: second, idioms, simpleEn, kana }
+                  ? { jp: second, en: left, idioms, simpleEn, kana, politeEn, politeKana }
+                  : { jp: left, en: second, idioms, simpleEn, kana, politeEn, politeKana }
               );
             }
           }
@@ -3930,7 +4041,8 @@
       const sample = uniqueNew.slice(0, 3);
       previewListEl.innerHTML = sample.map(p => {
         const kanaPreview = p.kana ? `<div class="preview-kana">🗣️ ${escapeHtml(p.kana)}</div>` : "";
-        return `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span>${kanaPreview}</li>`;
+        const politePreview = p.politeEn ? `<div class="preview-polite">⬆️ 丁寧: ${escapeHtml(p.politeEn)}</div>` : "";
+        return `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span>${kanaPreview}${politePreview}</li>`;
       }).join("") + (uniqueNew.length > 3 ? `<li>…ほか ${uniqueNew.length - 3}件</li>` : "");
     }
 
@@ -4179,9 +4291,67 @@
       if (!openParaphraseIds.has(item.id)) return "";
 
       const info = getParaphraseDisplayInfo(item);
+      const langInfo = getLangInfo(item.lang);
       const isEditing = editingParaphraseIds.has(item.id);
       const currentVal = info.text || "";
+      const currentKana = info.kana || "";
 
+      // --- 英語以外：⬆️ 本格・丁寧表現（プロ水準）モード ---
+      if (info.mode === "polite") {
+        if (isEditing) {
+          return `
+            <div class="paraphrase-box polite-box">
+              <div class="paraphrase-header">
+                <span class="paraphrase-title">⬆️ 本格・丁寧表現を編集 <span class="paraphrase-level-tag">プロ水準</span></span>
+              </div>
+              <div class="paraphrase-editor">
+                <input type="text" class="paraphrase-edit-input para-in-text" placeholder="より丁寧な本格表現を入力（空欄で削除）" value="${escapeHtml(currentVal)}" />
+                <input type="text" class="paraphrase-edit-input para-in-kana" placeholder="🗣️ 本格表現のカタカナ発音ガイド（空欄OK）" value="${escapeHtml(currentKana)}" />
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn-sm btn-primary btn-para-save" style="color:#fff;">保存</button>
+                  <button type="button" class="btn-sm btn-para-cancel">閉じる</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (!info.text) {
+          return `
+            <div class="paraphrase-box polite-box">
+              <div class="paraphrase-header">
+                <span class="paraphrase-title">⬆️ 本格・丁寧表現 <span class="paraphrase-level-tag">プロ水準</span></span>
+                <div class="paraphrase-actions">
+                  <button type="button" class="btn-para-mini btn-para-edit">✏️ 登録</button>
+                  <button type="button" class="btn-para-mini btn-para-close">✕</button>
+                </div>
+              </div>
+              <div class="paraphrase-note">まだ本格・丁寧表現が未登録です。「✏️ 登録」から追加できます。</div>
+            </div>
+          `;
+        }
+
+        const politeKanaHtml = (showKanaOptEl.checked && info.kana)
+          ? `<div class="kana-guide-line"><span class="kana-guide-icon">🗣️</span>${escapeHtml(info.kana)}</div>`
+          : "";
+
+        return `
+          <div class="paraphrase-box polite-box">
+            <div class="paraphrase-header">
+              <span class="paraphrase-title">⬆️ 本格・丁寧表現 <span class="paraphrase-level-tag">プロ水準</span></span>
+              <div class="paraphrase-actions">
+                <button type="button" class="btn-para-mini btn-para-speak" title="本格表現を発音">🔊</button>
+                <button type="button" class="btn-para-mini btn-para-edit" title="編集">✏️</button>
+                <button type="button" class="btn-para-mini btn-para-close" title="閉じる">✕</button>
+              </div>
+            </div>
+            <div class="paraphrase-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(info.text)}</div>
+            ${politeKanaHtml}
+          </div>
+        `;
+      }
+
+      // --- 英語：🔄 やさしい言い換え（英検3〜準2級）モード ---
       if (isEditing) {
         return `
           <div class="paraphrase-box">
@@ -4189,28 +4359,13 @@
               <span class="paraphrase-title">🔄 言い換え編集 <span class="paraphrase-level-tag">英検3〜準2級</span></span>
             </div>
             <div class="paraphrase-editor">
-              <input type="text" class="paraphrase-edit-input" placeholder="英検3級〜準2級レベルのやさしい英文を入力" value="${escapeHtml(currentVal)}" />
+              <input type="text" class="paraphrase-edit-input para-in-text" placeholder="英検3級〜準2級レベルのやさしい英文を入力" value="${escapeHtml(currentVal)}" />
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn-sm btn-primary btn-para-save" style="color:#fff;">保存</button>
                 ${info.isCustom ? `<button type="button" class="btn-sm btn-para-auto">自動変換に戻す</button>` : ""}
                 <button type="button" class="btn-sm btn-para-cancel">閉じる</button>
               </div>
             </div>
-          </div>
-        `;
-      }
-
-      if (info.nonEnglish && !info.text) {
-        return `
-          <div class="paraphrase-box">
-            <div class="paraphrase-header">
-              <span class="paraphrase-title">🔄 やさしい言い換え <span class="paraphrase-level-tag">カスタム</span></span>
-              <div class="paraphrase-actions">
-                <button type="button" class="btn-para-mini btn-para-edit">✏️ 入力</button>
-                <button type="button" class="btn-para-mini btn-para-close">✕</button>
-              </div>
-            </div>
-            <div class="paraphrase-note">自動パラフレーズは英語専用です。「✏️ 入力」から手動で言い換えを保存できます。</div>
           </div>
         `;
       }
@@ -4501,7 +4656,15 @@
         const isParaOpen = openParaphraseIds.has(item.id);
         const isEditDrawerOpen = openEditDrawerIds.has(item.id);
         const micMiniLabel = isListening ? "⏹️ 停止" : "🎤 判定";
-        const showParaMiniBtn = item.lang === "en-US" || typeof item.simpleEn === "string";
+        const isEnglish = item.lang === "en-US";
+        const hasPoliteText = !isEnglish && (
+          (typeof item.politeEn === "string" && item.politeEn.trim().length > 0) ||
+          (typeof item.simpleEn === "string" && item.simpleEn.trim().length > 0)
+        );
+        const showParaMiniBtn = isEnglish || hasPoliteText;
+        const paraMiniBtnClass = isEnglish ? "btn-mini-para" : "btn-mini-polite";
+        const paraMiniBtnLabel = isEnglish ? "🔄 易しく" : "⬆️ 丁寧に";
+        const paraMiniBtnTitle = isEnglish ? "英検3級〜準2級レベルに言い換え" : "本格的な丁寧表現（プロ水準）を表示";
 
         const kanaGuideHtml = (showKanaOptEl.checked && item.kana)
           ? `<div class="kana-guide-line"><span class="kana-guide-icon">🗣️</span>${escapeHtml(item.kana)}</div>`
@@ -4530,6 +4693,7 @@
           ? `
             <div class="item-edit-drawer">
               <button type="button" class="btn-sm btn-kana-btn">🗣️ 読み</button>
+              ${!isEnglish ? `<button type="button" class="btn-sm btn-polite-btn">⬆️ 丁寧表現</button>` : ""}
               <button type="button" class="btn-sm btn-idiom-btn">💡 イディオム</button>
               <button type="button" class="btn-sm btn-tag-edit">🏷️ タグ</button>
               <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
@@ -4546,7 +4710,7 @@
               <div class="meta-row">
                 <div class="meta-badges">${statusBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
                 <div class="quick-audio-btns">
-                  ${showParaMiniBtn ? `<button type="button" class="btn-mini btn-mini-para ${isParaOpen ? "active" : ""}" title="英検3級〜準2級レベルに言い換え">🔄 易しく</button>` : ""}
+                  ${showParaMiniBtn ? `<button type="button" class="btn-mini ${paraMiniBtnClass} ${isParaOpen ? "active" : ""}" title="${paraMiniBtnTitle}">${paraMiniBtnLabel}</button>` : ""}
                   <button type="button" class="btn-mini btn-mini-speak" title="音声を聞く">🔊</button>
                   <button type="button" class="btn-mini btn-mini-mic ${isListening ? "listening" : ""}" title="発音判定">${micMiniLabel}</button>
                 </div>
@@ -4613,7 +4777,7 @@
           render();
         };
 
-        const miniParaBtn = div.querySelector(".btn-mini-para");
+        const miniParaBtn = div.querySelector(".btn-mini-para, .btn-mini-polite");
         if (miniParaBtn) {
           miniParaBtn.addEventListener("click", toggleParaphrase);
         }
@@ -4651,11 +4815,27 @@
           const paraSaveBtn = paraBoxEl.querySelector(".btn-para-save");
           if (paraSaveBtn) {
             paraSaveBtn.addEventListener("click", () => {
-              const val = paraBoxEl.querySelector(".paraphrase-edit-input").value.trim();
-              if (val) {
-                item.simpleEn = val;
-              } else {
+              const val = paraBoxEl.querySelector(".para-in-text").value.trim();
+              if (item.lang !== "en-US") {
+                const kanaInputEl = paraBoxEl.querySelector(".para-in-kana");
+                const kanaVal = kanaInputEl ? kanaInputEl.value.trim() : "";
+                if (val) {
+                  item.politeEn = val;
+                } else {
+                  delete item.politeEn;
+                }
+                if (kanaVal) {
+                  item.politeKana = kanaVal;
+                } else {
+                  delete item.politeKana;
+                }
                 delete item.simpleEn;
+              } else {
+                if (val) {
+                  item.simpleEn = val;
+                } else {
+                  delete item.simpleEn;
+                }
               }
               editingParaphraseIds.delete(item.id);
               saveItems();
@@ -4822,6 +5002,15 @@
             saveItems();
             render();
           });
+
+          const drawerPoliteBtn = drawerEl.querySelector(".btn-polite-btn");
+          if (drawerPoliteBtn) {
+            drawerPoliteBtn.addEventListener("click", () => {
+              openParaphraseIds.add(item.id);
+              editingParaphraseIds.add(item.id);
+              render();
+            });
+          }
 
           drawerEl.querySelector(".btn-idiom-btn").addEventListener("click", toggleIdiomEditor);
 
@@ -5249,7 +5438,7 @@
           if (idiomInfo.list.length > 0) {
             hintButtonsHtml += `<button type="button" class="btn-sm btn-idiom-btn" id="examIdiomHintBtn">💡 使う慣用表現ヒント</button>`;
           }
-          if (paraInfo.text && !paraInfo.isSame) {
+          if (paraInfo.mode === "simple" && paraInfo.text && !paraInfo.isSame) {
             hintButtonsHtml += `<button type="button" class="btn-sm btn-para-panel" id="examParaHintBtn">🔄 やさしい表現ヒント</button>`;
           }
           if (item.kana) {
@@ -5264,7 +5453,7 @@
           ).join("");
           hintContentHtml += `<div class="exam-hint-box"><strong>💡 慣用表現ヒント:</strong>${hintLines}</div>`;
         }
-        if (!attempt && examState.showParaHint && paraInfo.text && !paraInfo.isSame) {
+        if (!attempt && examState.showParaHint && paraInfo.mode === "simple" && paraInfo.text && !paraInfo.isSame) {
           hintContentHtml += `<div class="paraphrase-box" style="margin-bottom:10px;"><div class="paraphrase-title">🔄 やさしい言い換えヒント（英検3〜準2級）</div><div class="paraphrase-text">${escapeHtml(paraInfo.text)}</div></div>`;
         }
         if (!attempt && examState.showKanaHint && item.kana) {
@@ -5301,6 +5490,16 @@
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
                   ${(showKanaOptEl.checked && item.kana) ? `<div class="kana-guide-line" style="margin-bottom:8px;"><span class="kana-guide-icon">🗣️</span>${escapeHtml(item.kana)}</div>` : ""}
                   <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
+                  ${(paraInfo.mode === "polite" && paraInfo.text) ? `
+                    <div class="exam-polite-subbox">
+                      <div class="exam-polite-subbox-head">
+                        <span class="exam-polite-subbox-label">⬆️ 本格・丁寧表現（プロ水準）</span>
+                        <button type="button" class="btn-para-mini" id="examPoliteSpeakBtn" title="本格表現を聞く">🔊</button>
+                      </div>
+                      <div class="exam-polite-subbox-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(paraInfo.text)}</div>
+                      ${(showKanaOptEl.checked && paraInfo.kana) ? `<div class="kana-guide-line"><span class="kana-guide-icon">🗣️</span>${escapeHtml(paraInfo.kana)}</div>` : ""}
+                    </div>
+                  ` : ""}
                 </div>
                 <div class="exam-nav-actions">
                   <button type="button" class="btn-exam-self-ng" id="examSelfNgBtn">${nextSelfNgLabel}</button>
@@ -5342,6 +5541,16 @@
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
                   ${(showKanaOptEl.checked && item.kana) ? `<div class="kana-guide-line" style="margin-bottom:8px;"><span class="kana-guide-icon">🗣️</span>${escapeHtml(item.kana)}</div>` : ""}
                   <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
+                  ${(paraInfo.mode === "polite" && paraInfo.text) ? `
+                    <div class="exam-polite-subbox">
+                      <div class="exam-polite-subbox-head">
+                        <span class="exam-polite-subbox-label">⬆️ 本格・丁寧表現（プロ水準）</span>
+                        <button type="button" class="btn-para-mini" id="examPoliteSpeakBtn" title="本格表現を聞く">🔊</button>
+                      </div>
+                      <div class="exam-polite-subbox-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(paraInfo.text)}</div>
+                      ${(showKanaOptEl.checked && paraInfo.kana) ? `<div class="kana-guide-line"><span class="kana-guide-icon">🗣️</span>${escapeHtml(paraInfo.kana)}</div>` : ""}
+                    </div>
+                  ` : ""}
                 </div>
                 <div class="exam-nav-actions">
                   <button type="button" class="btn-exam-retry" id="examRetryBtn">🔄 もう一度発音</button>
@@ -5466,6 +5675,13 @@
         if (answerSpeakBtn) {
           answerSpeakBtn.addEventListener("click", () => {
             speak(item.en, item.lang);
+          });
+        }
+
+        const politeSpeakBtn = document.getElementById("examPoliteSpeakBtn");
+        if (politeSpeakBtn) {
+          politeSpeakBtn.addEventListener("click", () => {
+            if (paraInfo.text) speak(paraInfo.text, item.lang);
           });
         }
 
@@ -5893,7 +6109,23 @@
     });
 
     bulkInput.addEventListener("input", updateBulkPreview);
-    bulkLangSelect.addEventListener("change", updateBulkPreview);
+    function updateSingleModeFields() {
+      const isEn = bulkLangSelect.value === "en-US";
+      singleEnLabelEl.textContent = isEn
+        ? "外国語（英検2級〜準1級レベル）"
+        : "外国語（易しめ・基本表現）";
+      singleEnInput.placeholder = isEn
+        ? "例：Apologies for springing this on you at check-in."
+        : "例：Выезд до 10 утра.";
+      singleSimpleFieldEl.style.display = isEn ? "block" : "none";
+      singlePoliteFieldsEl.style.display = isEn ? "none" : "block";
+    }
+    updateSingleModeFields();
+
+    bulkLangSelect.addEventListener("change", () => {
+      updateSingleModeFields();
+      updateBulkPreview();
+    });
     twoLineModeEl.addEventListener("change", updateBulkPreview);
     swapOrderModeEl.addEventListener("change", updateBulkPreview);
 
@@ -5933,6 +6165,12 @@
         if (uniqueNew[i].kana) {
           newObj.kana = uniqueNew[i].kana;
         }
+        if (uniqueNew[i].politeEn) {
+          newObj.politeEn = uniqueNew[i].politeEn;
+        }
+        if (uniqueNew[i].politeKana) {
+          newObj.politeKana = uniqueNew[i].politeKana;
+        }
         items.unshift(newObj);
       }
 
@@ -5951,6 +6189,8 @@
       const en = singleEnInput.value.trim();
       const kana = singleKanaInput.value.trim();
       const simpleEn = singleSimpleInput.value.trim();
+      const politeEn = singlePoliteInput.value.trim();
+      const politeKana = singlePoliteKanaInput.value.trim();
       const lang = bulkLangSelect.value;
       const tag = bulkTagInput.value.trim();
       const customIdioms = parseIdiomInputString(singleIdiomInput.value);
@@ -5985,6 +6225,12 @@
       if (kana) {
         newObj.kana = kana;
       }
+      if (politeEn) {
+        newObj.politeEn = politeEn;
+      }
+      if (politeKana) {
+        newObj.politeKana = politeKana;
+      }
 
       items.unshift(newObj);
 
@@ -5993,6 +6239,8 @@
       singleEnInput.value = "";
       singleKanaInput.value = "";
       singleSimpleInput.value = "";
+      singlePoliteInput.value = "";
+      singlePoliteKanaInput.value = "";
       singleIdiomInput.value = "";
       currentLang = lang;
       if (tag) currentTag = tag;
@@ -6043,7 +6291,9 @@
               bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
               idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
               simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined,
-          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined
+          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
+          politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
+          politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined
             }));
 
           if (validItems.length === 0) {
