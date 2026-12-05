@@ -644,6 +644,193 @@
 
     .sort-banner.show { display: flex; }
 
+    /* 選択練習（通し練習）モード用スタイル */
+    .btn.practice-mode-active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+      font-weight: 700;
+    }
+    .btn.practice-mode-active:hover { background: #00695c; }
+
+    .btn-practice-start {
+      background: linear-gradient(135deg, #00796b, #1a73e8);
+      color: #fff;
+      border: none;
+      font-weight: 800;
+    }
+    .btn-practice-start:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .select-practice-banner {
+      display: none;
+      background: var(--teal-light);
+      color: #004d40;
+      border: 1px solid var(--teal-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .select-practice-banner.show { display: flex; }
+
+    .select-practice-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-practice-banner-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .select-practice-run-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--teal-border);
+    }
+
+    .item.selected-practice { background: #e6f6f4; }
+    .item.playing-now {
+      background: #e8f0fe;
+      box-shadow: inset 4px 0 0 var(--blue);
+    }
+    .item.select-practice-mode .item-main {
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .item-practice-checkbox {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .practice-order-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* 連続再生プレイヤーバー */
+    .autoplay-banner {
+      display: none;
+      background: #174ea6;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(23, 78, 166, 0.25);
+      flex-direction: column;
+      gap: 6px;
+    }
+    .autoplay-banner.show { display: flex; }
+
+    .autoplay-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .autoplay-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-autoplay-ctrl {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-autoplay-ctrl:hover { background: rgba(255,255,255,0.28); }
+    .btn-autoplay-ctrl.active {
+      background: #fbbc04;
+      color: #202124;
+      border-color: #fbbc04;
+    }
+
+    .autoplay-now-text {
+      background: rgba(255,255,255,0.12);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .autoplay-now-en {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .btn-exam-selfcheck {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-exam-selfcheck:hover { background: #e8eaed; }
+
+    .btn-exam-self-ok {
+      flex: 1.3;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-exam-self-ng {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #f28b82;
+      background: var(--red-light);
+      color: var(--red);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* 選択削除モード案内バー */
     .select-del-banner {
       display: none;
@@ -1833,6 +2020,7 @@
           <button type="button" class="status-seg-btn" data-filter="mastered">覚えた</button>
         </div>
         <div class="quick-toolbar">
+          <button type="button" class="btn" id="selectPracticeModeBtn">▶️ 通し練習</button>
           <button type="button" class="btn" id="shuffleToggleBtn">🔀 シャッフル</button>
           <button type="button" class="btn" id="resetChecksBtn">全閉じ</button>
           <button type="button" class="btn" id="organizeMenuBtn">⚙️ 整理</button>
@@ -1844,6 +2032,42 @@
         <span class="organize-drawer-label">リスト整理:</span>
         <button type="button" class="btn" id="sortModeBtn">🔃 並べ替え</button>
         <button type="button" class="btn" id="selectDelModeBtn">🗑️ 選択削除</button>
+      </div>
+
+      <!-- 選択練習（通し練習）案内バー -->
+      <div class="select-practice-banner" id="selectPracticeBanner">
+        <div class="select-practice-banner-top">
+          <span id="selectPracticeStatusText">通し練習するフレーズにチェックを入れてください（選択中：0件）</span>
+          <button type="button" class="btn-sm" id="finishSelectPracticeBtn" style="font-weight:700; color:var(--text);">閉じる</button>
+        </div>
+        <div class="select-practice-banner-row">
+          <button type="button" class="btn-sm" id="selectAllVisiblePracticeBtn">☑️ 表示中を全選択</button>
+          <button type="button" class="btn-sm" id="selectReviewVisiblePracticeBtn">🔥 要復習のみ</button>
+          <button type="button" class="btn-sm" id="clearSelectedPracticeBtn">⬜ 全解除</button>
+        </div>
+        <div class="select-practice-run-row">
+          <button type="button" class="btn-sm btn-practice-start" id="startSelectedPracticeBtn" disabled>🎤 通し練習スタート（0件）</button>
+          <button type="button" class="btn-sm" id="startAutoPlaySelectedBtn" disabled style="font-weight:700; color:var(--blue); border-color:#aecbfa;">🔊 連続再生</button>
+          <label class="opt-check" style="margin-left:auto; padding:3px 7px; font-size:0.75rem;">
+            <input type="checkbox" id="practiceRandomOpt" /> 🔀 ランダム順
+          </label>
+        </div>
+      </div>
+
+      <!-- 連続再生プレイヤーバー -->
+      <div class="autoplay-banner" id="autoPlayBanner">
+        <div class="autoplay-top">
+          <span id="autoPlayStatusText">🔊 連続再生中 1 / 1</span>
+          <div class="autoplay-controls">
+            <button type="button" class="btn-autoplay-ctrl" id="autoPlayLoopBtn">🔁 ループ</button>
+            <button type="button" class="btn-autoplay-ctrl" id="autoPlayNextBtn">⏭️ 次へ</button>
+            <button type="button" class="btn-autoplay-ctrl" id="autoPlayStopBtn">⏹️ 停止</button>
+          </div>
+        </div>
+        <div class="autoplay-now-text">
+          <div id="autoPlayNowJp"></div>
+          <div class="autoplay-now-en" id="autoPlayNowEn"></div>
+        </div>
       </div>
 
       <!-- 選択削除モード案内バー -->
@@ -1874,7 +2098,7 @@
          ========================= -->
     <div id="examView" class="exam-container">
       <div class="exam-topbar">
-        <span class="exam-title-badge">🎯 スピーキング試験モード</span>
+        <span class="exam-title-badge" id="examTitleBadge">🎯 スピーキング試験モード</span>
         <div class="exam-topbar-right">
           <label class="header-opt-label">
             <input type="checkbox" id="examSoundOpt" checked /> 🔔 判定音
@@ -2859,8 +3083,21 @@
     let isOrganizeOpen = false;
     let isSortMode = false;
     let isSelectDeleteMode = false;
+    let isSelectPracticeMode = false;
     let lastFilteredItems = [];
     const selectedDeleteIds = new Set();
+    const selectedPracticeIds = new Set();
+
+    // 連続再生（通し聞き流し・シャドーイング）状態
+    let autoPlayState = {
+      active: false,
+      queue: [],
+      index: 0,
+      loop: false,
+      timerId: null,
+      runId: 0,
+      utterance: null
+    };
     const editingIdiomIds = new Set();
     const openParaphraseIds = new Set();
     const editingParaphraseIds = new Set();
@@ -2878,6 +3115,9 @@
     let isExamMode = false;
     let examState = {
       phase: "setup", // "setup" | "running" | "result"
+      mode: "exam",   // "exam" | "practice"
+      sourceQueue: [],
+      isRandomized: false,
       queue: [],
       currentIndex: 0,
       results: [],
@@ -2911,6 +3151,18 @@
     const shuffleToggleBtn = document.getElementById("shuffleToggleBtn");
     const organizeMenuBtn = document.getElementById("organizeMenuBtn");
     const organizeDrawerEl = document.getElementById("organizeDrawer");
+    const selectPracticeModeBtn = document.getElementById("selectPracticeModeBtn");
+    const selectPracticeBannerEl = document.getElementById("selectPracticeBanner");
+    const selectPracticeStatusTextEl = document.getElementById("selectPracticeStatusText");
+    const startSelectedPracticeBtnEl = document.getElementById("startSelectedPracticeBtn");
+    const startAutoPlaySelectedBtnEl = document.getElementById("startAutoPlaySelectedBtn");
+    const practiceRandomOptEl = document.getElementById("practiceRandomOpt");
+    const autoPlayBannerEl = document.getElementById("autoPlayBanner");
+    const autoPlayStatusTextEl = document.getElementById("autoPlayStatusText");
+    const autoPlayLoopBtnEl = document.getElementById("autoPlayLoopBtn");
+    const autoPlayNowJpEl = document.getElementById("autoPlayNowJp");
+    const autoPlayNowEnEl = document.getElementById("autoPlayNowEn");
+    const examTitleBadgeEl = document.getElementById("examTitleBadge");
     const selectDelModeBtn = document.getElementById("selectDelModeBtn");
     const selectDelBannerEl = document.getElementById("selectDelBanner");
     const selectDelStatusTextEl = document.getElementById("selectDelStatusText");
@@ -2993,17 +3245,130 @@
         editingParaphraseIds.delete(id);
         openEditDrawerIds.delete(id);
         selectedDeleteIds.delete(id);
+        selectedPracticeIds.delete(id);
       });
+      if (autoPlayState.active) {
+        stopAutoPlay(false);
+      }
       saveItems();
     }
 
     function speak(text, langCode) {
+      if (autoPlayState.active) stopAutoPlay(false);
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = langCode || "en-US";
       utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
+    }
+
+    // --- 🔊 選択フレーズ連続再生（通しリスニング／シャドーイング） ---
+    function getSelectedPracticeQueue(randomize) {
+      const ordered = getOrderedItems();
+      let queue = ordered.filter(item => selectedPracticeIds.has(item.id));
+      if (randomize) {
+        queue = [...queue];
+        for (let i = queue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [queue[i], queue[j]] = [queue[j], queue[i]];
+        }
+      }
+      return queue;
+    }
+
+    function stopAutoPlay(shouldRender = true) {
+      autoPlayState.runId++;
+      if (autoPlayState.timerId) {
+        clearTimeout(autoPlayState.timerId);
+        autoPlayState.timerId = null;
+      }
+      autoPlayState.active = false;
+      autoPlayState.utterance = null;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateAutoPlayBanner();
+      if (shouldRender && !isExamMode) {
+        render();
+      }
+    }
+
+    function updateAutoPlayBanner() {
+      autoPlayBannerEl.classList.toggle("show", autoPlayState.active);
+      autoPlayLoopBtnEl.classList.toggle("active", autoPlayState.loop);
+      if (!autoPlayState.active || !autoPlayState.queue.length) return;
+      const cur = autoPlayState.queue[autoPlayState.index];
+      if (!cur) return;
+      const langInfo = getLangInfo(cur.lang);
+      autoPlayStatusTextEl.textContent = `🔊 通し再生中 ${autoPlayState.index + 1} / ${autoPlayState.queue.length}（${langInfo.flag} ${langInfo.label}）`;
+      autoPlayNowJpEl.textContent = cur.jp;
+      autoPlayNowEnEl.textContent = cur.en;
+    }
+
+    function playCurrentAutoPlayItem(runId) {
+      if (!autoPlayState.active || runId !== autoPlayState.runId) return;
+      const cur = autoPlayState.queue[autoPlayState.index];
+      if (!cur) {
+        stopAutoPlay(true);
+        return;
+      }
+
+      updateAutoPlayBanner();
+      render();
+
+      // 現在再生中のカードを画面内にスクロール
+      const activeCard = listEl.querySelector(`.item[data-id="${cur.id}"]`);
+      if (activeCard) {
+        activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      if (!("speechSynthesis" in window)) {
+        alert("お使いのブラウザは音声読み上げに対応していません。");
+        stopAutoPlay(true);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(cur.en);
+      utter.lang = cur.lang || "en-US";
+      utter.rate = 0.95;
+      autoPlayState.utterance = utter;
+
+      const scheduleNext = () => {
+        if (!autoPlayState.active || runId !== autoPlayState.runId) return;
+        autoPlayState.timerId = setTimeout(() => {
+          if (!autoPlayState.active || runId !== autoPlayState.runId) return;
+          if (autoPlayState.index + 1 < autoPlayState.queue.length) {
+            autoPlayState.index++;
+            playCurrentAutoPlayItem(runId);
+          } else if (autoPlayState.loop) {
+            autoPlayState.index = 0;
+            playCurrentAutoPlayItem(runId);
+          } else {
+            stopAutoPlay(true);
+          }
+        }, 1100);
+      };
+
+      utter.onend = scheduleNext;
+      utter.onerror = scheduleNext;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function startAutoPlaySelected() {
+      const queue = getSelectedPracticeQueue(practiceRandomOptEl.checked);
+      if (queue.length === 0) {
+        alert("連続再生するフレーズを選択してください。");
+        return;
+      }
+      stopRecognition();
+      stopAutoPlay(false);
+      autoPlayState.active = true;
+      autoPlayState.queue = queue;
+      autoPlayState.index = 0;
+      const runId = ++autoPlayState.runId;
+      playCurrentAutoPlayItem(runId);
     }
 
     // --- 効果音（Web Audio API・外部ファイル不要） ---
@@ -3320,6 +3685,10 @@
       organizeMenuBtn.classList.toggle("active", organizeActive);
       organizeDrawerEl.classList.toggle("open", isOrganizeOpen);
 
+      selectPracticeModeBtn.classList.toggle("practice-mode-active", isSelectPracticeMode);
+      selectPracticeModeBtn.textContent = isSelectPracticeMode ? "✓ 選択中" : "▶️ 通し練習";
+      selectPracticeBannerEl.classList.toggle("show", isSelectPracticeMode);
+
       sortModeBtn.classList.toggle("sort-active", isSortMode);
       sortModeBtn.textContent = isSortMode ? "✓ 並べ替え中" : "🔃 並べ替え";
       sortBannerEl.classList.toggle("show", isSortMode);
@@ -3332,11 +3701,21 @@
       Array.from(selectedDeleteIds).forEach(id => {
         if (!validIds.has(id)) selectedDeleteIds.delete(id);
       });
+      Array.from(selectedPracticeIds).forEach(id => {
+        if (!validIds.has(id)) selectedPracticeIds.delete(id);
+      });
 
-      const count = selectedDeleteIds.size;
-      selectDelStatusTextEl.textContent = `削除するフレーズにチェックを入れてください（選択中：${count}件）`;
-      executeSelectedDelBtnEl.textContent = `🗑️ 選択した${count}件を削除`;
-      executeSelectedDelBtnEl.disabled = count === 0;
+      const delCount = selectedDeleteIds.size;
+      selectDelStatusTextEl.textContent = `削除するフレーズにチェックを入れてください（選択中：${delCount}件）`;
+      executeSelectedDelBtnEl.textContent = `🗑️ 選択した${delCount}件を削除`;
+      executeSelectedDelBtnEl.disabled = delCount === 0;
+
+      const pracCount = selectedPracticeIds.size;
+      selectPracticeStatusTextEl.textContent = `通し練習するフレーズにチェックを入れてください（選択中：${pracCount}件）`;
+      startSelectedPracticeBtnEl.textContent = `🎤 通し練習スタート（${pracCount}件）`;
+      startSelectedPracticeBtnEl.disabled = pracCount === 0;
+      startAutoPlaySelectedBtnEl.disabled = pracCount === 0;
+      updateAutoPlayBanner();
     }
 
     function getOrderedItems() {
@@ -3892,6 +4271,57 @@
           scoreBadge = `<span class="badge-sm score-badge ${scClass}">🎤${item.bestScore}%</span>`;
         }
 
+        // --- 選択練習（通し練習）モード描画 ---
+        if (isSelectPracticeMode) {
+          const isChecked = selectedPracticeIds.has(item.id);
+          const isPlayingNow = autoPlayState.active && autoPlayState.queue[autoPlayState.index]?.id === item.id;
+          div.className = `item select-practice-mode ${isChecked ? "selected-practice" : ""} ${isPlayingNow ? "playing-now" : ""}`;
+          div.dataset.id = item.id;
+
+          // 現在の並び順での通し番号を計算
+          let orderBadgeHtml = "";
+          if (isChecked) {
+            const orderedSelected = orderedItems.filter(i => selectedPracticeIds.has(i.id));
+            const orderNum = orderedSelected.findIndex(i => i.id === item.id) + 1;
+            orderBadgeHtml = `<span class="practice-order-pill">${orderNum}</span>`;
+          }
+
+          const primaryLineHtml = isJpFront
+            ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.8rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
+            : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.8rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
+
+          const fullTagBadge = item.tag ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>` : "";
+          div.innerHTML = `
+            <div class="item-main">
+              <input type="checkbox" class="item-practice-checkbox" ${isChecked ? "checked" : ""} />
+              <div class="item-content">
+                ${primaryLineHtml}
+                <div class="meta-badges" style="margin-top:5px;">${statusBadge}${langBadge}${fullTagBadge}${scoreBadge}</div>
+              </div>
+              ${orderBadgeHtml}
+            </div>
+          `;
+
+          const pracCb = div.querySelector(".item-practice-checkbox");
+          const toggleSelect = () => {
+            if (selectedPracticeIds.has(item.id)) {
+              selectedPracticeIds.delete(item.id);
+            } else {
+              selectedPracticeIds.add(item.id);
+            }
+            render();
+          };
+
+          div.querySelector(".item-main").addEventListener("click", (e) => {
+            if (e.target === pracCb) return;
+            toggleSelect();
+          });
+          pracCb.addEventListener("change", toggleSelect);
+
+          listEl.appendChild(div);
+          return;
+        }
+
         // --- 選択削除モード描画 ---
         if (isSelectDeleteMode) {
           const isChecked = selectedDeleteIds.has(item.id);
@@ -3975,7 +4405,8 @@
         }
 
         // --- 通常リコールモード描画（重複ボタンを統合＆編集系をドロワー格納） ---
-        div.className = `item ${item.revealed ? "revealed" : ""}`;
+        const isPlayingNow = autoPlayState.active && autoPlayState.queue[autoPlayState.index]?.id === item.id;
+        div.className = `item ${item.revealed ? "revealed" : ""} ${isPlayingNow ? "playing-now" : ""}`;
         div.dataset.id = item.id;
 
         const langOptionsHtml = LANGUAGES.map(l =>
@@ -4408,16 +4839,56 @@
 
     function openExamMode() {
       stopRecognition();
+      stopAutoPlay(false);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       isSortMode = false;
       isSelectDeleteMode = false;
+      isSelectPracticeMode = false;
       isOrganizeOpen = false;
       selectedDeleteIds.clear();
       isExamMode = true;
+      examState.mode = "exam";
       examState.phase = "setup";
       studyViewEl.style.display = "none";
       examViewEl.classList.add("active");
       populateExamSetupSelectors();
+      renderExamView();
+    }
+
+    function openSelectedPracticeSession() {
+      const randomize = practiceRandomOptEl.checked;
+      const orderedQueue = getSelectedPracticeQueue(false);
+      if (orderedQueue.length === 0) {
+        alert("通し練習するフレーズにチェックを入れてください。");
+        return;
+      }
+      stopRecognition();
+      stopAutoPlay(false);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      let runQueue = [...orderedQueue];
+      if (randomize) {
+        for (let i = runQueue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [runQueue[i], runQueue[j]] = [runQueue[j], runQueue[i]];
+        }
+      }
+
+      isExamMode = true;
+      studyViewEl.style.display = "none";
+      examViewEl.classList.add("active");
+      examState = {
+        phase: "running",
+        mode: "practice",
+        sourceQueue: orderedQueue,
+        isRandomized: randomize,
+        queue: runQueue,
+        currentIndex: 0,
+        results: [],
+        currentAttempt: null,
+        showIdiomHint: false,
+        showParaHint: false
+      };
       renderExamView();
     }
 
@@ -4456,8 +4927,13 @@
         }
       }
 
+      const keepMode = customQueue ? examState.mode : "exam";
+      const keepSource = customQueue ? examState.sourceQueue : pool;
       examState = {
         phase: "running",
+        mode: keepMode,
+        sourceQueue: keepSource,
+        isRandomized: customQueue ? examState.isRandomized : examRandomOptEl.checked,
         queue: pool,
         currentIndex: 0,
         results: [],
@@ -4626,6 +5102,12 @@
     }
 
     function renderExamView() {
+      if (examState.mode === "practice") {
+        const orderLabel = examState.isRandomized ? "ランダム" : "順番通り";
+        examTitleBadgeEl.textContent = `▶️ 選択フレーズ通し練習（${orderLabel}）`;
+      } else {
+        examTitleBadgeEl.textContent = "🎯 スピーキング試験モード";
+      }
       examSetupSectionEl.style.display = examState.phase === "setup" ? "block" : "none";
       examRunSectionEl.style.display = examState.phase === "running" ? "block" : "none";
       examResultSectionEl.style.display = examState.phase === "result" ? "block" : "none";
@@ -4682,51 +5164,78 @@
           const micBtnText = isExamListening
             ? `⏹️ 聞き取り中...（タップで停止）`
             : `🎤 ${langInfo.label}で発音して回答する`;
+          const selfCheckBtnHtml = examState.mode === "practice"
+            ? `<button type="button" class="btn-exam-selfcheck" id="examSelfCheckBtn">👀 答えを確認する（声が出せない時・自己確認）</button>`
+            : `<button type="button" class="btn-exam-skip" id="examGiveUpBtn">わからない（答えを見る・不合格扱い）</button>`;
           actionOrGradeHtml = `
             <div class="exam-speak-area">
               <button type="button" class="btn-exam-mic ${isExamListening ? "listening" : ""}" id="examSpeakBtn">${micBtnText}</button>
-              <button type="button" class="btn-exam-skip" id="examGiveUpBtn">わからない（答えを見る・不合格扱い）</button>
+              ${selfCheckBtnHtml}
             </div>
           `;
         } else {
-          const isPass = attempt.passed;
           const highlightedEnHtml = renderHighlightedEnHtml(item.en, idiomInfo.ranges, highlightIdiomsOptEl.checked);
-          const verdictText = attempt.skipped
-            ? "👀 パス（未回答）"
-            : isPass
-              ? "🎉 CLEAR!（合格）"
-              : "❌ 80%未満（不合格）";
+          if (attempt.selfCheck) {
+            const nextSelfOkLabel = idx + 1 < total ? "✓ 言えた！（次へ）" : "✓ 言えた！（結果へ）";
+            const nextSelfNgLabel = idx + 1 < total ? "✕ もう一度要復習（次へ）" : "✕ 要復習（結果へ）";
+            actionOrGradeHtml = `
+              <div class="exam-grade-box">
+                <div class="exam-verdict-row">
+                  <span class="badge-sm tag-badge" style="font-size:0.82rem; padding:4px 10px; font-weight:800;">👀 答え確認（自己チェック）</span>
+                  <button type="button" class="btn-sm" id="examRetryBtn">🎤 声で採点する</button>
+                </div>
+                <div class="exam-answer-card">
+                  <div class="answer-revealed-label">正解の${langInfo.label}</div>
+                  <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+                  <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
+                </div>
+                <div class="exam-nav-actions">
+                  <button type="button" class="btn-exam-self-ng" id="examSelfNgBtn">${nextSelfNgLabel}</button>
+                  <button type="button" class="btn-exam-self-ok" id="examSelfOkBtn">${nextSelfOkLabel}</button>
+                </div>
+              </div>
+            `;
+          } else {
+            const isPass = attempt.passed;
+            const verdictText = attempt.skipped
+              ? "👀 パス（未回答）"
+              : isPass
+                ? "🎉 CLEAR!（合格）"
+                : "❌ 80%未満（不合格）";
 
-          let detailHtml = "";
-          if (attempt.error) {
-            detailHtml = `<div style="color:var(--red); font-size:0.84rem; margin-bottom:6px;">${escapeHtml(attempt.error)}</div>`;
-          } else if (!attempt.skipped) {
-            detailHtml = `
-              <div class="pron-diff ${langInfo.rtl ? "rtl" : ""}">${attempt.tokensHtml}</div>
-              <div class="pron-heard">あなたの発音認識: ${escapeHtml(attempt.heard || "(なし)")}</div>
+            let detailHtml = "";
+            if (attempt.error) {
+              detailHtml = `<div style="color:var(--red); font-size:0.84rem; margin-bottom:6px;">${escapeHtml(attempt.error)}</div>`;
+            } else if (!attempt.skipped) {
+              detailHtml = `
+                <div class="pron-diff ${langInfo.rtl ? "rtl" : ""}">${attempt.tokensHtml}</div>
+                <div class="pron-heard">あなたの発音認識: ${escapeHtml(attempt.heard || "(なし)")}</div>
+              `;
+            }
+
+            const nextBtnLabel = idx + 1 < total
+              ? (examState.mode === "practice" ? "次のフレーズへ ➔" : "次の問題へ ➔")
+              : "🏆 結果を見る";
+
+            actionOrGradeHtml = `
+              <div class="exam-grade-box ${isPass ? "passed" : "failed"}">
+                <div class="exam-verdict-row">
+                  <span class="exam-verdict-badge ${isPass ? "passed" : "failed"}">${verdictText}</span>
+                  <span class="exam-verdict-score">${attempt.score}%</span>
+                </div>
+                ${detailHtml}
+                <div class="exam-answer-card">
+                  <div class="answer-revealed-label">正解の${langInfo.label}</div>
+                  <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+                  <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
+                </div>
+                <div class="exam-nav-actions">
+                  <button type="button" class="btn-exam-retry" id="examRetryBtn">🔄 もう一度発音</button>
+                  <button type="button" class="btn-exam-next" id="examNextBtn">${nextBtnLabel}</button>
+                </div>
+              </div>
             `;
           }
-
-          const nextBtnLabel = idx + 1 < total ? "次の問題へ ➔" : "🏆 試験結果を見る";
-
-          actionOrGradeHtml = `
-            <div class="exam-grade-box ${isPass ? "passed" : "failed"}">
-              <div class="exam-verdict-row">
-                <span class="exam-verdict-badge ${isPass ? "passed" : "failed"}">${verdictText}</span>
-                <span class="exam-verdict-score">${attempt.score}%</span>
-              </div>
-              ${detailHtml}
-              <div class="exam-answer-card">
-                <div class="answer-revealed-label">正解の${langInfo.label}</div>
-                <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
-                <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
-              </div>
-              <div class="exam-nav-actions">
-                <button type="button" class="btn-exam-retry" id="examRetryBtn">🔄 もう一度発音</button>
-                <button type="button" class="btn-exam-next" id="examNextBtn">${nextBtnLabel}</button>
-              </div>
-            </div>
-          `;
         }
 
         examQuestionCardEl.innerHTML = `
@@ -4776,6 +5285,58 @@
             };
             playGradeSound(false);
             renderExamView();
+          });
+        }
+
+        const selfCheckBtn = document.getElementById("examSelfCheckBtn");
+        if (selfCheckBtn) {
+          selfCheckBtn.addEventListener("click", () => {
+            stopRecognition();
+            examState.currentAttempt = {
+              selfCheck: true,
+              passed: false,
+              score: 0,
+              heard: "",
+              tokensHtml: "",
+              skipped: false
+            };
+            renderExamView();
+          });
+        }
+
+        const selfOkBtn = document.getElementById("examSelfOkBtn");
+        if (selfOkBtn) {
+          selfOkBtn.addEventListener("click", () => {
+            examState.currentAttempt = {
+              passed: true,
+              score: 100,
+              heard: "(自己確認クリア)",
+              tokensHtml: "",
+              skipped: false
+            };
+            if (examAutoMasterOptEl.checked && item.status !== "mastered") {
+              item.status = "mastered";
+              saveItems();
+            }
+            advanceExamQuestion();
+          });
+        }
+
+        const selfNgBtn = document.getElementById("examSelfNgBtn");
+        if (selfNgBtn) {
+          selfNgBtn.addEventListener("click", () => {
+            examState.currentAttempt = {
+              passed: false,
+              score: 0,
+              heard: "(自己確認・要復習)",
+              tokensHtml: "",
+              skipped: false
+            };
+            if (item.status !== "review") {
+              item.status = "review";
+              saveItems();
+            }
+            advanceExamQuestion();
           });
         }
 
@@ -4838,8 +5399,10 @@
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-            ${failedItems.length > 0 ? `<button type="button" class="btn-exam-retry" id="examRetryFailedBtn">🔥 不合格の${failedItems.length}問だけ再テスト</button>` : ""}
-            <button type="button" class="btn-exam-next" id="examRestartSameBtn">🔁 条件設定に戻る</button>
+            ${failedItems.length > 0 ? `<button type="button" class="btn-exam-retry" id="examRetryFailedBtn">🔥 不合格の${failedItems.length}問だけ再練習</button>` : ""}
+            ${examState.mode === "practice"
+              ? `<button type="button" class="btn-exam-next" id="examReplayPracticeBtn">🔁 選んだ${examState.sourceQueue.length}件をもう一度通し練習</button>`
+              : `<button type="button" class="btn-exam-next" id="examRestartSameBtn">🔁 条件設定に戻る</button>`}
           </div>
 
           <div>${reviewListHtml}</div>
@@ -4859,11 +5422,28 @@
           });
         }
 
-        document.getElementById("examRestartSameBtn").addEventListener("click", () => {
-          examState.phase = "setup";
-          populateExamSetupSelectors();
-          renderExamView();
-        });
+        const restartSameBtn = document.getElementById("examRestartSameBtn");
+        if (restartSameBtn) {
+          restartSameBtn.addEventListener("click", () => {
+            examState.phase = "setup";
+            populateExamSetupSelectors();
+            renderExamView();
+          });
+        }
+
+        const replayPracticeBtn = document.getElementById("examReplayPracticeBtn");
+        if (replayPracticeBtn) {
+          replayPracticeBtn.addEventListener("click", () => {
+            let nextQueue = [...examState.sourceQueue];
+            if (examState.isRandomized) {
+              for (let i = nextQueue.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [nextQueue[i], nextQueue[j]] = [nextQueue[j], nextQueue[i]];
+              }
+            }
+            startExamWithQueue(nextQueue);
+          });
+        }
       }
     }
 
@@ -5027,6 +5607,79 @@
       alert(`${targets.length}件のフレーズを削除しました。`);
     });
 
+    // 選択練習（通し練習）モード切替
+    selectPracticeModeBtn.addEventListener("click", () => {
+      if (!isSelectPracticeMode) {
+        stopRecognition();
+        isSortMode = false;
+        isSelectDeleteMode = false;
+        isOrganizeOpen = false;
+        selectedDeleteIds.clear();
+        isSelectPracticeMode = true;
+
+        // まだ選択が空で、通常画面でチェック（展開）済みのカードがあれば自動で引き継ぐ
+        if (selectedPracticeIds.size === 0) {
+          lastFilteredItems.forEach(item => {
+            if (item.revealed) selectedPracticeIds.add(item.id);
+          });
+        }
+      } else {
+        isSelectPracticeMode = false;
+      }
+      render();
+    });
+
+    document.getElementById("finishSelectPracticeBtn").addEventListener("click", () => {
+      isSelectPracticeMode = false;
+      render();
+    });
+
+    document.getElementById("selectAllVisiblePracticeBtn").addEventListener("click", () => {
+      lastFilteredItems.forEach(item => selectedPracticeIds.add(item.id));
+      render();
+    });
+
+    document.getElementById("selectReviewVisiblePracticeBtn").addEventListener("click", () => {
+      selectedPracticeIds.clear();
+      lastFilteredItems.forEach(item => {
+        if (item.status !== "mastered") selectedPracticeIds.add(item.id);
+      });
+      render();
+    });
+
+    document.getElementById("clearSelectedPracticeBtn").addEventListener("click", () => {
+      selectedPracticeIds.clear();
+      render();
+    });
+
+    startSelectedPracticeBtnEl.addEventListener("click", openSelectedPracticeSession);
+    startAutoPlaySelectedBtnEl.addEventListener("click", startAutoPlaySelected);
+
+    // 連続再生コントロール
+    autoPlayLoopBtnEl.addEventListener("click", () => {
+      autoPlayState.loop = !autoPlayState.loop;
+      updateAutoPlayBanner();
+    });
+
+    document.getElementById("autoPlayNextBtn").addEventListener("click", () => {
+      if (!autoPlayState.active || !autoPlayState.queue.length) return;
+      if (autoPlayState.timerId) {
+        clearTimeout(autoPlayState.timerId);
+        autoPlayState.timerId = null;
+      }
+      if (autoPlayState.index + 1 < autoPlayState.queue.length) {
+        autoPlayState.index++;
+      } else {
+        autoPlayState.index = 0;
+      }
+      const runId = ++autoPlayState.runId;
+      playCurrentAutoPlayItem(runId);
+    });
+
+    document.getElementById("autoPlayStopBtn").addEventListener("click", () => {
+      stopAutoPlay(true);
+    });
+
     // 整理ドロワー開閉
     organizeMenuBtn.addEventListener("click", () => {
       isOrganizeOpen = !isOrganizeOpen;
@@ -5037,7 +5690,9 @@
     selectDelModeBtn.addEventListener("click", () => {
       if (!isSelectDeleteMode) {
         stopRecognition();
+        stopAutoPlay(false);
         isSortMode = false;
+        isSelectPracticeMode = false;
         isSelectDeleteMode = true;
         isOrganizeOpen = false;
         selectedDeleteIds.clear();
@@ -5259,9 +5914,12 @@
             items = validItems;
             shuffledIds = null;
             isSortMode = false;
+            stopAutoPlay(false);
             isSelectDeleteMode = false;
+            isSelectPracticeMode = false;
             isOrganizeOpen = false;
             selectedDeleteIds.clear();
+            selectedPracticeIds.clear();
             editingIdiomIds.clear();
             openParaphraseIds.clear();
             editingParaphraseIds.clear();
@@ -5296,7 +5954,9 @@
     sortModeBtn.addEventListener("click", () => {
       if (!isSortMode) {
         stopRecognition();
+        stopAutoPlay(false);
         isSelectDeleteMode = false;
+        isSelectPracticeMode = false;
         isOrganizeOpen = false;
         selectedDeleteIds.clear();
         shuffledIds = null;
@@ -5331,6 +5991,7 @@
     // 表示を全閉じ
     document.getElementById("resetChecksBtn").addEventListener("click", () => {
       stopRecognition();
+      stopAutoPlay(false);
       editingIdiomIds.clear();
       openParaphraseIds.clear();
       editingParaphraseIds.clear();
