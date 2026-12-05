@@ -28,7 +28,7 @@
       --amber-text: #b06000;
       --red: #d93025;
       --red-light: #fce8e6;
-      --checked-bg: #fef7e0;
+      --checked-bg: #fef9e7;
     }
 
     * { box-sizing: border-box; }
@@ -38,7 +38,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 12px;
     }
 
     .container {
@@ -56,22 +56,22 @@
     }
 
     h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .header-opt-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--sub);
       display: flex;
       align-items: center;
@@ -84,14 +84,14 @@
       color: #fff;
       border: none;
       border-radius: 20px;
-      padding: 7px 14px;
-      font-size: 0.84rem;
+      padding: 6px 13px;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.28);
+      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.25);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: transform 0.12s, box-shadow 0.12s;
     }
     .btn-exam-launch:hover {
@@ -107,36 +107,36 @@
       gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      flex-wrap: wrap;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
 
     .side-switch-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--sub);
+      white-space: nowrap;
     }
 
     .side-segment {
       display: flex;
       background: #f1f3f4;
-      border-radius: 8px;
-      padding: 3px;
+      border-radius: 7px;
+      padding: 2px;
       gap: 2px;
       flex: 1;
-      max-width: 340px;
+      max-width: 320px;
     }
 
     .side-btn {
       flex: 1;
       border: none;
       background: transparent;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.82rem;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--sub);
       cursor: pointer;
@@ -147,7 +147,7 @@
     .side-btn.active {
       background: #fff;
       color: var(--blue);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     }
 
     /* カード共通 */
@@ -155,28 +155,28 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
 
-    /* 習熟度ダッシュボード */
+    /* 習熟度ビジュアルダッシュボード */
     .progress-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       gap: 8px;
     }
 
     .progress-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--sub);
     }
 
     .progress-percent {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--green);
       flex-shrink: 0;
@@ -184,11 +184,11 @@
 
     .progress-bar-bg {
       width: 100%;
-      height: 12px;
+      height: 10px;
       background: #e8eaed;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .progress-bar-fill {
@@ -206,7 +206,7 @@
     .progress-stats {
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--sub);
     }
 
@@ -216,7 +216,7 @@
     /* 折りたたみメニュー */
     .tool-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -228,16 +228,16 @@
       color: var(--blue);
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 2px;
-      font-size: 0.88rem;
+      padding: 2px;
+      font-size: 0.84rem;
     }
     .toggle-link:hover {
       text-decoration: underline;
     }
 
     .panel-area {
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       display: none;
     }
@@ -250,16 +250,16 @@
       background: #f1f3f4;
       border-radius: 8px;
       padding: 3px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .mode-btn {
       flex: 1;
       border: none;
       background: transparent;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--sub);
       cursor: pointer;
@@ -286,7 +286,7 @@
 
     .field-group label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--sub);
       margin-bottom: 4px;
@@ -319,11 +319,9 @@
       font-size: 0.75rem;
       cursor: pointer;
     }
-    .tag-suggest-btn:hover {
-      background: #d2e3fc;
-    }
+    .tag-suggest-btn:hover { background: #d2e3fc; }
 
-    /* タグ管理（一括変更・一括削除） */
+    /* タグ管理 */
     .rename-summary-box {
       background: var(--blue-light);
       color: #174ea6;
@@ -344,11 +342,10 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
     }
 
     .tag-danger-divider {
-      margin: 14px 0 10px;
+      margin: 12px 0 6px;
       border-top: 1px dashed #f28b82;
       padding-top: 10px;
     }
@@ -370,7 +367,7 @@
     }
 
     .opt-check {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -384,7 +381,7 @@
 
     textarea {
       width: 100%;
-      height: 115px;
+      height: 110px;
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -427,7 +424,7 @@
     .preview-en { color: #174ea6; font-weight: 600; }
 
     .hint {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--sub);
       margin: 6px 0 10px;
       line-height: 1.4;
@@ -444,18 +441,21 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       margin-bottom: 6px;
       -webkit-overflow-scrolling: touch;
+    }
+    .chip-bar:empty {
+      display: none;
     }
 
     .chip {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--sub);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 16px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
@@ -475,32 +475,61 @@
       font-weight: 700;
     }
 
-    /* コントロールバー */
-    .controls {
+    /* コンパクト統合コントロールバー */
+    .controls-compact {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 4px 0 12px;
+      margin: 4px 0 10px;
       align-items: center;
       justify-content: space-between;
     }
 
-    .tabs, .actions {
+    .status-segment {
+      display: inline-flex;
+      background: #e8eaed;
+      border-radius: 18px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .status-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-seg-btn.active {
+      background: #fff;
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+
+    .quick-toolbar {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 18px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, opacity 0.15s;
+      white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) { background: #e8eaed; }
@@ -552,11 +581,9 @@
       background: var(--blue-light);
       color: var(--blue);
       border-color: var(--blue);
-      font-weight: 600;
+      font-weight: 700;
     }
-    .btn-restore-active:hover:not(:disabled) {
-      background: #d2e3fc;
-    }
+    .btn-restore-active:hover:not(:disabled) { background: #d2e3fc; }
 
     .btn-primary {
       background: var(--blue);
@@ -576,6 +603,29 @@
       cursor: pointer;
     }
 
+    /* 整理サブバー（並べ替え・選択削除を格納） */
+    .organize-drawer {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .organize-drawer.open {
+      display: flex;
+    }
+    .organize-drawer-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-right: 2px;
+    }
+
     /* 並べ替えモード案内バー */
     .sort-banner {
       display: none;
@@ -592,9 +642,7 @@
       gap: 8px;
     }
 
-    .sort-banner.show {
-      display: flex;
-    }
+    .sort-banner.show { display: flex; }
 
     /* 選択削除モード案内バー */
     .select-del-banner {
@@ -605,15 +653,13 @@
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       flex-direction: column;
       gap: 8px;
     }
 
-    .select-del-banner.show {
-      display: flex;
-    }
+    .select-del-banner.show { display: flex; }
 
     .select-del-banner-top {
       display: flex;
@@ -634,14 +680,14 @@
     .list {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
 
     .item {
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 12px 13px;
       background: var(--card);
       transition: background 0.15s;
     }
@@ -661,7 +707,7 @@
     .item-main {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
@@ -736,8 +782,8 @@
     }
 
     .item-checkbox {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       margin-top: 3px;
       cursor: pointer;
       accent-color: var(--blue);
@@ -756,24 +802,24 @@
 
     /* 表面テキスト（外国語スタート時 / 日本語スタート時） */
     .en-main-text {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       font-weight: 600;
       color: #174ea6;
-      line-height: 1.5;
+      line-height: 1.48;
       word-break: break-word;
     }
 
     .en-main-text.rtl {
       direction: rtl;
       text-align: right;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
     }
 
     .jp-main-text {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.48;
       word-break: break-word;
     }
 
@@ -781,7 +827,7 @@
     mark.idiom-hl {
       background: #fff3cd;
       color: #8a4b00;
-      padding: 1px 4px;
+      padding: 0 3px;
       border-radius: 4px;
       border-bottom: 2px solid #f59e0b;
       font-weight: 700;
@@ -798,11 +844,12 @@
 
     .meta-badges {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
       align-items: center;
     }
 
+    /* 統合クイック操作（🔊 / 🎤 / 🔄 易しく のみ・重複なし） */
     .quick-audio-btns {
       display: flex;
       gap: 5px;
@@ -811,14 +858,15 @@
     }
 
     .btn-mini {
-      padding: 2px 8px;
-      font-size: 0.74rem;
-      border-radius: 12px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: #f8f9fa;
       color: var(--text);
       cursor: pointer;
-      line-height: 1.4;
+      line-height: 1.35;
+      font-weight: 600;
     }
     .btn-mini:hover { background: #e8eaed; }
 
@@ -826,7 +874,6 @@
       color: var(--teal);
       border-color: var(--teal-border);
       background: #fff;
-      font-weight: 600;
     }
     .btn-mini-para:hover { background: var(--teal-light); }
     .btn-mini-para.active {
@@ -839,7 +886,6 @@
       color: #c5221f;
       border-color: #f28b82;
       background: #fff;
-      font-weight: 600;
     }
     .btn-mini-mic:hover { background: var(--red-light); }
     .btn-mini-mic.listening {
@@ -851,19 +897,22 @@
 
     .badge-sm {
       display: inline-block;
-      font-size: 0.7rem;
-      padding: 1px 7px;
-      border-radius: 8px;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 7px;
+      line-height: 1.45;
     }
 
     .status-review {
       background: var(--red-light);
       color: var(--red);
+      font-weight: 600;
     }
 
     .status-mastered {
       background: var(--green-light);
       color: var(--green);
+      font-weight: 600;
     }
 
     .lang-badge {
@@ -884,17 +933,15 @@
       font-weight: 700;
     }
 
-    .score-badge {
-      font-weight: 700;
-    }
+    .score-badge { font-weight: 700; }
     .score-high { background: var(--green-light); color: var(--green); }
     .score-mid { background: var(--orange-light); color: var(--orange); }
     .score-low { background: var(--red-light); color: var(--red); }
 
     /* パラフレーズ（英検3級〜準2級レベル）表示ボックス */
     .paraphrase-box {
-      margin-top: 9px;
-      padding: 9px 11px;
+      margin-top: 8px;
+      padding: 8px 10px;
       border-radius: 8px;
       background: var(--teal-light);
       border: 1px solid var(--teal-border);
@@ -906,33 +953,34 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 5px;
-      flex-wrap: wrap;
+      margin-bottom: 4px;
     }
 
     .paraphrase-title {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--teal);
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .paraphrase-level-tag {
       background: #fff;
       color: var(--teal);
       border: 1px solid var(--teal-border);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 0 5px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
     }
 
     .paraphrase-actions {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .btn-para-mini {
@@ -948,22 +996,20 @@
     .btn-para-mini:hover { background: #b2dfdb; }
 
     .paraphrase-text {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: #004d40;
-      line-height: 1.48;
+      line-height: 1.45;
       word-break: break-word;
     }
 
     .paraphrase-note {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #00695c;
       margin-top: 4px;
     }
 
-    .paraphrase-editor {
-      margin-top: 6px;
-    }
+    .paraphrase-editor { margin-top: 6px; }
 
     .paraphrase-edit-input {
       width: 100%;
@@ -980,9 +1026,9 @@
     /* タップ展開される裏面エリア */
     .reveal-panel {
       display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #d6c58b;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed #e0cf96;
     }
 
     .item.revealed .reveal-panel { display: block; }
@@ -991,59 +1037,60 @@
       background: #fff;
       border: 1px solid #eadca6;
       border-radius: 8px;
-      padding: 8px 11px;
-      margin-bottom: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
     }
 
     .answer-revealed-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--sub);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .jp-revealed-text {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text);
       line-height: 1.45;
     }
 
     .en-revealed-text {
-      font-size: 1.06rem;
+      font-size: 1.03rem;
       font-weight: 600;
       color: #174ea6;
-      line-height: 1.5;
+      line-height: 1.48;
       word-break: break-word;
     }
 
     .en-revealed-text.rtl {
       direction: rtl;
       text-align: right;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
     }
 
-    /* ピックアップ慣用表現カード */
+    /* コンパクト化した慣用表現ピックアップ枠 */
     .idiom-pickup-box {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
       border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
     }
 
     .idiom-pickup-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       gap: 6px;
     }
 
     .idiom-pickup-title {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--amber-text);
+      white-space: nowrap;
     }
 
     .btn-idiom-edit-inline {
@@ -1051,36 +1098,34 @@
       border: 1px solid var(--amber-border);
       color: var(--amber-text);
       border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 0.72rem;
+      padding: 2px 7px;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-idiom-edit-inline:hover { background: #ffecb3; }
 
     .idiom-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .idiom-chip-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       background: #fff;
       border: 1px solid #f3d98b;
       border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 0.84rem;
-      line-height: 1.4;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      line-height: 1.38;
     }
 
-    .idiom-chip-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .idiom-chip-info { flex: 1; min-width: 0; }
 
     .idiom-phrase {
       font-weight: 800;
@@ -1088,7 +1133,7 @@
     }
 
     .idiom-matched-note {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       color: var(--sub);
       margin-left: 4px;
     }
@@ -1096,7 +1141,7 @@
     .idiom-meaning {
       color: var(--text);
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
 
     .btn-idiom-speak {
@@ -1104,22 +1149,22 @@
       background: #fffdf5;
       color: #8a4b00;
       border-radius: 6px;
-      padding: 3px 7px;
-      font-size: 0.75rem;
+      padding: 2px 6px;
+      font-size: 0.74rem;
       cursor: pointer;
       flex-shrink: 0;
     }
     .btn-idiom-speak:hover { background: #ffecb3; }
 
     .idiom-empty-note {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #8d6e63;
     }
 
     /* イディオムインライン編集パネル */
     .idiom-editor {
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 7px;
+      padding-top: 7px;
       border-top: 1px dashed var(--amber-border);
     }
 
@@ -1144,7 +1189,63 @@
       width: 100%;
     }
 
-    .panel-actions {
+    /* シンプル化したカード下部アクション（1行完結） */
+    .panel-actions-main {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-judge {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-judge-again {
+      color: var(--red);
+      border-color: #f28b82;
+    }
+    .btn-judge-again:hover { background: var(--red-light); }
+
+    .btn-judge-ok {
+      color: var(--green);
+      border-color: #81c995;
+    }
+    .btn-judge-ok:hover { background: var(--green-light); }
+
+    .btn-more-edit {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--sub);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-more-edit:hover { background: #f1f3f4; color: var(--text); }
+    .btn-more-edit.active {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: #aecbfa;
+    }
+
+    /* 折りたたみ式の個別編集ドロワー */
+    .item-edit-drawer {
+      margin-top: 8px;
+      padding: 8px 9px;
+      background: #fff;
+      border: 1px solid #e0d6b3;
+      border-radius: 8px;
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
@@ -1152,8 +1253,8 @@
     }
 
     .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.8rem;
+      padding: 4px 9px;
+      font-size: 0.78rem;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: #fff;
@@ -1164,35 +1265,10 @@
       cursor: default;
     }
 
-    .btn-mic {
-      color: #c5221f;
-      border-color: #f28b82;
-      font-weight: 600;
-    }
-    .btn-mic:hover { background: var(--red-light); }
-    .btn-mic.listening {
-      background: var(--red);
-      color: #fff;
-      border-color: var(--red);
-      animation: micPulse 1.1s infinite;
-    }
-
     @keyframes micPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.45); }
       50% { box-shadow: 0 0 0 6px rgba(217, 48, 37, 0); }
     }
-
-    .btn-again {
-      color: var(--red);
-      border-color: #f28b82;
-    }
-    .btn-again:hover { background: var(--red-light); }
-
-    .btn-ok {
-      color: var(--green);
-      border-color: #81c995;
-    }
-    .btn-ok:hover { background: var(--green-light); }
 
     .btn-tag-edit {
       color: var(--blue);
@@ -1213,15 +1289,10 @@
       background: #f4fbfa;
     }
     .btn-para-panel:hover { background: var(--teal-light); }
-    .btn-para-panel.active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-    }
 
     .lang-select-sm {
       padding: 4px 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       border-radius: 6px;
       border: 1px solid #d7aefb;
       background: #fff;
@@ -1231,23 +1302,26 @@
 
     .btn-del {
       margin-left: auto;
-      color: var(--sub);
-      border: none;
-      background: transparent;
-      font-size: 0.8rem;
+      color: var(--red);
+      border: 1px solid #f28b82;
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn-del:hover { color: var(--red); }
+    .btn-del:hover { background: var(--red-light); }
 
     /* 発音判定結果パネル */
     .pron-result {
       margin-top: 8px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 8px;
       background: #fff;
       border: 1px solid var(--border);
-      font-size: 0.84rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      line-height: 1.48;
     }
 
     .pron-result.high { border-left: 4px solid var(--green); }
@@ -1269,29 +1343,20 @@
       flex-wrap: wrap;
     }
 
-    .pron-score {
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
+    .pron-score { font-weight: 800; font-size: 0.9rem; }
     .pron-result.high .pron-score { color: var(--green); }
     .pron-result.mid .pron-score { color: var(--orange); }
     .pron-result.low .pron-score { color: var(--red); }
 
     .pron-diff {
       margin-bottom: 4px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       word-break: break-word;
     }
 
-    .pron-diff.rtl {
-      direction: rtl;
-      text-align: right;
-    }
+    .pron-diff.rtl { direction: rtl; text-align: right; }
 
-    .word-ok {
-      color: var(--green);
-      font-weight: 700;
-    }
+    .word-ok { color: var(--green); font-weight: 700; }
 
     .word-ng {
       color: var(--red);
@@ -1301,27 +1366,20 @@
       text-decoration: underline wavy var(--red);
     }
 
-    .pron-heard {
-      font-size: 0.78rem;
-      color: var(--sub);
-    }
+    .pron-heard { font-size: 0.76rem; color: var(--sub); }
 
     .empty {
       text-align: center;
       color: var(--sub);
       padding: 32px 16px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     /* =========================================
        🎯 試験モード（Exam Mode）専用スタイル
        ========================================= */
-    .exam-container {
-      display: none;
-    }
-    .exam-container.active {
-      display: block;
-    }
+    .exam-container { display: none; }
+    .exam-container.active { display: block; }
 
     .exam-topbar {
       display: flex;
@@ -1336,7 +1394,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--purple);
     }
@@ -1347,15 +1405,12 @@
       gap: 8px;
     }
 
-    .exam-setup-card h2 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
+    .exam-setup-card h2 { margin: 0 0 6px; font-size: 1.02rem; }
 
     .exam-setup-desc {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--sub);
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       line-height: 1.45;
     }
 
@@ -1364,7 +1419,7 @@
       color: #174ea6;
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       margin: 10px 0 12px;
       display: flex;
@@ -1397,12 +1452,11 @@
       box-shadow: none;
     }
 
-    /* 試験出題画面 */
     .exam-progress-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -1411,7 +1465,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 16px;
+      padding: 16px;
       margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
@@ -1421,7 +1475,7 @@
       gap: 6px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .exam-q-prompt-label {
@@ -1432,18 +1486,18 @@
     }
 
     .exam-q-jp {
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.55;
-      margin-bottom: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
     }
 
     .exam-hint-bar {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .exam-hint-box {
@@ -1453,7 +1507,7 @@
       padding: 8px 10px;
       font-size: 0.82rem;
       color: #7c4300;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.45;
     }
 
@@ -1465,12 +1519,12 @@
     }
 
     .btn-exam-mic {
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 12px;
       border: 2px solid #f28b82;
       background: #fff;
       color: #c5221f;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -1479,9 +1533,7 @@
       gap: 8px;
       transition: all 0.15s;
     }
-    .btn-exam-mic:hover {
-      background: var(--red-light);
-    }
+    .btn-exam-mic:hover { background: var(--red-light); }
     .btn-exam-mic.listening {
       background: var(--red);
       color: #fff;
@@ -1493,58 +1545,42 @@
       background: none;
       border: none;
       color: var(--sub);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-decoration: underline;
       cursor: pointer;
       padding: 4px;
       align-self: center;
     }
 
-    /* 採点結果ボックス（試験モード） */
     .exam-grade-box {
-      margin-top: 14px;
-      padding: 14px;
+      margin-top: 12px;
+      padding: 12px;
       border-radius: 12px;
       border: 2px solid var(--border);
       background: #fff;
     }
-    .exam-grade-box.passed {
-      border-color: #34a853;
-      background: #f4fbf6;
-    }
-    .exam-grade-box.failed {
-      border-color: #ea4335;
-      background: #fff8f7;
-    }
+    .exam-grade-box.passed { border-color: #34a853; background: #f4fbf6; }
+    .exam-grade-box.failed { border-color: #ea4335; background: #fff8f7; }
 
     .exam-verdict-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     .exam-verdict-badge {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 900;
       padding: 4px 12px;
       border-radius: 20px;
     }
-    .exam-verdict-badge.passed {
-      background: var(--green);
-      color: #fff;
-    }
-    .exam-verdict-badge.failed {
-      background: var(--red);
-      color: #fff;
-    }
+    .exam-verdict-badge.passed { background: var(--green); color: #fff; }
+    .exam-verdict-badge.failed { background: var(--red); color: #fff; }
 
-    .exam-verdict-score {
-      font-size: 1.35rem;
-      font-weight: 900;
-    }
+    .exam-verdict-score { font-size: 1.3rem; font-weight: 900; }
     .exam-grade-box.passed .exam-verdict-score { color: var(--green); }
     .exam-grade-box.failed .exam-verdict-score { color: var(--red); }
 
@@ -1557,7 +1593,7 @@
     }
 
     .exam-answer-en {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #174ea6;
       line-height: 1.5;
@@ -1567,7 +1603,7 @@
     .exam-nav-actions {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
@@ -1578,7 +1614,7 @@
       border: 1px solid var(--orange);
       background: var(--orange-light);
       color: #b06000;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1590,30 +1626,20 @@
       border: none;
       background: var(--blue);
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    /* 試験リザルト画面 */
     .exam-result-hero {
       text-align: center;
-      padding: 12px 6px 16px;
+      padding: 10px 6px 14px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
     }
 
-    .exam-result-big {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--blue);
-      margin: 4px 0;
-    }
-
-    .exam-result-sub {
-      font-size: 0.88rem;
-      color: var(--sub);
-    }
+    .exam-result-big { font-size: 1.9rem; font-weight: 900; color: var(--blue); margin: 4px 0; }
+    .exam-result-sub { font-size: 0.86rem; color: var(--sub); }
 
     .exam-review-item {
       padding: 10px 0;
@@ -1622,9 +1648,7 @@
       flex-direction: column;
       gap: 4px;
     }
-    .exam-review-item:last-child {
-      border-bottom: none;
-    }
+    .exam-review-item:last-child { border-bottom: none; }
 
     .exam-review-top {
       display: flex;
@@ -1644,7 +1668,7 @@
         <h1>Keep風 多言語リコール帳</h1>
         <div class="header-right">
           <label class="header-opt-label">
-            <input type="checkbox" id="highlightIdiomsOpt" checked /> 💡 慣用表現を強調
+            <input type="checkbox" id="highlightIdiomsOpt" checked /> 💡 慣用強調
           </label>
           <button type="button" class="btn-exam-launch" id="openExamModeBtn">🎯 試験モード</button>
         </div>
@@ -1652,7 +1676,7 @@
 
       <!-- デフォルト表示切替バー -->
       <div class="side-switch-bar">
-        <span class="side-switch-label">表面表示</span>
+        <span class="side-switch-label">表面</span>
         <div class="side-segment" role="group" aria-label="デフォルト表示切替">
           <button type="button" class="side-btn active" data-side="jp">🇯🇵 日本語スタート</button>
           <button type="button" class="side-btn" data-side="en">🌐 外国語スタート</button>
@@ -1675,12 +1699,12 @@
         </div>
       </div>
 
-      <!-- 登録 ＆ タグ管理（一括変更・削除） ＆ バックアップ管理 -->
+      <!-- 登録 ＆ タグ管理 ＆ バックアップ管理 -->
       <div class="card">
         <div class="tool-row">
-          <button class="toggle-link" id="toggleImportBtn">＋ フレーズを追加</button>
-          <button class="toggle-link" id="toggleTagManageBtn">🏷️ タグ一括変更・削除</button>
-          <button class="toggle-link" id="toggleBackupBtn">💾 バックアップ・復元</button>
+          <button class="toggle-link" id="toggleImportBtn">＋ 追加</button>
+          <button class="toggle-link" id="toggleTagManageBtn">🏷️ タグ管理</button>
+          <button class="toggle-link" id="toggleBackupBtn">💾 バックアップ</button>
         </div>
 
         <!-- 登録パネル -->
@@ -1713,7 +1737,7 @@
                 <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
               </label>
             </div>
-            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;お荷物はいくつですか？ / How many pieces of luggage do you have?&#10;※3列目に「/ 慣用表現: 意味」を書くと手動登録もできます"></textarea>
+            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;お荷物はいくつですか？ / How many pieces of luggage do you have?&#10;※3列目に「/ 言い換え: やさしい英語」や「/ 慣用表現: 意味」も登録可"></textarea>
             <div class="preview-box" id="previewBox">
               <div class="preview-summary" id="previewSummary"></div>
               <ul class="preview-list" id="previewList"></ul>
@@ -1746,7 +1770,7 @@
           </div>
         </div>
 
-        <!-- 🏷️ タグ一括変更・削除パネル -->
+        <!-- 🏷️ タグ管理（一括変更・削除）パネル -->
         <div class="panel-area" id="tagManageArea">
           <div class="hint" style="margin-top:0;">
             同じタグに紐づくフレーズの<strong>タグ名を一括変更・統合</strong>したり、そのタグのフレーズ自体を<strong>まとめて削除</strong>できます。
@@ -1795,26 +1819,31 @@
         </div>
       </div>
 
-      <!-- 言語フィルターバー -->
+      <!-- 言語フィルターバー（2言語以上あるときのみ表示） -->
       <div class="chip-bar" id="langFilterBar"></div>
 
       <!-- タグフィルターバー -->
       <div class="chip-bar" id="tagFilterBar"></div>
 
-      <!-- ステータスフィルター＆操作 -->
-      <div class="controls">
-        <div class="tabs">
-          <button class="btn active" data-filter="all">すべて</button>
-          <button class="btn" data-filter="review">もう一度・未習得</button>
-          <button class="btn" data-filter="mastered">覚えた</button>
+      <!-- コンパクト統合コントロールバー -->
+      <div class="controls-compact">
+        <div class="status-segment tabs" role="group" aria-label="習熟度フィルター">
+          <button type="button" class="status-seg-btn active" data-filter="all">すべて</button>
+          <button type="button" class="status-seg-btn" data-filter="review">要復習</button>
+          <button type="button" class="status-seg-btn" data-filter="mastered">覚えた</button>
         </div>
-        <div class="actions">
-          <button class="btn" id="selectDelModeBtn">🗑️ 選択削除</button>
-          <button class="btn" id="sortModeBtn">🔃 並べ替え</button>
-          <button class="btn" id="shuffleBtn">🔀 シャッフル</button>
-          <button class="btn" id="restoreOrderBtn" disabled>↩️ 元の順</button>
-          <button class="btn" id="resetChecksBtn">表示を全閉じ</button>
+        <div class="quick-toolbar">
+          <button type="button" class="btn" id="shuffleToggleBtn">🔀 シャッフル</button>
+          <button type="button" class="btn" id="resetChecksBtn">全閉じ</button>
+          <button type="button" class="btn" id="organizeMenuBtn">⚙️ 整理</button>
         </div>
+      </div>
+
+      <!-- 整理サブバー（並べ替え・選択削除をまとめて格納） -->
+      <div class="organize-drawer" id="organizeDrawer">
+        <span class="organize-drawer-label">リスト整理:</span>
+        <button type="button" class="btn" id="sortModeBtn">🔃 並べ替え</button>
+        <button type="button" class="btn" id="selectDelModeBtn">🗑️ 選択削除</button>
       </div>
 
       <!-- 選択削除モード案内バー -->
@@ -1850,7 +1879,7 @@
           <label class="header-opt-label">
             <input type="checkbox" id="examSoundOpt" checked /> 🔔 判定音
           </label>
-          <button type="button" class="btn" id="closeExamModeBtn">← リコール帳へ戻る</button>
+          <button type="button" class="btn" id="closeExamModeBtn">← 戻る</button>
         </div>
       </div>
 
@@ -2040,8 +2069,8 @@
       return `${lower}(?:s|es|ed|ing)?`;
     }
 
-    const OBJ_GAP = `(?:\\s+(?:[a-zA-Z0-9'-]+)){1,3}\\s+`;
-    const OPT_OBJ_GAP = `(?:\\s+(?:[a-zA-Z0-9'-]+)){0,3}\\s+`;
+    const OBJ_GAP = `(?:\\s+(?:[a-zA-Z0-9'-]+)){1,5}\\s+`;
+    const OPT_OBJ_GAP = `(?:\\s+(?:[a-zA-Z0-9'-]+)){0,5}\\s+`;
 
     const RAW_EN_IDIOM_DEFS = [
       [`${v("factor")}${OPT_OBJ_GAP}into\\b`, "factor ... into", "〜に織り込む・計算に入れる"],
@@ -2827,6 +2856,7 @@
     let currentTag = "ALL";
     let currentFilter = "all";
     let shuffledIds = null;
+    let isOrganizeOpen = false;
     let isSortMode = false;
     let isSelectDeleteMode = false;
     let lastFilteredItems = [];
@@ -2834,6 +2864,7 @@
     const editingIdiomIds = new Set();
     const openParaphraseIds = new Set();
     const editingParaphraseIds = new Set();
+    const openEditDrawerIds = new Set();
 
     // 発音判定の状態管理（通常モード・試験モード共通の排他制御）
     const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -2877,14 +2908,15 @@
     const tagSuggestionsEl = document.getElementById("tagSuggestions");
     const langFilterBarEl = document.getElementById("langFilterBar");
     const tagFilterBarEl = document.getElementById("tagFilterBar");
+    const shuffleToggleBtn = document.getElementById("shuffleToggleBtn");
+    const organizeMenuBtn = document.getElementById("organizeMenuBtn");
+    const organizeDrawerEl = document.getElementById("organizeDrawer");
     const selectDelModeBtn = document.getElementById("selectDelModeBtn");
     const selectDelBannerEl = document.getElementById("selectDelBanner");
     const selectDelStatusTextEl = document.getElementById("selectDelStatusText");
     const executeSelectedDelBtnEl = document.getElementById("executeSelectedDelBtn");
     const sortModeBtn = document.getElementById("sortModeBtn");
     const sortBannerEl = document.getElementById("sortBanner");
-    const shuffleBtn = document.getElementById("shuffleBtn");
-    const restoreOrderBtn = document.getElementById("restoreOrderBtn");
 
     // タグ管理（一括変更・一括削除）要素
     const bulkRenameLangSelectEl = document.getElementById("bulkRenameLangSelect");
@@ -2959,6 +2991,7 @@
         editingIdiomIds.delete(id);
         openParaphraseIds.delete(id);
         editingParaphraseIds.delete(id);
+        openEditDrawerIds.delete(id);
         selectedDeleteIds.delete(id);
       });
       saveItems();
@@ -3280,19 +3313,21 @@
 
     function updateOrderButtons() {
       const isShuffled = Array.isArray(shuffledIds);
-      shuffleBtn.classList.toggle("active", isShuffled);
-      restoreOrderBtn.disabled = !isShuffled;
-      restoreOrderBtn.classList.toggle("btn-restore-active", isShuffled);
+      shuffleToggleBtn.textContent = isShuffled ? "↩️ 元の順" : "🔀 シャッフル";
+      shuffleToggleBtn.classList.toggle("btn-restore-active", isShuffled);
+
+      const organizeActive = isOrganizeOpen || isSortMode || isSelectDeleteMode;
+      organizeMenuBtn.classList.toggle("active", organizeActive);
+      organizeDrawerEl.classList.toggle("open", isOrganizeOpen);
 
       sortModeBtn.classList.toggle("sort-active", isSortMode);
-      sortModeBtn.textContent = isSortMode ? "✓ 並べ替え完了" : "🔃 並べ替え";
+      sortModeBtn.textContent = isSortMode ? "✓ 並べ替え中" : "🔃 並べ替え";
       sortBannerEl.classList.toggle("show", isSortMode);
 
       selectDelModeBtn.classList.toggle("del-mode-active", isSelectDeleteMode);
-      selectDelModeBtn.textContent = isSelectDeleteMode ? "✓ 選択削除終了" : "🗑️ 選択削除";
+      selectDelModeBtn.textContent = isSelectDeleteMode ? "✓ 選択削除中" : "🗑️ 選択削除";
       selectDelBannerEl.classList.toggle("show", isSelectDeleteMode);
 
-      // 存在するIDだけに選択セットを整理
       const validIds = new Set(items.map(i => i.id));
       Array.from(selectedDeleteIds).forEach(id => {
         if (!validIds.has(id)) selectedDeleteIds.delete(id);
@@ -3457,7 +3492,11 @@
       }
 
       langFilterBarEl.innerHTML = "";
-      if (orderedLangs.length === 0) return;
+      // 1言語しか登録されていない場合はバー自体を省略してスッキリ表示
+      if (orderedLangs.length <= 1) {
+        currentLang = "ALL";
+        return;
+      }
 
       const addChip = (label, value) => {
         const btn = document.createElement("button");
@@ -3684,7 +3723,7 @@
         return `
           <div class="paraphrase-box">
             <div class="paraphrase-header">
-              <span class="paraphrase-title">🔄 パラフレーズ編集 <span class="paraphrase-level-tag">英検3級〜準2級レベル</span></span>
+              <span class="paraphrase-title">🔄 言い換え編集 <span class="paraphrase-level-tag">英検3〜準2級</span></span>
             </div>
             <div class="paraphrase-editor">
               <input type="text" class="paraphrase-edit-input" placeholder="英検3級〜準2級レベルのやさしい英文を入力" value="${escapeHtml(currentVal)}" />
@@ -3702,7 +3741,7 @@
         return `
           <div class="paraphrase-box">
             <div class="paraphrase-header">
-              <span class="paraphrase-title">🔄 やさしい言い換え <span class="paraphrase-level-tag">カスタム入力</span></span>
+              <span class="paraphrase-title">🔄 やさしい言い換え <span class="paraphrase-level-tag">カスタム</span></span>
               <div class="paraphrase-actions">
                 <button type="button" class="btn-para-mini btn-para-edit">✏️ 入力</button>
                 <button type="button" class="btn-para-mini btn-para-close">✕</button>
@@ -3714,17 +3753,17 @@
       }
 
       const bodyHtml = info.isSame
-        ? `<div class="paraphrase-text">${escapeHtml(info.text)}</div><div class="paraphrase-note">✨ すでに英検3級〜準2級レベルのシンプルな表現です（「✏️ 編集」で別表現も登録可）</div>`
+        ? `<div class="paraphrase-text">${escapeHtml(info.text)}</div><div class="paraphrase-note">✨ すでに英検3級〜準2級レベルのシンプルな表現です（「✏️」で編集可）</div>`
         : `<div class="paraphrase-text">${escapeHtml(info.text)}</div>`;
 
       return `
         <div class="paraphrase-box">
           <div class="paraphrase-header">
-            <span class="paraphrase-title">🔄 やさしい言い換え <span class="paraphrase-level-tag">英検3級〜準2級レベル</span></span>
+            <span class="paraphrase-title">🔄 やさしい言い換え <span class="paraphrase-level-tag">英検3〜準2級</span></span>
             <div class="paraphrase-actions">
               <button type="button" class="btn-para-mini btn-para-speak" title="言い換えを発音">🔊</button>
-              <button type="button" class="btn-para-mini btn-para-edit">✏️ 編集</button>
-              <button type="button" class="btn-para-mini btn-para-close">✕</button>
+              <button type="button" class="btn-para-mini btn-para-edit" title="編集">✏️</button>
+              <button type="button" class="btn-para-mini btn-para-close" title="閉じる">✕</button>
             </div>
           </div>
           ${bodyHtml}
@@ -3744,7 +3783,7 @@
       if (list.length > 0) {
         chipsHtml = `<div class="idiom-list">` + list.map(entry => {
           const matchedDiffers = entry.matchedText && entry.matchedText.toLowerCase() !== entry.base.toLowerCase();
-          const matchedNote = matchedDiffers ? `<span class="idiom-matched-note">（文中: ${escapeHtml(entry.matchedText)}）</span>` : "";
+          const matchedNote = matchedDiffers ? `<span class="idiom-matched-note">(${escapeHtml(entry.matchedText)})</span>` : "";
           const meaningHtml = entry.meaning ? `<span class="idiom-meaning">${escapeHtml(entry.meaning)}</span>` : "";
           const speakPhrase = entry.matchedText || entry.base.replace(/\s*\.\.\.\s*/g, " ");
           return `
@@ -3758,7 +3797,7 @@
           `;
         }).join("") + `</div>`;
       } else {
-        chipsHtml = `<div class="idiom-empty-note">登録された慣用表現はありません。下の欄から追加できます。</div>`;
+        chipsHtml = `<div class="idiom-empty-note">慣用表現は未登録です。下の欄から追加できます。</div>`;
       }
 
       let editorHtml = "";
@@ -3788,8 +3827,8 @@
       return `
         <div class="idiom-pickup-box">
           <div class="idiom-pickup-header">
-            <span class="idiom-pickup-title">💡 ピックアップ慣用表現・イディオム</span>
-            <button type="button" class="btn-idiom-edit-inline">${isEditing ? "編集中" : "✏️ 編集・追加"}</button>
+            <span class="idiom-pickup-title">💡 慣用表現</span>
+            <button type="button" class="btn-idiom-edit-inline">${isEditing ? "編集中" : "✏️ 編集"}</button>
           </div>
           ${chipsHtml}
           ${editorHtml}
@@ -3823,6 +3862,7 @@
 
       const enableIdiomHighlight = highlightIdiomsOptEl.checked;
       const isJpFront = defaultSide === "jp";
+      const usedLangCount = new Set(items.map(i => i.lang)).size;
       listEl.innerHTML = "";
 
       filtered.forEach((item, visibleIndex) => {
@@ -3834,18 +3874,22 @@
         const statusBadge = item.status === "mastered"
           ? `<span class="badge-sm status-mastered">覚えた</span>`
           : `<span class="badge-sm status-review">要復習</span>`;
-        const langBadge = `<span class="badge-sm lang-badge">${langInfo.flag} ${langInfo.label}</span>`;
-        const tagBadge = item.tag
+        // 複数言語を使っているときだけ言語バッジを表示してさらにスッキリ
+        const langBadge = usedLangCount > 1
+          ? `<span class="badge-sm lang-badge">${langInfo.flag} ${langInfo.label}</span>`
+          : "";
+        // 特定タグで絞り込み中は同じタグ名を毎回出さない
+        const tagBadge = item.tag && currentTag !== item.tag
           ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>`
           : "";
         const idiomBadge = idiomInfo.list.length > 0
-          ? `<span class="badge-sm idiom-count-badge">💡 慣用${idiomInfo.list.length}</span>`
+          ? `<span class="badge-sm idiom-count-badge">💡${idiomInfo.list.length}</span>`
           : "";
 
         let scoreBadge = "";
         if (typeof item.bestScore === "number") {
           const scClass = item.bestScore >= 80 ? "score-high" : item.bestScore >= 50 ? "score-mid" : "score-low";
-          scoreBadge = `<span class="badge-sm score-badge ${scClass}">🎤 最高${item.bestScore}%</span>`;
+          scoreBadge = `<span class="badge-sm score-badge ${scClass}">🎤${item.bestScore}%</span>`;
         }
 
         // --- 選択削除モード描画 ---
@@ -3855,15 +3899,16 @@
           div.dataset.id = item.id;
 
           const primaryLineHtml = isJpFront
-            ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
-            : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
+            ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.8rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
+            : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.8rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
 
+          const fullTagBadge = item.tag ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>` : "";
           div.innerHTML = `
             <div class="item-main">
               <input type="checkbox" class="item-del-checkbox" ${isChecked ? "checked" : ""} />
               <div class="item-content">
                 ${primaryLineHtml}
-                <div class="meta-badges" style="margin-top:6px;">${langBadge}${statusBadge}${tagBadge}</div>
+                <div class="meta-badges" style="margin-top:5px;">${langBadge}${statusBadge}${fullTagBadge}</div>
               </div>
             </div>
           `;
@@ -3894,15 +3939,16 @@
           div.dataset.id = item.id;
 
           const primaryLineHtml = isJpFront
-            ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
-            : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.82rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
+            ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div><div style="font-size:0.8rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.en)}</div>`
+            : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(item.en)}</div><div style="font-size:0.8rem; color:var(--sub); margin-top:2px;">${escapeHtml(item.jp)}</div>`;
 
+          const fullTagBadge = item.tag ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>` : "";
           div.innerHTML = `
             <div class="item-main">
               <div class="drag-handle" title="ドラッグして移動">≡</div>
               <div class="item-content">
                 ${primaryLineHtml}
-                <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}</div>
+                <div class="meta-badges" style="margin-top:5px;">${langBadge}${statusBadge}${fullTagBadge}</div>
               </div>
               <div class="sort-btns">
                 <button type="button" class="btn-sort btn-sort-up" title="1つ上へ" ${visibleIndex === 0 ? "disabled" : ""}>▲</button>
@@ -3928,7 +3974,7 @@
           return;
         }
 
-        // --- 通常リコールモード描画 ---
+        // --- 通常リコールモード描画（重複ボタンを統合＆編集系をドロワー格納） ---
         div.className = `item ${item.revealed ? "revealed" : ""}`;
         div.dataset.id = item.id;
 
@@ -3938,8 +3984,8 @@
 
         const isListening = listeningItemId === item.id;
         const isParaOpen = openParaphraseIds.has(item.id);
+        const isEditDrawerOpen = openEditDrawerIds.has(item.id);
         const micMiniLabel = isListening ? "⏹️ 停止" : "🎤 判定";
-        const micFullLabel = isListening ? "⏹️ 停止" : "🎤 発音判定";
         const showParaMiniBtn = item.lang === "en-US" || typeof item.simpleEn === "string";
 
         const frontTextHtml = isJpFront
@@ -3960,13 +4006,24 @@
             </div>
           `;
 
+        const editDrawerHtml = isEditDrawerOpen
+          ? `
+            <div class="item-edit-drawer">
+              <button type="button" class="btn-sm btn-idiom-btn">💡 イディオム</button>
+              <button type="button" class="btn-sm btn-tag-edit">🏷️ タグ</button>
+              <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
+              <button type="button" class="btn-del" title="削除">🗑️ 削除</button>
+            </div>
+          `
+          : "";
+
         div.innerHTML = `
           <div class="item-main">
             <input type="checkbox" class="item-checkbox" ${item.revealed ? "checked" : ""} />
             <div class="item-content">
               ${frontTextHtml}
               <div class="meta-row">
-                <div class="meta-badges">${langBadge}${statusBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
+                <div class="meta-badges">${statusBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
                 <div class="quick-audio-btns">
                   ${showParaMiniBtn ? `<button type="button" class="btn-mini btn-mini-para ${isParaOpen ? "active" : ""}" title="英検3級〜準2級レベルに言い換え">🔄 易しく</button>` : ""}
                   <button type="button" class="btn-mini btn-mini-speak" title="音声を聞く">🔊</button>
@@ -3978,17 +4035,12 @@
               <div class="reveal-panel">
                 ${revealedAnswerHtml}
                 ${renderIdiomSectionHtml(item, idiomInfo)}
-                <div class="panel-actions">
-                  <button type="button" class="btn-sm btn-speak">🔊 発音</button>
-                  <button type="button" class="btn-sm btn-mic ${isListening ? "listening" : ""}">${micFullLabel}</button>
-                  <button type="button" class="btn-sm btn-para-panel ${isParaOpen ? "active" : ""}">🔄 言い換え</button>
-                  <button type="button" class="btn-sm btn-again">もう一度</button>
-                  <button type="button" class="btn-sm btn-ok">覚えた</button>
-                  <button type="button" class="btn-sm btn-idiom-btn">💡 イディオム</button>
-                  <button type="button" class="btn-sm btn-tag-edit">🏷️ タグ</button>
-                  <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
-                  <button type="button" class="btn-del" title="削除">削除</button>
+                <div class="panel-actions-main">
+                  <button type="button" class="btn-judge btn-judge-again">✕ もう一度</button>
+                  <button type="button" class="btn-judge btn-judge-ok">✓ 覚えた</button>
+                  <button type="button" class="btn-more-edit ${isEditDrawerOpen ? "active" : ""}" title="タグ・イディオム・言語・削除">⋯ 編集</button>
                 </div>
+                ${editDrawerHtml}
               </div>
             </div>
           </div>
@@ -4009,6 +4061,7 @@
           item.revealed = !item.revealed;
           if (!item.revealed) {
             editingIdiomIds.delete(item.id);
+            openEditDrawerIds.delete(item.id);
           }
           saveItems();
           render();
@@ -4022,6 +4075,7 @@
           item.revealed = checkbox.checked;
           if (!item.revealed) {
             editingIdiomIds.delete(item.id);
+            openEditDrawerIds.delete(item.id);
           }
           saveItems();
           render();
@@ -4042,7 +4096,6 @@
         if (miniParaBtn) {
           miniParaBtn.addEventListener("click", toggleParaphrase);
         }
-        div.querySelector(".btn-para-panel").addEventListener("click", toggleParaphrase);
 
         const paraBoxEl = div.querySelector(".paraphrase-box");
         if (paraBoxEl) {
@@ -4119,18 +4172,7 @@
           togglePronunciationCheck(item);
         });
 
-        div.querySelector(".btn-speak").addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (listeningItemId) stopRecognition();
-          speak(item.en, item.lang);
-        });
-
-        div.querySelector(".btn-mic").addEventListener("click", (e) => {
-          e.stopPropagation();
-          togglePronunciationCheck(item);
-        });
-
-        div.querySelector(".btn-again").addEventListener("click", (e) => {
+        div.querySelector(".btn-judge-again").addEventListener("click", (e) => {
           e.stopPropagation();
           if (listeningItemId === item.id) stopRecognition();
           item.status = "review";
@@ -4138,11 +4180,12 @@
           editingIdiomIds.delete(item.id);
           openParaphraseIds.delete(item.id);
           editingParaphraseIds.delete(item.id);
+          openEditDrawerIds.delete(item.id);
           saveItems();
           render();
         });
 
-        div.querySelector(".btn-ok").addEventListener("click", (e) => {
+        div.querySelector(".btn-judge-ok").addEventListener("click", (e) => {
           e.stopPropagation();
           if (listeningItemId === item.id) stopRecognition();
           item.status = "mastered";
@@ -4150,7 +4193,18 @@
           editingIdiomIds.delete(item.id);
           openParaphraseIds.delete(item.id);
           editingParaphraseIds.delete(item.id);
+          openEditDrawerIds.delete(item.id);
           saveItems();
+          render();
+        });
+
+        div.querySelector(".btn-more-edit").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (openEditDrawerIds.has(item.id)) {
+            openEditDrawerIds.delete(item.id);
+          } else {
+            openEditDrawerIds.add(item.id);
+          }
           render();
         });
 
@@ -4164,7 +4218,6 @@
           render();
         };
 
-        div.querySelector(".btn-idiom-btn").addEventListener("click", toggleIdiomEditor);
         const inlineEditBtn = div.querySelector(".btn-idiom-edit-inline");
         if (inlineEditBtn) {
           inlineEditBtn.addEventListener("click", toggleIdiomEditor);
@@ -4231,29 +4284,33 @@
           });
         }
 
-        div.querySelector(".btn-tag-edit").addEventListener("click", (e) => {
-          e.stopPropagation();
-          const newTag = prompt("タグ名を入力してください（空欄でタグ解除）", item.tag || "");
-          if (newTag === null) return;
-          item.tag = newTag.trim();
-          saveItems();
-          render();
-        });
+        // 編集ドロワー内のイベント
+        const drawerEl = div.querySelector(".item-edit-drawer");
+        if (drawerEl) {
+          drawerEl.addEventListener("click", (e) => e.stopPropagation());
 
-        div.querySelector(".lang-select-sm").addEventListener("click", (e) => e.stopPropagation());
-        div.querySelector(".lang-select-sm").addEventListener("change", (e) => {
-          e.stopPropagation();
-          item.lang = e.target.value;
-          saveItems();
-          render();
-        });
+          drawerEl.querySelector(".btn-idiom-btn").addEventListener("click", toggleIdiomEditor);
 
-        div.querySelector(".btn-del").addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (!confirm("このフレーズを削除しますか？")) return;
-          deleteItemsByIdSet(new Set([item.id]));
-          render();
-        });
+          drawerEl.querySelector(".btn-tag-edit").addEventListener("click", () => {
+            const newTag = prompt("タグ名を入力してください（空欄でタグ解除）", item.tag || "");
+            if (newTag === null) return;
+            item.tag = newTag.trim();
+            saveItems();
+            render();
+          });
+
+          drawerEl.querySelector(".lang-select-sm").addEventListener("change", (e) => {
+            item.lang = e.target.value;
+            saveItems();
+            render();
+          });
+
+          drawerEl.querySelector(".btn-del").addEventListener("click", () => {
+            if (!confirm("このフレーズを削除しますか？")) return;
+            deleteItemsByIdSet(new Set([item.id]));
+            render();
+          });
+        }
 
         listEl.appendChild(div);
       });
@@ -4354,6 +4411,7 @@
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       isSortMode = false;
       isSelectDeleteMode = false;
+      isOrganizeOpen = false;
       selectedDeleteIds.clear();
       isExamMode = true;
       examState.phase = "setup";
@@ -4616,7 +4674,7 @@
           hintContentHtml += `<div class="exam-hint-box"><strong>💡 慣用表現ヒント:</strong>${hintLines}</div>`;
         }
         if (!attempt && examState.showParaHint && paraInfo.text && !paraInfo.isSame) {
-          hintContentHtml += `<div class="paraphrase-box" style="margin-bottom:12px;"><div class="paraphrase-title">🔄 やさしい言い換えヒント（英検3級〜準2級）</div><div class="paraphrase-text">${escapeHtml(paraInfo.text)}</div></div>`;
+          hintContentHtml += `<div class="paraphrase-box" style="margin-bottom:10px;"><div class="paraphrase-title">🔄 やさしい言い換えヒント（英検3〜準2級）</div><div class="paraphrase-text">${escapeHtml(paraInfo.text)}</div></div>`;
         }
 
         let actionOrGradeHtml = "";
@@ -4850,6 +4908,7 @@
         editingIdiomIds.clear();
         openParaphraseIds.clear();
         editingParaphraseIds.clear();
+        openEditDrawerIds.clear();
         items.forEach(i => i.revealed = false);
         saveItems();
         render();
@@ -4968,12 +5027,19 @@
       alert(`${targets.length}件のフレーズを削除しました。`);
     });
 
+    // 整理ドロワー開閉
+    organizeMenuBtn.addEventListener("click", () => {
+      isOrganizeOpen = !isOrganizeOpen;
+      render();
+    });
+
     // 選択削除モードイベント
     selectDelModeBtn.addEventListener("click", () => {
       if (!isSelectDeleteMode) {
         stopRecognition();
         isSortMode = false;
         isSelectDeleteMode = true;
+        isOrganizeOpen = false;
         selectedDeleteIds.clear();
       } else {
         isSelectDeleteMode = false;
@@ -5194,10 +5260,12 @@
             shuffledIds = null;
             isSortMode = false;
             isSelectDeleteMode = false;
+            isOrganizeOpen = false;
             selectedDeleteIds.clear();
             editingIdiomIds.clear();
             openParaphraseIds.clear();
             editingParaphraseIds.clear();
+            openEditDrawerIds.clear();
             currentLang = "ALL";
             currentTag = "ALL";
             saveItems();
@@ -5215,9 +5283,9 @@
     });
 
     // ステータスフィルター切り替え
-    document.querySelectorAll(".tabs .btn").forEach(btn => {
+    document.querySelectorAll(".tabs .status-seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tabs .btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tabs .status-seg-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentFilter = btn.dataset.filter;
         render();
@@ -5229,6 +5297,7 @@
       if (!isSortMode) {
         stopRecognition();
         isSelectDeleteMode = false;
+        isOrganizeOpen = false;
         selectedDeleteIds.clear();
         shuffledIds = null;
         isSortMode = true;
@@ -5243,21 +5312,19 @@
       render();
     });
 
-    // シャッフル
-    shuffleBtn.addEventListener("click", () => {
+    // シャッフル / 元の順 統合トグル
+    shuffleToggleBtn.addEventListener("click", () => {
       isSortMode = false;
-      const ids = items.map(i => i.id);
-      for (let i = ids.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [ids[i], ids[j]] = [ids[j], ids[i]];
+      if (Array.isArray(shuffledIds)) {
+        shuffledIds = null;
+      } else {
+        const ids = items.map(i => i.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+        shuffledIds = ids;
       }
-      shuffledIds = ids;
-      render();
-    });
-
-    // 元の順に戻す
-    restoreOrderBtn.addEventListener("click", () => {
-      shuffledIds = null;
       render();
     });
 
@@ -5267,6 +5334,7 @@
       editingIdiomIds.clear();
       openParaphraseIds.clear();
       editingParaphraseIds.clear();
+      openEditDrawerIds.clear();
       items.forEach(i => i.revealed = false);
       saveItems();
       render();
