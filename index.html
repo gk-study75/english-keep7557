@@ -1010,6 +1010,60 @@
       word-break: break-word;
     }
 
+    /* カタカナ発音ガイド専用スタイル */
+    .kana-guide-line {
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #f5f0ff;
+      border-left: 3px solid var(--purple);
+      color: #4a148c;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.48;
+      word-break: break-word;
+    }
+
+    .kana-guide-icon {
+      margin-right: 4px;
+      font-size: 0.82rem;
+    }
+
+    .autoplay-now-kana {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: #ffecb3;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .autoplay-now-kana:empty { display: none; }
+
+    .preview-kana {
+      color: var(--purple);
+      font-size: 0.76rem;
+      margin-left: 4px;
+    }
+
+    .btn-kana-btn {
+      color: var(--purple);
+      border-color: #d7aefb;
+      background: #faf5ff;
+    }
+    .btn-kana-btn:hover { background: var(--purple-light); }
+
+    .exam-kana-hint-box {
+      background: #f5f0ff;
+      border: 1px solid #d7aefb;
+      border-left: 4px solid var(--purple);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4a148c;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
     /* 文中の慣用表現ハイライト */
     mark.idiom-hl {
       background: #fff3cd;
@@ -1855,6 +1909,9 @@
         <h1>Keep風 多言語リコール帳</h1>
         <div class="header-right">
           <label class="header-opt-label">
+            <input type="checkbox" id="showKanaOpt" checked /> 🗣️ 読み
+          </label>
+          <label class="header-opt-label">
             <input type="checkbox" id="highlightIdiomsOpt" checked /> 💡 慣用強調
           </label>
           <button type="button" class="btn-exam-launch" id="openExamModeBtn">🎯 試験モード</button>
@@ -1924,13 +1981,13 @@
                 <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
               </label>
             </div>
-            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;お荷物はいくつですか？ / How many pieces of luggage do you have?&#10;※3列目に「/ 言い換え: やさしい英語」や「/ 慣用表現: 意味」も登録可"></textarea>
+            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例：&#10;いらっしゃいませ！ / Добро пожаловать! / 読み: ダブロー パジャーラヴァチ！&#10;※3列目以降に「/ 読み: カタカナ」「/ 言い換え: 易しい表現」「/ 慣用表現: 意味」を登録可"></textarea>
             <div class="preview-box" id="previewBox">
               <div class="preview-summary" id="previewSummary"></div>
               <ul class="preview-list" id="previewList"></ul>
             </div>
             <div class="hint">
-              ※英文中の句動詞・慣用表現の自動検出や、英検3級〜準2級レベルへのパラフレーズ変換に対応しています。
+              ※3列目に「/ 読み: カタカナ」を書くと発音ガイド専用欄に登録されます（音声再生・発音判定には干渉しません）。英語は慣用表現の自動検出・言い換えにも対応。
             </div>
             <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
           </div>
@@ -1944,6 +2001,10 @@
             <div class="field-group">
               <label for="singleEnInput">外国語（英検2級〜準1級レベル）</label>
               <input type="text" id="singleEnInput" class="text-input" placeholder="例：Apologies for springing this on you at check-in." />
+            </div>
+            <div class="field-group">
+              <label for="singleKanaInput">🗣️ カタカナ発音ガイド ※他言語に便利・空欄OK</label>
+              <input type="text" id="singleKanaInput" class="text-input" placeholder="例：ダブロー パジャーラヴァチ！" />
             </div>
             <div class="field-group">
               <label for="singleSimpleInput">やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
@@ -2067,6 +2128,7 @@
         <div class="autoplay-now-text">
           <div id="autoPlayNowJp"></div>
           <div class="autoplay-now-en" id="autoPlayNowEn"></div>
+          <div class="autoplay-now-kana" id="autoPlayNowKana"></div>
         </div>
       </div>
 
@@ -2188,6 +2250,7 @@
   <script>
     const STORAGE_KEY = "keep_active_recall_v1";
     const DEFAULT_SIDE_KEY = "keep_active_recall_default_side";
+    const SHOW_KANA_KEY = "keep_active_recall_show_kana";
 
     const LANGUAGES = [
       { code: "en-US", label: "英語", flag: "🇺🇸" },
@@ -3123,12 +3186,14 @@
       results: [],
       currentAttempt: null,
       showIdiomHint: false,
-      showParaHint: false
+      showParaHint: false,
+      showKanaHint: false
     };
 
     const studyViewEl = document.getElementById("studyView");
     const examViewEl = document.getElementById("examView");
     const listEl = document.getElementById("phraseList");
+    const showKanaOptEl = document.getElementById("showKanaOpt");
     const highlightIdiomsOptEl = document.getElementById("highlightIdiomsOpt");
     const importArea = document.getElementById("importArea");
     const tagManageArea = document.getElementById("tagManageArea");
@@ -3143,6 +3208,7 @@
     const previewListEl = document.getElementById("previewList");
     const singleJpInput = document.getElementById("singleJpInput");
     const singleEnInput = document.getElementById("singleEnInput");
+    const singleKanaInput = document.getElementById("singleKanaInput");
     const singleSimpleInput = document.getElementById("singleSimpleInput");
     const singleIdiomInput = document.getElementById("singleIdiomInput");
     const tagSuggestionsEl = document.getElementById("tagSuggestions");
@@ -3162,6 +3228,7 @@
     const autoPlayLoopBtnEl = document.getElementById("autoPlayLoopBtn");
     const autoPlayNowJpEl = document.getElementById("autoPlayNowJp");
     const autoPlayNowEnEl = document.getElementById("autoPlayNowEn");
+    const autoPlayNowKanaEl = document.getElementById("autoPlayNowKana");
     const examTitleBadgeEl = document.getElementById("examTitleBadge");
     const selectDelModeBtn = document.getElementById("selectDelModeBtn");
     const selectDelBannerEl = document.getElementById("selectDelBanner");
@@ -3206,6 +3273,17 @@
       localStorage.setItem(DEFAULT_SIDE_KEY, side);
     }
 
+    function loadShowKana() {
+      const saved = localStorage.getItem(SHOW_KANA_KEY);
+      return saved === "false" ? false : true;
+    }
+
+    function saveShowKana(enabled) {
+      localStorage.setItem(SHOW_KANA_KEY, enabled ? "true" : "false");
+    }
+
+    showKanaOptEl.checked = loadShowKana();
+
     function loadItems() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return DEFAULT_ITEMS;
@@ -3218,7 +3296,8 @@
           tag: (i.tag || "").trim(),
           bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
           idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
-          simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined
+          simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined,
+          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined
         }));
       } catch {
         return DEFAULT_ITEMS;
@@ -3304,6 +3383,7 @@
       autoPlayStatusTextEl.textContent = `🔊 通し再生中 ${autoPlayState.index + 1} / ${autoPlayState.queue.length}（${langInfo.flag} ${langInfo.label}）`;
       autoPlayNowJpEl.textContent = cur.jp;
       autoPlayNowEnEl.textContent = cur.en;
+      autoPlayNowKanaEl.textContent = (showKanaOptEl.checked && cur.kana) ? `🗣️ ${cur.kana}` : "";
     }
 
     function playCurrentAutoPlayItem(runId) {
@@ -3774,6 +3854,7 @@
             const left = parts[0].trim();
             const second = parts[1].trim();
             let simpleEn;
+            let kana;
             let idioms;
 
             if (parts.length >= 3) {
@@ -3782,6 +3863,8 @@
               extras.forEach(ext => {
                 if (/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i.test(ext)) {
                   simpleEn = ext.replace(/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i, "").trim();
+                } else if (/^(?:🗣️\s*)?(?:読み|よみ|発音|カタカナ|kana|pron|reading)\s*[:：=]\s*/i.test(ext)) {
+                  kana = ext.replace(/^(?:🗣️\s*)?(?:読み|よみ|発音|カタカナ|kana|pron|reading)\s*[:：=]\s*/i, "").trim();
                 } else {
                   remainingForIdioms.push(ext);
                 }
@@ -3794,8 +3877,8 @@
             if (left && second) {
               parsedPairs.push(
                 isSwap
-                  ? { jp: second, en: left, idioms, simpleEn }
-                  : { jp: left, en: second, idioms, simpleEn }
+                  ? { jp: second, en: left, idioms, simpleEn, kana }
+                  : { jp: left, en: second, idioms, simpleEn, kana }
               );
             }
           }
@@ -3845,9 +3928,10 @@
 
       previewSummaryEl.innerHTML = `追加予定：${uniqueNew.length}件${skipText}`;
       const sample = uniqueNew.slice(0, 3);
-      previewListEl.innerHTML = sample.map(p =>
-        `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span></li>`
-      ).join("") + (uniqueNew.length > 3 ? `<li>…ほか ${uniqueNew.length - 3}件</li>` : "");
+      previewListEl.innerHTML = sample.map(p => {
+        const kanaPreview = p.kana ? `<div class="preview-kana">🗣️ ${escapeHtml(p.kana)}</div>` : "";
+        return `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span>${kanaPreview}</li>`;
+      }).join("") + (uniqueNew.length > 3 ? `<li>…ほか ${uniqueNew.length - 3}件</li>` : "");
     }
 
     function matchesCurrentLang(item) {
@@ -4419,15 +4503,20 @@
         const micMiniLabel = isListening ? "⏹️ 停止" : "🎤 判定";
         const showParaMiniBtn = item.lang === "en-US" || typeof item.simpleEn === "string";
 
+        const kanaGuideHtml = (showKanaOptEl.checked && item.kana)
+          ? `<div class="kana-guide-line"><span class="kana-guide-icon">🗣️</span>${escapeHtml(item.kana)}</div>`
+          : "";
+
         const frontTextHtml = isJpFront
           ? `<div class="jp-main-text">${escapeHtml(item.jp)}</div>`
-          : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>`;
+          : `<div class="en-main-text ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>${kanaGuideHtml}`;
 
         const revealedAnswerHtml = isJpFront
           ? `
             <div class="answer-revealed-box">
               <div class="answer-revealed-label">${langInfo.flag} ${langInfo.label}</div>
               <div class="en-revealed-text ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+              ${kanaGuideHtml}
             </div>
           `
           : `
@@ -4440,6 +4529,7 @@
         const editDrawerHtml = isEditDrawerOpen
           ? `
             <div class="item-edit-drawer">
+              <button type="button" class="btn-sm btn-kana-btn">🗣️ 読み</button>
               <button type="button" class="btn-sm btn-idiom-btn">💡 イディオム</button>
               <button type="button" class="btn-sm btn-tag-edit">🏷️ タグ</button>
               <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
@@ -4720,6 +4810,19 @@
         if (drawerEl) {
           drawerEl.addEventListener("click", (e) => e.stopPropagation());
 
+          drawerEl.querySelector(".btn-kana-btn").addEventListener("click", () => {
+            const newKana = prompt("カタカナ発音ガイドを入力してください（空欄で削除）", item.kana || "");
+            if (newKana === null) return;
+            const trimmed = newKana.trim();
+            if (trimmed) {
+              item.kana = trimmed;
+            } else {
+              delete item.kana;
+            }
+            saveItems();
+            render();
+          });
+
           drawerEl.querySelector(".btn-idiom-btn").addEventListener("click", toggleIdiomEditor);
 
           drawerEl.querySelector(".btn-tag-edit").addEventListener("click", () => {
@@ -4887,7 +4990,8 @@
         results: [],
         currentAttempt: null,
         showIdiomHint: false,
-        showParaHint: false
+        showParaHint: false,
+        showKanaHint: false
       };
       renderExamView();
     }
@@ -4939,7 +5043,8 @@
         results: [],
         currentAttempt: null,
         showIdiomHint: false,
-        showParaHint: false
+        showParaHint: false,
+        showKanaHint: false
       };
       renderExamView();
     }
@@ -5094,6 +5199,7 @@
         examState.currentAttempt = null;
         examState.showIdiomHint = false;
         examState.showParaHint = false;
+        examState.showKanaHint = false;
         renderExamView();
       } else {
         examState.phase = "result";
@@ -5146,6 +5252,9 @@
           if (paraInfo.text && !paraInfo.isSame) {
             hintButtonsHtml += `<button type="button" class="btn-sm btn-para-panel" id="examParaHintBtn">🔄 やさしい表現ヒント</button>`;
           }
+          if (item.kana) {
+            hintButtonsHtml += `<button type="button" class="btn-sm btn-kana-btn" id="examKanaHintBtn">🗣️ 発音ガイドヒント</button>`;
+          }
         }
 
         let hintContentHtml = "";
@@ -5157,6 +5266,9 @@
         }
         if (!attempt && examState.showParaHint && paraInfo.text && !paraInfo.isSame) {
           hintContentHtml += `<div class="paraphrase-box" style="margin-bottom:10px;"><div class="paraphrase-title">🔄 やさしい言い換えヒント（英検3〜準2級）</div><div class="paraphrase-text">${escapeHtml(paraInfo.text)}</div></div>`;
+        }
+        if (!attempt && examState.showKanaHint && item.kana) {
+          hintContentHtml += `<div class="exam-kana-hint-box">🗣️ ${escapeHtml(item.kana)}</div>`;
         }
 
         let actionOrGradeHtml = "";
@@ -5187,6 +5299,7 @@
                 <div class="exam-answer-card">
                   <div class="answer-revealed-label">正解の${langInfo.label}</div>
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+                  ${(showKanaOptEl.checked && item.kana) ? `<div class="kana-guide-line" style="margin-bottom:8px;"><span class="kana-guide-icon">🗣️</span>${escapeHtml(item.kana)}</div>` : ""}
                   <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
                 </div>
                 <div class="exam-nav-actions">
@@ -5227,6 +5340,7 @@
                 <div class="exam-answer-card">
                   <div class="answer-revealed-label">正解の${langInfo.label}</div>
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+                  ${(showKanaOptEl.checked && item.kana) ? `<div class="kana-guide-line" style="margin-bottom:8px;"><span class="kana-guide-icon">🗣️</span>${escapeHtml(item.kana)}</div>` : ""}
                   <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
                 </div>
                 <div class="exam-nav-actions">
@@ -5263,6 +5377,14 @@
         if (paraHintBtn) {
           paraHintBtn.addEventListener("click", () => {
             examState.showParaHint = !examState.showParaHint;
+            renderExamView();
+          });
+        }
+
+        const kanaHintBtn = document.getElementById("examKanaHintBtn");
+        if (kanaHintBtn) {
+          kanaHintBtn.addEventListener("click", () => {
+            examState.showKanaHint = !examState.showKanaHint;
             renderExamView();
           });
         }
@@ -5387,6 +5509,7 @@
                 <span style="font-size:0.9rem; color:#174ea6; font-weight:600;">${escapeHtml(r.item.en)}</span>
                 <button type="button" class="btn-mini exam-res-speak" data-idx="${i}">🔊</button>
               </div>
+              ${(showKanaOptEl.checked && r.item.kana) ? `<div style="font-size:0.78rem; color:#4a148c; font-weight:600;">🗣️ ${escapeHtml(r.item.kana)}</div>` : ""}
             </div>
           `;
         }).join("");
@@ -5493,6 +5616,16 @@
         saveItems();
         render();
       });
+    });
+
+    showKanaOptEl.addEventListener("change", () => {
+      saveShowKana(showKanaOptEl.checked);
+      updateAutoPlayBanner();
+      if (isExamMode) {
+        renderExamView();
+      } else {
+        render();
+      }
     });
 
     highlightIdiomsOptEl.addEventListener("change", () => {
@@ -5797,6 +5930,9 @@
         if (uniqueNew[i].simpleEn) {
           newObj.simpleEn = uniqueNew[i].simpleEn;
         }
+        if (uniqueNew[i].kana) {
+          newObj.kana = uniqueNew[i].kana;
+        }
         items.unshift(newObj);
       }
 
@@ -5813,6 +5949,7 @@
     document.getElementById("addSingleBtn").addEventListener("click", () => {
       const jp = singleJpInput.value.trim();
       const en = singleEnInput.value.trim();
+      const kana = singleKanaInput.value.trim();
       const simpleEn = singleSimpleInput.value.trim();
       const lang = bulkLangSelect.value;
       const tag = bulkTagInput.value.trim();
@@ -5845,12 +5982,16 @@
       if (simpleEn) {
         newObj.simpleEn = simpleEn;
       }
+      if (kana) {
+        newObj.kana = kana;
+      }
 
       items.unshift(newObj);
 
       saveItems();
       singleJpInput.value = "";
       singleEnInput.value = "";
+      singleKanaInput.value = "";
       singleSimpleInput.value = "";
       singleIdiomInput.value = "";
       currentLang = lang;
@@ -5901,7 +6042,8 @@
               revealed: false,
               bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
               idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
-              simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined
+              simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined,
+          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined
             }));
 
           if (validItems.length === 0) {
