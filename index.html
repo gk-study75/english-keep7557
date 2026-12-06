@@ -1227,6 +1227,126 @@
       transition: width 0.25s linear;
     }
 
+    /* 🎵 オリジナル音声バッジ ＆ 設定パネル */
+    .badge-audio-local {
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      font-weight: 800;
+    }
+    .badge-audio-url {
+      background: var(--indigo-light);
+      color: var(--indigo);
+      border: 1px solid var(--indigo-border);
+      font-weight: 800;
+    }
+
+    .btn-audio-edit-btn {
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+      background: var(--indigo-light);
+    }
+    .btn-audio-edit-btn.has-audio {
+      background: linear-gradient(135deg, #0d9488, #4f46e5);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .audio-editor-box {
+      margin-top: 9px;
+      padding: 11px 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .audio-editor-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--indigo);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .audio-slot-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .audio-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .audio-slot-input {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+    .audio-slot-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+    .audio-slot-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .audio-file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal-text);
+      background: var(--teal-light);
+      border: 1px solid var(--teal-border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .preview-audio {
+      color: var(--teal);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .local-audio-summary {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--sub);
+      font-weight: 700;
+    }
+
     /* ✏️ カード本文インライン編集パネル（変数スロット編集用） */
     .inline-text-editor {
       margin-top: 8px;
@@ -1427,6 +1547,9 @@
     /* リッチ・オーディオプレイヤーバー（Spotify/Apple Music風） */
     .autoplay-banner {
       display: none;
+      position: sticky;
+      top: 8px;
+      z-index: 40;
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
       color: #fff;
       border: 1px solid rgba(199, 210, 254, 0.22);
@@ -2840,7 +2963,7 @@
               <ul class="preview-list" id="previewList"></ul>
             </div>
             <div class="hint">
-              ※「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 本格読み: カタカナ」対応。数字等を <code>{2泊|3泊}</code> / <code>{two nights|three nights}</code> と書くと出題ごとに連動ランダム変動します。
+              ※「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 本格読み: カタカナ」「/ 音声: audio/en_01.mp3」「/ 本格音声: audio/ru_01_p.mp3」「/ 言い換え音声: audio/en_01_s.mp3」に対応。数字等は <code>{2泊|3泊}</code> で連動ランダム変動します。
             </div>
             <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
           </div>
@@ -2876,6 +2999,16 @@
             <div class="field-group">
               <label for="singleIdiomInput">ピックアップ慣用表現・意味 ※空欄なら自動検出</label>
               <input type="text" id="singleIdiomInput" class="text-input" placeholder="例：spring ... on: 〜に突然伝える" />
+            </div>
+            <div class="form-grid" style="margin-bottom:8px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="singleAudioInput">🎵 オリジナル音声パス ※空欄OK</label>
+                <input type="text" id="singleAudioInput" class="text-input" placeholder="例：audio/en_01.mp3" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="singleAltAudioInput" id="singleAltAudioLabel">🎵 言い換え音声パス ※空欄OK</label>
+                <input type="text" id="singleAltAudioInput" class="text-input" placeholder="例：audio/en_01_simple.mp3" />
+              </div>
             </div>
             <button class="btn btn-primary" id="addSingleBtn">1件追加する</button>
           </div>
@@ -2926,6 +3059,10 @@
             <button class="btn btn-primary" id="exportBtn">📥 バックアップを保存</button>
             <button class="btn" id="importFileBtn">📤 ファイルから復元</button>
             <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+          </div>
+          <div class="local-audio-summary">
+            <span id="localAudioCountText">📱 端末内保存音声（IndexedDB）: 0件</span>
+            <button type="button" class="btn-sm btn-danger-outline" id="clearAllLocalAudioBtn" disabled>🗑️ 端末音声を全消去</button>
           </div>
         </div>
       </div>
@@ -3006,6 +3143,7 @@
             <button type="button" class="btn-autoplay-ctrl" id="autoPlayRateBtn" title="再生速度を切替">⚡ 1.0x</button>
             <button type="button" class="btn-autoplay-ctrl" id="autoPlayPrevBtn" title="前のフレーズ">⏮️</button>
             <button type="button" class="btn-autoplay-ctrl" id="autoPlayNextBtn" title="次のフレーズ">⏭️</button>
+            <button type="button" class="btn-autoplay-ctrl" id="autoPlayShuffleBtn" title="ランダム再生のオン／オフ">🔀 ランダム</button>
             <button type="button" class="btn-autoplay-ctrl" id="autoPlayLoopBtn">🔁 ループ</button>
             <button type="button" class="btn-autoplay-ctrl" id="autoPlayStopBtn">⏹️ 停止</button>
           </div>
@@ -3159,6 +3297,9 @@
     const SHOW_KANA_KEY = "keep_active_recall_show_kana";
     const SPEED_RECALL_KEY = "keep_active_recall_speed_mode";
     const THEME_KEY = "keep_active_recall_theme";
+    const AUTOPLAY_SHUFFLE_KEY = "keep_active_recall_autoplay_shuffle";
+    const AUDIO_DB_NAME = "keep_recall_audio_db";
+    const AUDIO_STORE_NAME = "audio_files";
     const SRS_INTERVAL_DAYS = [1, 3, 7, 14, 30];
 
     const LANGUAGES = [
@@ -4086,8 +4227,10 @@
       sourceLabel: "",
       level: "polite",
       rate: 1.0,
+      originalQueue: [],
       queue: [],
       index: 0,
+      shuffle: localStorage.getItem(AUTOPLAY_SHUFFLE_KEY) === "true",
       loop: false,
       timerId: null,
       runId: 0,
@@ -4098,6 +4241,11 @@
     const editingParaphraseIds = new Set();
     const openEditDrawerIds = new Set();
     const editingTextIds = new Set();
+    const editingAudioIds = new Set();
+    const localAudioMeta = new Map();     // "${itemId}::${slot}" -> { name, size, type, updatedAt }
+    const localAudioUrlCache = new Map(); // "${itemId}::${slot}" -> blob objectURL
+    let activeCustomAudio = null;
+    let customAudioRunId = 0;
     const cardHintLevels = {};    // itemId -> 0 (off) | 1 (cloze) | 2 (initials)
     const activeSlotSeeds = {};   // itemId -> float[]
 
@@ -4178,6 +4326,11 @@
     const singlePoliteInput = document.getElementById("singlePoliteInput");
     const singlePoliteKanaInput = document.getElementById("singlePoliteKanaInput");
     const singleIdiomInput = document.getElementById("singleIdiomInput");
+    const singleAudioInput = document.getElementById("singleAudioInput");
+    const singleAltAudioInput = document.getElementById("singleAltAudioInput");
+    const singleAltAudioLabelEl = document.getElementById("singleAltAudioLabel");
+    const localAudioCountTextEl = document.getElementById("localAudioCountText");
+    const clearAllLocalAudioBtnEl = document.getElementById("clearAllLocalAudioBtn");
     const tagSuggestionsEl = document.getElementById("tagSuggestions");
     const langFilterBarEl = document.getElementById("langFilterBar");
     const tagFilterBarEl = document.getElementById("tagFilterBar");
@@ -4205,6 +4358,7 @@
     const autoPlayPauseSecBtnEl = document.getElementById("autoPlayPauseSecBtn");
     const autoPlayLevelBtnEl = document.getElementById("autoPlayLevelBtn");
     const autoPlayRateBtnEl = document.getElementById("autoPlayRateBtn");
+    const autoPlayShuffleBtnEl = document.getElementById("autoPlayShuffleBtn");
     const autoPlayLoopBtnEl = document.getElementById("autoPlayLoopBtn");
     const autoPlayNowJpEl = document.getElementById("autoPlayNowJp");
     const autoPlayNowEnEl = document.getElementById("autoPlayNowEn");
@@ -4347,6 +4501,9 @@
           kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
           politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
           politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined,
+          audioUrl: typeof i.audioUrl === "string" && i.audioUrl.trim() ? i.audioUrl.trim() : undefined,
+          politeAudioUrl: typeof i.politeAudioUrl === "string" && i.politeAudioUrl.trim() ? i.politeAudioUrl.trim() : undefined,
+          simpleAudioUrl: typeof i.simpleAudioUrl === "string" && i.simpleAudioUrl.trim() ? i.simpleAudioUrl.trim() : undefined,
           lastReviewedAt: typeof i.lastReviewedAt === "number" ? i.lastReviewedAt : null,
           nextReviewAt: typeof i.nextReviewAt === "number" ? i.nextReviewAt : null,
           streak: typeof i.streak === "number" ? i.streak : 0,
@@ -4380,6 +4537,9 @@
         selectedDeleteIds.delete(id);
         selectedPracticeIds.delete(id);
         editingTextIds.delete(id);
+        editingAudioIds.delete(id);
+        deleteLocalAudio(id, "main");
+        deleteLocalAudio(id, "alt");
         delete cardHintLevels[id];
         delete activeSlotSeeds[id];
         if (recordedVoices[id]) {
@@ -4680,6 +4840,7 @@
 
       stopRecognition();
       stopAutoPlay(false);
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -4749,6 +4910,7 @@
     function playMyVoice(itemId) {
       const rec = recordedVoices[itemId];
       if (!rec) return;
+      stopCustomAudio();
       stopCompareAudio();
       if (autoPlayState.active) stopAutoPlay(false);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -4760,23 +4922,20 @@
       audio.play().catch(() => {});
     }
 
-    function playCompareModelAndMine(itemId, modelText, langCode) {
+    function playCompareModelAndMine(itemId, modelText, langCode, itemObj = null, slot = "main") {
       const rec = recordedVoices[itemId];
       if (!rec) return;
-      stopCompareAudio();
       if (autoPlayState.active) stopAutoPlay(false);
-      if (!("speechSynthesis" in window)) {
-        playMyVoice(itemId);
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(modelText);
-      utter.lang = langCode || "en-US";
-      utter.rate = 0.95;
-      utter.onend = () => {
-        setTimeout(() => playMyVoice(itemId), 350);
-      };
-      window.speechSynthesis.speak(utter);
+      playAudioOrTts({
+        item: itemObj,
+        slot,
+        text: modelText,
+        lang: langCode || "en-US",
+        rate: 0.95,
+        onEnd: () => {
+          setTimeout(() => playMyVoice(itemId), 350);
+        }
+      });
     }
 
     function renderVoiceCompareBarHtml(itemId) {
@@ -4878,8 +5037,327 @@
       }, 1000);
     }
 
+    // ==========================================================
+    // 🎵 オリジナル音声管理（① GitHub audio/ パス ＋ ② IndexedDB 端末保存）
+    //    ※未設定・読み込み失敗時は Web Speech API へ自動フォールバック
+    // ==========================================================
+    function audioKey(itemId, slot) {
+      return `${itemId}::${slot === "alt" ? "alt" : "main"}`;
+    }
+
+    function openAudioDb() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("IndexedDB not supported"));
+          return;
+        }
+        const req = indexedDB.open(AUDIO_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(AUDIO_STORE_NAME)) {
+            db.createObjectStore(AUDIO_STORE_NAME, { keyPath: "key" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function updateLocalAudioSummary() {
+      if (!localAudioCountTextEl || !clearAllLocalAudioBtnEl) return;
+      const count = localAudioMeta.size;
+      let totalBytes = 0;
+      localAudioMeta.forEach(m => { totalBytes += (m.size || 0); });
+      const sizeStr = totalBytes >= 1048576
+        ? `${(totalBytes / 1048576).toFixed(1)} MB`
+        : `${Math.max(0, Math.round(totalBytes / 1024))} KB`;
+      localAudioCountTextEl.textContent = count > 0
+        ? `📱 端末内保存音声（IndexedDB）: ${count}件（約 ${sizeStr}）`
+        : "📱 端末内保存音声（IndexedDB）: 0件";
+      clearAllLocalAudioBtnEl.disabled = count === 0;
+    }
+
+    async function loadAllLocalAudioMeta() {
+      try {
+        const db = await openAudioDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, "readonly");
+          const store = tx.objectStore(AUDIO_STORE_NAME);
+          const req = store.openCursor();
+          localAudioMeta.clear();
+          req.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              const rec = cursor.value;
+              localAudioMeta.set(rec.key, {
+                name: rec.name || "audio",
+                size: rec.size || (rec.blob ? rec.blob.size : 0),
+                type: rec.type || "",
+                updatedAt: rec.updatedAt || 0
+              });
+              cursor.continue();
+            } else {
+              resolve();
+            }
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch {}
+      updateLocalAudioSummary();
+    }
+
+    async function saveLocalAudioBlob(itemId, slot, file) {
+      const key = audioKey(itemId, slot);
+      const db = await openAudioDb();
+      const record = {
+        key,
+        blob: file,
+        name: file.name || "custom_audio",
+        type: file.type || "audio/mpeg",
+        size: file.size || 0,
+        updatedAt: Date.now()
+      };
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(AUDIO_STORE_NAME, "readwrite");
+        tx.objectStore(AUDIO_STORE_NAME).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      if (localAudioUrlCache.has(key)) {
+        try { URL.revokeObjectURL(localAudioUrlCache.get(key)); } catch {}
+        localAudioUrlCache.delete(key);
+      }
+      localAudioMeta.set(key, {
+        name: record.name,
+        size: record.size,
+        type: record.type,
+        updatedAt: record.updatedAt
+      });
+      updateLocalAudioSummary();
+    }
+
+    async function getLocalAudioUrl(itemId, slot) {
+      const key = audioKey(itemId, slot);
+      if (localAudioUrlCache.has(key)) {
+        return localAudioUrlCache.get(key);
+      }
+      if (!localAudioMeta.has(key)) return null;
+      try {
+        const db = await openAudioDb();
+        const rec = await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, "readonly");
+          const req = tx.objectStore(AUDIO_STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        if (!rec || !rec.blob) {
+          localAudioMeta.delete(key);
+          updateLocalAudioSummary();
+          return null;
+        }
+        const url = URL.createObjectURL(rec.blob);
+        localAudioUrlCache.set(key, url);
+        return url;
+      } catch {
+        return null;
+      }
+    }
+
+    async function deleteLocalAudio(itemId, slot) {
+      const key = audioKey(itemId, slot);
+      if (localAudioUrlCache.has(key)) {
+        try { URL.revokeObjectURL(localAudioUrlCache.get(key)); } catch {}
+        localAudioUrlCache.delete(key);
+      }
+      const had = localAudioMeta.delete(key);
+      updateLocalAudioSummary();
+      if (!had) return;
+      try {
+        const db = await openAudioDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, "readwrite");
+          tx.objectStore(AUDIO_STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {}
+    }
+
+    async function clearAllLocalAudio() {
+      localAudioUrlCache.forEach(url => {
+        try { URL.revokeObjectURL(url); } catch {}
+      });
+      localAudioUrlCache.clear();
+      localAudioMeta.clear();
+      updateLocalAudioSummary();
+      try {
+        const db = await openAudioDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, "readwrite");
+          tx.objectStore(AUDIO_STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {}
+    }
+
+    function normalizeAudioPath(raw) {
+      if (typeof raw !== "string") return "";
+      return raw.trim().replace(/^["'「『]|["'」』]$/g, "").trim();
+    }
+
+    function getAudioPathForSlot(item, slot) {
+      if (!item) return "";
+      if (slot === "alt") {
+        if (item.lang === "en-US") return normalizeAudioPath(item.simpleAudioUrl || "");
+        return normalizeAudioPath(item.politeAudioUrl || "");
+      }
+      return normalizeAudioPath(item.audioUrl || "");
+    }
+
+    function buildAudioUrlCandidates(pathStr) {
+      const cleaned = normalizeAudioPath(pathStr);
+      if (!cleaned) return [];
+      if (/^(?:https?:\/\/|data:|blob:|\/|\.?\.\/)/i.test(cleaned)) {
+        return [cleaned];
+      }
+      // スラッシュ無しのファイル名のみ（例: en_01.mp3）の場合は audio/ 配下も自動候補に含める
+      if (!cleaned.includes("/")) {
+        return [`audio/${cleaned}`, cleaned];
+      }
+      return [cleaned];
+    }
+
+    function getSlotForLevel(item, levelPref) {
+      const isEnglish = item.lang === "en-US";
+      const effectiveLevel = (levelPref === "polite" || levelPref === "simple")
+        ? levelPref
+        : getDefaultLevelForLang(item.lang);
+      if (isEnglish) {
+        return effectiveLevel === "simple" ? "alt" : "main";
+      }
+      const hasPolite = typeof item.politeEn === "string" && item.politeEn.trim().length > 0;
+      return (effectiveLevel === "polite" && hasPolite) ? "alt" : "main";
+    }
+
+    function hasCustomAudioForSlot(item, slot) {
+      if (!item) return false;
+      if (localAudioMeta.has(audioKey(item.id, slot))) return true;
+      return getAudioPathForSlot(item, slot).length > 0;
+    }
+
+    function itemHasLocalAudio(item) {
+      if (!item) return false;
+      return localAudioMeta.has(audioKey(item.id, "main")) || localAudioMeta.has(audioKey(item.id, "alt"));
+    }
+
+    function itemHasUrlAudio(item) {
+      if (!item) return false;
+      return !!(
+        normalizeAudioPath(item.audioUrl) ||
+        normalizeAudioPath(item.politeAudioUrl) ||
+        normalizeAudioPath(item.simpleAudioUrl)
+      );
+    }
+
+    function stopCustomAudio() {
+      customAudioRunId++;
+      if (activeCustomAudio) {
+        try {
+          activeCustomAudio.onended = null;
+          activeCustomAudio.onerror = null;
+          activeCustomAudio.pause();
+          activeCustomAudio.currentTime = 0;
+        } catch {}
+        activeCustomAudio = null;
+      }
+    }
+
+    function tryPlayHtmlAudio(url, rate, runId) {
+      return new Promise((resolve) => {
+        if (runId !== customAudioRunId) {
+          resolve("canceled");
+          return;
+        }
+        const audio = new Audio(url);
+        audio.preload = "auto";
+        audio.playbackRate = rate || 1.0;
+        activeCustomAudio = audio;
+
+        let settled = false;
+        const finish = (status) => {
+          if (settled) return;
+          settled = true;
+          audio.onended = null;
+          audio.onerror = null;
+          if (activeCustomAudio === audio) activeCustomAudio = null;
+          resolve(status);
+        };
+
+        audio.onended = () => finish("ended");
+        audio.onerror = () => finish("error");
+
+        const p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.catch(() => finish("error"));
+        }
+      });
+    }
+
+    async function playAudioOrTts({ item = null, slot = "main", text = "", lang = "en-US", rate = 0.95, onStart = null, onEnd = null }) {
+      stopCustomAudio();
+      stopCompareAudio();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      const runId = ++customAudioRunId;
+      const candidates = [];
+
+      if (item && item.id) {
+        const localUrl = await getLocalAudioUrl(item.id, slot);
+        if (runId !== customAudioRunId) return;
+        if (localUrl) candidates.push(localUrl);
+        const pathStr = getAudioPathForSlot(item, slot);
+        buildAudioUrlCandidates(pathStr).forEach(u => candidates.push(u));
+      }
+
+      if (onStart) onStart();
+
+      for (const url of candidates) {
+        if (runId !== customAudioRunId) return;
+        const status = await tryPlayHtmlAudio(url, rate, runId);
+        if (status === "ended") {
+          if (runId === customAudioRunId && onEnd) onEnd();
+          return;
+        }
+        if (status === "canceled" || runId !== customAudioRunId) return;
+        // status === "error" -> 次の候補または TTS フォールバックへ
+      }
+
+      // 従来の Web Speech API へ自動フォールバック
+      if (runId !== customAudioRunId) return;
+      if (!("speechSynthesis" in window) || !text) {
+        if (onEnd) onEnd();
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang || "en-US";
+      utter.rate = rate || 0.95;
+      utter.onend = () => {
+        if (runId === customAudioRunId && onEnd) onEnd();
+      };
+      utter.onerror = (ev) => {
+        if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+        if (runId === customAudioRunId && onEnd) onEnd();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
     function speak(text, langCode) {
       if (autoPlayState.active) stopAutoPlay(false);
+      stopCustomAudio();
       stopCompareAudio();
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -4887,6 +5365,17 @@
       utter.lang = langCode || "en-US";
       utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
+    }
+
+    function speakItem(item, slot, fallbackText) {
+      if (autoPlayState.active) stopAutoPlay(false);
+      playAudioOrTts({
+        item,
+        slot: slot || "main",
+        text: fallbackText || (item ? item.en : ""),
+        lang: item ? item.lang : "en-US",
+        rate: 0.95
+      });
     }
 
     // --- 🎯 表現レベル解決（英語デフォルト＝丁寧・標準 / 英語以外デフォルト＝易しい） ---
@@ -4992,13 +5481,25 @@
       return parts.length > 0 ? parts.join(" ") : "全リスト";
     }
 
+    function shuffleList(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function highlightPlayingCard(itemId) {
       listEl.querySelectorAll(".item.playing-now").forEach(el => el.classList.remove("playing-now"));
       if (!itemId) return;
       const activeCard = listEl.querySelector(`.item[data-id="${itemId}"]`);
       if (activeCard) {
         activeCard.classList.add("playing-now");
-        activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        // 瞬間発話モードでは画面を勝手にスライドさせずトップ画面固定のままにする
+        if (autoPlayState.playMode !== "handsfree") {
+          activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       }
     }
 
@@ -5019,6 +5520,7 @@
       autoPlayState.active = false;
       autoPlayState.phase = "idle";
       autoPlayState.utterances = [];
+      stopCustomAudio();
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -5060,6 +5562,7 @@
 
     function updateAutoPlayBanner() {
       autoPlayBannerEl.classList.toggle("show", autoPlayState.active);
+      autoPlayShuffleBtnEl.classList.toggle("active", autoPlayState.shuffle);
       autoPlayLoopBtnEl.classList.toggle("active", autoPlayState.loop);
       autoPlayRateBtnEl.textContent = `⚡ ${autoPlayState.rate.toFixed(autoPlayState.rate === 1 ? 1 : 2)}x`;
       const isHandsFree = autoPlayState.playMode === "handsfree";
@@ -5079,7 +5582,8 @@
       const target = getTargetForLevel(cur, autoPlayState.level);
       const prefix = autoPlayState.sourceLabel ? `${autoPlayState.sourceLabel} ` : "";
       const icon = isHandsFree ? "🎧" : "🔊";
-      autoPlayStatusTextEl.textContent = `${icon} ${prefix}${autoPlayState.index + 1} / ${autoPlayState.queue.length}（${langInfo.flag} ${langInfo.label}）`;
+      const shufTag = autoPlayState.shuffle ? "🔀 " : "";
+      autoPlayStatusTextEl.textContent = `${icon} ${shufTag}${prefix}${autoPlayState.index + 1} / ${autoPlayState.queue.length}（${langInfo.flag} ${langInfo.label}）`;
 
       const hasSwitchable = autoPlayState.queue.some(item =>
         item.lang === "en-US" || (typeof item.politeEn === "string" && item.politeEn.trim().length > 0)
@@ -5127,6 +5631,7 @@
 
       const runId = ++autoPlayState.runId;
       clearAutoPlayTimers();
+      stopCustomAudio();
       if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
         window.speechSynthesis.cancel();
       }
@@ -5150,10 +5655,7 @@
         autoPlayState.phase = "en";
         updateAutoPlayBanner();
 
-        const enUtter = new SpeechSynthesisUtterance(ensureNaturalSentenceEnd(target.text, item.lang));
-        enUtter.lang = item.lang || "en-US";
-        enUtter.rate = autoPlayState.rate;
-
+        const slot = getSlotForLevel(rawItem, autoPlayState.level);
         const goNext = () => {
           if (!autoPlayState.active || runId !== autoPlayState.runId) return;
           autoPlayState.timerId = setTimeout(() => {
@@ -5161,6 +5663,9 @@
             if (safeIdx + 1 < autoPlayState.queue.length) {
               playHandsFreeStep(safeIdx + 1);
             } else if (autoPlayState.loop) {
+              if (autoPlayState.shuffle && autoPlayState.originalQueue.length > 1) {
+                autoPlayState.queue = shuffleList(autoPlayState.originalQueue);
+              }
               playHandsFreeStep(0);
             } else {
               stopAutoPlay(false);
@@ -5168,13 +5673,14 @@
           }, 700);
         };
 
-        enUtter.onend = goNext;
-        enUtter.onerror = (ev) => {
-          if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
-          goNext();
-        };
-        autoPlayState.utterances = [enUtter];
-        window.speechSynthesis.speak(enUtter);
+        playAudioOrTts({
+          item: rawItem,
+          slot,
+          text: ensureNaturalSentenceEnd(target.text, item.lang),
+          lang: item.lang || "en-US",
+          rate: autoPlayState.rate,
+          onEnd: goNext
+        });
       };
 
       const startPausePhase = () => {
@@ -5228,6 +5734,7 @@
 
       const runId = ++autoPlayState.runId;
       clearAutoPlayTimers();
+      stopCustomAudio();
       if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
         window.speechSynthesis.cancel();
       }
@@ -5243,6 +5750,58 @@
 
       const queue = autoPlayState.queue;
       const lastIdx = queue.length - 1;
+      const hasAnyCustom = queue.slice(safeStart).some(it =>
+        hasCustomAudioForSlot(it, getSlotForLevel(it, autoPlayState.level))
+      );
+
+      // オリジナル音声が含まれる場合は、終了直後に0ms接続（＋次トラック先読み）で自然に繋ぐ
+      if (hasAnyCustom) {
+        const playStep = (idx) => {
+          if (!autoPlayState.active || runId !== autoPlayState.runId) return;
+          const rawItem = queue[idx];
+          const item = resolveItemSlots(rawItem);
+          const target = getTargetForLevel(item, autoPlayState.level);
+          const slot = getSlotForLevel(rawItem, autoPlayState.level);
+
+          autoPlayState.index = idx;
+          updateAutoPlayBanner();
+          highlightPlayingCard(item.id);
+
+          // 次のフレーズのURL音声を先読みしてシームレス接続
+          if (idx + 1 < queue.length) {
+            const nextRaw = queue[idx + 1];
+            const nextSlot = getSlotForLevel(nextRaw, autoPlayState.level);
+            const nextCandidates = buildAudioUrlCandidates(getAudioPathForSlot(nextRaw, nextSlot));
+            if (nextCandidates.length > 0) {
+              const pre = new Audio(nextCandidates[0]);
+              pre.preload = "auto";
+            }
+          }
+
+          playAudioOrTts({
+            item: rawItem,
+            slot,
+            text: ensureNaturalSentenceEnd(target.text, item.lang),
+            lang: item.lang || "en-US",
+            rate: autoPlayState.rate,
+            onEnd: () => {
+              if (!autoPlayState.active || runId !== autoPlayState.runId) return;
+              if (idx + 1 < queue.length) {
+                playStep(idx + 1);
+              } else if (autoPlayState.loop) {
+                if (autoPlayState.shuffle && autoPlayState.originalQueue.length > 1) {
+                  autoPlayState.queue = shuffleList(autoPlayState.originalQueue);
+                }
+                enqueueSeamlessPlayback(0);
+              } else {
+                stopAutoPlay(false);
+              }
+            }
+          });
+        };
+        playStep(safeStart);
+        return;
+      }
 
       for (let i = safeStart; i < queue.length; i++) {
         const rawItem = queue[i];
@@ -5264,6 +5823,9 @@
           if (!autoPlayState.active || runId !== autoPlayState.runId) return;
           if (i === lastIdx) {
             if (autoPlayState.loop) {
+              if (autoPlayState.shuffle && autoPlayState.originalQueue.length > 1) {
+                autoPlayState.queue = shuffleList(autoPlayState.originalQueue);
+              }
               enqueueSeamlessPlayback(0);
             } else {
               stopAutoPlay(false);
@@ -5276,6 +5838,9 @@
           if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
           if (i === lastIdx) {
             if (autoPlayState.loop) {
+              if (autoPlayState.shuffle && autoPlayState.originalQueue.length > 1) {
+                autoPlayState.queue = shuffleList(autoPlayState.originalQueue);
+              }
               enqueueSeamlessPlayback(0);
             } else {
               stopAutoPlay(false);
@@ -5288,21 +5853,27 @@
       }
     }
 
-    function startSeamlessAutoPlay(queue, levelPref, sourceLabel, playMode = "seamless") {
+    function startSeamlessAutoPlay(queue, levelPref, sourceLabel, playMode = "seamless", forceShuffle = null) {
       if (!queue || queue.length === 0) {
         alert("再生できるフレーズがありません。");
         return;
       }
       stopRecognition();
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       if (autoPlayState.active) {
         autoPlayState.runId++;
         clearAutoPlayTimers();
       }
+      if (typeof forceShuffle === "boolean") {
+        autoPlayState.shuffle = forceShuffle;
+        localStorage.setItem(AUTOPLAY_SHUFFLE_KEY, forceShuffle ? "true" : "false");
+      }
       autoPlayState.active = true;
       autoPlayState.playMode = playMode;
-      autoPlayState.queue = queue;
+      autoPlayState.originalQueue = [...queue];
+      autoPlayState.queue = (autoPlayState.shuffle && queue.length > 1) ? shuffleList(queue) : [...queue];
       autoPlayState.level = levelPref || getActiveScopeDefaultLevel(queue);
       autoPlayState.sourceLabel = sourceLabel || "";
       autoPlayState.index = 0;
@@ -5310,21 +5881,21 @@
     }
 
     function startAutoPlaySelected() {
-      const queue = getSelectedPracticeQueue(practiceRandomOptEl.checked);
-      if (queue.length === 0) {
+      const orderedQueue = getSelectedPracticeQueue(false);
+      if (orderedQueue.length === 0) {
         alert("連続再生するフレーズを選択してください。");
         return;
       }
-      startSeamlessAutoPlay(queue, practiceLevelPref, "選択連続再生", "seamless");
+      startSeamlessAutoPlay(orderedQueue, practiceLevelPref, "選択連続再生", "seamless", practiceRandomOptEl.checked);
     }
 
     function startHandsFreeSelected() {
-      const queue = getSelectedPracticeQueue(practiceRandomOptEl.checked);
-      if (queue.length === 0) {
+      const orderedQueue = getSelectedPracticeQueue(false);
+      if (orderedQueue.length === 0) {
         alert("瞬間発話するフレーズを選択してください。");
         return;
       }
-      startSeamlessAutoPlay(queue, practiceLevelPref, "選択瞬間発話", "handsfree");
+      startSeamlessAutoPlay(orderedQueue, practiceLevelPref, "選択瞬間発話", "handsfree", practiceRandomOptEl.checked);
     }
 
     function toggleBulkPlayCurrentScope() {
@@ -5490,6 +6061,7 @@
       }
 
       stopRecognition();
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       if (autoPlayState.active) stopAutoPlay(false);
@@ -5763,11 +6335,28 @@
           }
         }
       } else {
-        rawLines.forEach(line => {
-          let parts = line.split(/\t|\s*[/／|｜→＝=—]\s*|\s*=>\s*/);
+        const splitBulkLineSafe = (rawLine) => {
+          // 波括弧 {a|b}、URL (https://...)、音声パス (audio/xxx.mp3 等) の記号を保護してから分割
+          const saved = [];
+          const mask = (m) => {
+            const token = `__KEEP_MASK_${saved.length}__`;
+            saved.push(m);
+            return token;
+          };
+          let protectedLine = rawLine
+            .replace(/\{[^{}]+\}/g, mask)
+            .replace(/https?:\/\/[^\s／|｜]+/gi, mask)
+            .replace(/(?:\.{0,2}\/)?[\w.-]+(?:\/[\w.-]+)+\.(?:mp3|m4a|wav|ogg|webm|aac|flac)(?:\?[^\s]*)?/gi, mask);
+
+          let parts = protectedLine.split(/\t|\s*[/／|｜→＝=—]\s*|\s*=>\s*/);
           if (parts.length < 2) {
-            parts = line.split(/\s*：\s*|(?<!\d)\s*:\s*(?!\d)/);
+            parts = protectedLine.split(/\s*：\s*|(?<!\d)\s*:\s*(?!\d)/);
           }
+          return parts.map(p => p.replace(/__KEEP_MASK_(\d+)__/g, (_, idx) => saved[Number(idx)]));
+        };
+
+        rawLines.forEach(line => {
+          const parts = splitBulkLineSafe(line);
           if (parts.length >= 2) {
             const left = parts[0].trim();
             const second = parts[1].trim();
@@ -5775,13 +6364,22 @@
             let kana;
             let politeEn;
             let politeKana;
+            let audioUrl;
+            let politeAudioUrl;
+            let simpleAudioUrl;
             let idioms;
 
             if (parts.length >= 3) {
               const extras = parts.slice(2).map(s => s.trim()).filter(Boolean);
               const remainingForIdioms = [];
               extras.forEach(ext => {
-                if (/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i.test(ext)) {
+                if (/^(?:🎵\s*|⬆️\s*)?(?:本格音声|丁寧音声|上級音声|プロ音声|polite_?audio|formal_?audio|advanced_?audio)\s*[:：=]\s*/i.test(ext)) {
+                  politeAudioUrl = normalizeAudioPath(ext.replace(/^(?:🎵\s*|⬆️\s*)?(?:本格音声|丁寧音声|上級音声|プロ音声|polite_?audio|formal_?audio|advanced_?audio)\s*[:：=]\s*/i, ""));
+                } else if (/^(?:🎵\s*|🔄\s*)?(?:言い換え音声|簡単音声|易しい音声|simple_?audio|easy_?audio)\s*[:：=]\s*/i.test(ext)) {
+                  simpleAudioUrl = normalizeAudioPath(ext.replace(/^(?:🎵\s*|🔄\s*)?(?:言い換え音声|簡単音声|易しい音声|simple_?audio|easy_?audio)\s*[:：=]\s*/i, ""));
+                } else if (/^(?:🎵\s*)?(?:音声|基本音声|音声パス|audio|audio_?url|mp3|voice)\s*[:：=]\s*/i.test(ext)) {
+                  audioUrl = normalizeAudioPath(ext.replace(/^(?:🎵\s*)?(?:音声|基本音声|音声パス|audio|audio_?url|mp3|voice)\s*[:：=]\s*/i, ""));
+                } else if (/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i.test(ext)) {
                   simpleEn = ext.replace(/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i, "").trim();
                 } else if (/^(?:🗣️\s*|⬆️\s*)?(?:本格読み|丁寧読み|上級読み|本格発音|丁寧発音|polite_?kana|formal_?kana)\s*[:：=]\s*/i.test(ext)) {
                   politeKana = ext.replace(/^(?:🗣️\s*|⬆️\s*)?(?:本格読み|丁寧読み|上級読み|本格発音|丁寧発音|polite_?kana|formal_?kana)\s*[:：=]\s*/i, "").trim();
@@ -5801,8 +6399,8 @@
             if (left && second) {
               parsedPairs.push(
                 isSwap
-                  ? { jp: second, en: left, idioms, simpleEn, kana, politeEn, politeKana }
-                  : { jp: left, en: second, idioms, simpleEn, kana, politeEn, politeKana }
+                  ? { jp: second, en: left, idioms, simpleEn, kana, politeEn, politeKana, audioUrl, politeAudioUrl, simpleAudioUrl }
+                  : { jp: left, en: second, idioms, simpleEn, kana, politeEn, politeKana, audioUrl, politeAudioUrl, simpleAudioUrl }
               );
             }
           }
@@ -5855,7 +6453,9 @@
       previewListEl.innerHTML = sample.map(p => {
         const kanaPreview = p.kana ? `<div class="preview-kana">🗣️ ${escapeHtml(p.kana)}</div>` : "";
         const politePreview = p.politeEn ? `<div class="preview-polite">⬆️ 丁寧: ${escapeHtml(p.politeEn)}</div>` : "";
-        return `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span>${kanaPreview}${politePreview}</li>`;
+        const audioTags = [p.audioUrl, p.politeAudioUrl, p.simpleAudioUrl].filter(Boolean);
+        const audioPreview = audioTags.length ? `<div class="preview-audio">🎵 ${escapeHtml(audioTags.join(" / "))}</div>` : "";
+        return `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span>${kanaPreview}${politePreview}${audioPreview}</li>`;
       }).join("") + (uniqueNew.length > 3 ? `<li>…ほか ${uniqueNew.length - 3}件</li>` : "");
     }
 
@@ -6337,6 +6937,9 @@
         const idiomBadge = idiomInfo.list.length > 0
           ? `<span class="badge-sm idiom-count-badge">💡${idiomInfo.list.length}</span>`
           : "";
+        const audioBadge = itemHasLocalAudio(item)
+          ? `<span class="badge-sm badge-audio-local">🎵端末音声</span>`
+          : (itemHasUrlAudio(item) ? `<span class="badge-sm badge-audio-url">🎵音声</span>` : "");
 
         let scoreBadge = "";
         if (typeof item.bestScore === "number") {
@@ -6576,9 +7179,66 @@
           `
           : "";
 
+        const isEditingAudio = editingAudioIds.has(item.id);
+        const hasAnyAudio = itemHasLocalAudio(item) || itemHasUrlAudio(item);
+        const mainLocalMeta = localAudioMeta.get(audioKey(item.id, "main"));
+        const altLocalMeta = localAudioMeta.get(audioKey(item.id, "alt"));
+        const mainPathVal = getAudioPathForSlot(item, "main");
+        const altPathVal = getAudioPathForSlot(item, "alt");
+        const altSlotTitle = isEnglish ? "🔄 やさしい言い換え音声" : "⬆️ 本格・丁寧表現の音声";
+        const altPathPlaceholder = isEnglish ? "例：audio/en_01_simple.mp3" : "例：audio/ru_01_polite.mp3";
+
+        const inlineAudioEditorHtml = isEditingAudio
+          ? `
+            <div class="audio-editor-box">
+              <div class="audio-editor-title">
+                <span>🎵 オリジナル音声設定（端末保存 ＞ GitHubパス ＞ 自動読み上げ）</span>
+              </div>
+
+              <div class="audio-slot-card">
+                <div class="audio-slot-head">
+                  <span>🔊 基本音声（${isEnglish ? "標準表現" : "易しい基本表現"}）</span>
+                  <button type="button" class="btn-sm btn-audio-test-main">▶️ 試聴</button>
+                </div>
+                <input type="text" class="audio-slot-input audio-in-main-url" placeholder="① GitHubパス / URL（例：audio/en_01.mp3）" value="${escapeHtml(mainPathVal)}" />
+                <div class="audio-slot-actions">
+                  <button type="button" class="btn-sm btn-audio-pick-main">📱 端末からファイル選択</button>
+                  <input type="file" class="audio-file-input-main" accept="audio/*" style="display:none;" />
+                  ${mainLocalMeta ? `
+                    <span class="audio-file-pill" title="${escapeHtml(mainLocalMeta.name)}">📱 ${escapeHtml(mainLocalMeta.name)}</span>
+                    <button type="button" class="btn-sm btn-audio-del-local-main" title="端末保存音声を削除">✕ 端末解除</button>
+                  ` : ""}
+                </div>
+              </div>
+
+              <div class="audio-slot-card">
+                <div class="audio-slot-head">
+                  <span>${altSlotTitle}</span>
+                  <button type="button" class="btn-sm btn-audio-test-alt">▶️ 試聴</button>
+                </div>
+                <input type="text" class="audio-slot-input audio-in-alt-url" placeholder="① GitHubパス / URL（${altPathPlaceholder}）" value="${escapeHtml(altPathVal)}" />
+                <div class="audio-slot-actions">
+                  <button type="button" class="btn-sm btn-audio-pick-alt">📱 端末からファイル選択</button>
+                  <input type="file" class="audio-file-input-alt" accept="audio/*" style="display:none;" />
+                  ${altLocalMeta ? `
+                    <span class="audio-file-pill" title="${escapeHtml(altLocalMeta.name)}">📱 ${escapeHtml(altLocalMeta.name)}</span>
+                    <button type="button" class="btn-sm btn-audio-del-local-alt" title="端末保存音声を削除">✕ 端末解除</button>
+                  ` : ""}
+                </div>
+              </div>
+
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-sm btn-primary btn-audio-save-urls" style="color:#fff;">パスを保存</button>
+                <button type="button" class="btn-sm btn-audio-close">閉じる</button>
+              </div>
+            </div>
+          `
+          : "";
+
         const editDrawerHtml = isEditDrawerOpen
           ? `
             <div class="item-edit-drawer">
+              <button type="button" class="btn-sm btn-audio-edit-btn ${hasAnyAudio ? "has-audio" : ""}">🎵 音声</button>
               <button type="button" class="btn-sm btn-text-edit-btn">✏️ 本文・🎲変数</button>
               <button type="button" class="btn-sm btn-kana-btn">🗣️ 読み</button>
               ${!isEnglish ? `<button type="button" class="btn-sm btn-polite-btn">⬆️ 丁寧表現</button>` : ""}
@@ -6587,6 +7247,7 @@
               <select class="lang-select-sm" title="言語を変更">${langOptionsHtml}</select>
               <button type="button" class="btn-del" title="削除">🗑️ 削除</button>
             </div>
+            ${inlineAudioEditorHtml}
             ${inlineTextEditorHtml}
           `
           : "";
@@ -6597,7 +7258,7 @@
             <div class="item-content">
               ${frontTextHtml}
               <div class="meta-row">
-                <div class="meta-badges">${statusBadge}${overdueBadge}${weakBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
+                <div class="meta-badges">${statusBadge}${overdueBadge}${weakBadge}${audioBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
                 <div class="quick-audio-btns">
                   ${resolved._hasSlots ? `<button type="button" class="btn-mini btn-mini-slot" title="変数スロットの条件をランダム変更">🎲</button>` : ""}
                   ${isJpFront && !item.revealed ? `<button type="button" class="btn-mini btn-mini-hint ${hintLevel > 0 ? "active" : ""}" title="虫食い・頭文字ヒントを段階表示">🧩</button>` : ""}
@@ -6687,7 +7348,7 @@
             paraSpeakBtn.addEventListener("click", () => {
               if (listeningItemId) stopRecognition();
               const info = getParaphraseDisplayInfo(resolved);
-              if (info.text) speak(info.text, item.lang);
+              if (info.text) speakItem(item, "alt", info.text);
             });
           }
 
@@ -6794,7 +7455,7 @@
           const playBtn = vcBar.querySelector('[data-vc-act="play"]');
           if (playBtn) playBtn.addEventListener("click", () => playMyVoice(item.id));
           const cmpBtn = vcBar.querySelector('[data-vc-act="compare"]');
-          if (cmpBtn) cmpBtn.addEventListener("click", () => playCompareModelAndMine(item.id, resolved.en, item.lang));
+          if (cmpBtn) cmpBtn.addEventListener("click", () => playCompareModelAndMine(item.id, resolved.en, item.lang, item, "main"));
           const clrBtn = vcBar.querySelector('[data-vc-act="clear"]');
           if (clrBtn) {
             clrBtn.addEventListener("click", () => {
@@ -6810,7 +7471,7 @@
         div.querySelector(".btn-mini-speak").addEventListener("click", (e) => {
           e.stopPropagation();
           if (listeningItemId) stopRecognition();
-          speak(resolved.en, item.lang);
+          speakItem(item, "main", resolved.en);
         });
 
         div.querySelector(".btn-mini-mic").addEventListener("click", (e) => {
@@ -6830,6 +7491,7 @@
           editingParaphraseIds.delete(item.id);
           openEditDrawerIds.delete(item.id);
           editingTextIds.delete(item.id);
+          editingAudioIds.delete(item.id);
           saveItems();
           render();
         });
@@ -6846,6 +7508,7 @@
           editingParaphraseIds.delete(item.id);
           openEditDrawerIds.delete(item.id);
           editingTextIds.delete(item.id);
+          editingAudioIds.delete(item.id);
           saveItems();
           render();
         });
@@ -6941,10 +7604,113 @@
         if (drawerEl) {
           drawerEl.addEventListener("click", (e) => e.stopPropagation());
 
+          const audioEditBtn = drawerEl.querySelector(".btn-audio-edit-btn");
+          if (audioEditBtn) {
+            audioEditBtn.addEventListener("click", () => {
+              if (editingAudioIds.has(item.id)) {
+                editingAudioIds.delete(item.id);
+              } else {
+                editingAudioIds.add(item.id);
+                editingTextIds.delete(item.id);
+              }
+              render();
+            });
+          }
+
+          const audioEditorEl = div.querySelector(".audio-editor-box");
+          if (audioEditorEl) {
+            audioEditorEl.addEventListener("click", (e) => e.stopPropagation());
+
+            const saveUrlsFromInputs = () => {
+              const mainUrl = normalizeAudioPath(audioEditorEl.querySelector(".audio-in-main-url").value);
+              const altUrl = normalizeAudioPath(audioEditorEl.querySelector(".audio-in-alt-url").value);
+              if (mainUrl) item.audioUrl = mainUrl;
+              else delete item.audioUrl;
+
+              if (item.lang === "en-US") {
+                if (altUrl) item.simpleAudioUrl = altUrl;
+                else delete item.simpleAudioUrl;
+              } else {
+                if (altUrl) item.politeAudioUrl = altUrl;
+                else delete item.politeAudioUrl;
+              }
+              saveItems();
+            };
+
+            audioEditorEl.querySelector(".btn-audio-save-urls").addEventListener("click", () => {
+              saveUrlsFromInputs();
+              editingAudioIds.delete(item.id);
+              render();
+            });
+
+            audioEditorEl.querySelector(".btn-audio-close").addEventListener("click", () => {
+              editingAudioIds.delete(item.id);
+              render();
+            });
+
+            audioEditorEl.querySelector(".btn-audio-test-main").addEventListener("click", () => {
+              saveUrlsFromInputs();
+              speakItem(item, "main", resolved.en);
+            });
+
+            audioEditorEl.querySelector(".btn-audio-test-alt").addEventListener("click", () => {
+              saveUrlsFromInputs();
+              const info = getParaphraseDisplayInfo(resolved);
+              speakItem(item, "alt", info.text || resolved.en);
+            });
+
+            const mainFileInput = audioEditorEl.querySelector(".audio-file-input-main");
+            audioEditorEl.querySelector(".btn-audio-pick-main").addEventListener("click", () => mainFileInput.click());
+            mainFileInput.addEventListener("change", async (ev) => {
+              const file = ev.target.files[0];
+              if (!file) return;
+              try {
+                await saveLocalAudioBlob(item.id, "main", file);
+                render();
+              } catch {
+                alert("音声ファイルの保存に失敗しました。容量またはブラウザ設定を確認してください。");
+              } finally {
+                mainFileInput.value = "";
+              }
+            });
+
+            const altFileInput = audioEditorEl.querySelector(".audio-file-input-alt");
+            audioEditorEl.querySelector(".btn-audio-pick-alt").addEventListener("click", () => altFileInput.click());
+            altFileInput.addEventListener("change", async (ev) => {
+              const file = ev.target.files[0];
+              if (!file) return;
+              try {
+                await saveLocalAudioBlob(item.id, "alt", file);
+                render();
+              } catch {
+                alert("音声ファイルの保存に失敗しました。容量またはブラウザ設定を確認してください。");
+              } finally {
+                altFileInput.value = "";
+              }
+            });
+
+            const delLocalMainBtn = audioEditorEl.querySelector(".btn-audio-del-local-main");
+            if (delLocalMainBtn) {
+              delLocalMainBtn.addEventListener("click", async () => {
+                await deleteLocalAudio(item.id, "main");
+                render();
+              });
+            }
+
+            const delLocalAltBtn = audioEditorEl.querySelector(".btn-audio-del-local-alt");
+            if (delLocalAltBtn) {
+              delLocalAltBtn.addEventListener("click", async () => {
+                await deleteLocalAudio(item.id, "alt");
+                render();
+              });
+            }
+          }
+
           const textEditBtn = drawerEl.querySelector(".btn-text-edit-btn");
           if (textEditBtn) {
             textEditBtn.addEventListener("click", () => {
               if (editingTextIds.has(item.id)) editingTextIds.delete(item.id);
+          editingAudioIds.delete(item.id);
               else editingTextIds.add(item.id);
               render();
             });
@@ -6964,11 +7730,13 @@
               item.en = newEn;
               rerollItemSlots(item.id);
               editingTextIds.delete(item.id);
+          editingAudioIds.delete(item.id);
               saveItems();
               render();
             });
             inlineEditorEl.querySelector(".btn-inline-text-cancel").addEventListener("click", () => {
               editingTextIds.delete(item.id);
+          editingAudioIds.delete(item.id);
               render();
             });
           }
@@ -7185,6 +7953,7 @@
       }
       stopRecognition();
       stopAutoPlay(false);
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       clearSpeedCountdown();
@@ -7217,6 +7986,7 @@
     function closeExamMode() {
       clearSpeedCountdown();
       stopRecognition();
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -7293,6 +8063,7 @@
 
       clearSpeedCountdown();
       stopRecognition();
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -7401,6 +8172,7 @@
     function advanceExamQuestion() {
       clearSpeedCountdown();
       stopRecognition();
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -7701,7 +8473,7 @@
           const playBtn = examVcBar.querySelector('[data-vc-act="play"]');
           if (playBtn) playBtn.addEventListener("click", () => playMyVoice(item.id));
           const cmpBtn = examVcBar.querySelector('[data-vc-act="compare"]');
-          if (cmpBtn) cmpBtn.addEventListener("click", () => playCompareModelAndMine(item.id, targetForExam.text, item.lang));
+          if (cmpBtn) cmpBtn.addEventListener("click", () => playCompareModelAndMine(item.id, targetForExam.text, item.lang, item, getSlotForLevel(item, examState.level)));
           const clrBtn = examVcBar.querySelector('[data-vc-act="clear"]');
           if (clrBtn) {
             clrBtn.addEventListener("click", () => {
@@ -7843,14 +8615,14 @@
         const answerSpeakBtn = document.getElementById("examAnswerSpeakBtn");
         if (answerSpeakBtn) {
           answerSpeakBtn.addEventListener("click", () => {
-            speak(targetForExam.text, item.lang);
+            speakItem(item, getSlotForLevel(item, examState.level), targetForExam.text);
           });
         }
 
         const politeSpeakBtn = document.getElementById("examPoliteSpeakBtn");
         if (politeSpeakBtn) {
           politeSpeakBtn.addEventListener("click", () => {
-            if (paraInfo.text) speak(paraInfo.text, item.lang);
+            if (paraInfo.text) speakItem(item, "alt", paraInfo.text);
           });
         }
 
@@ -7922,8 +8694,8 @@
           btn.addEventListener("click", () => {
             const r = results[Number(btn.dataset.idx)];
             if (r) {
-              const resTarget = getTargetForLevel(r.item, examState.level);
-              speak(resTarget.text, r.item.lang);
+              const resTarget = getTargetForLevel(resolveItemSlots(r.item), examState.level);
+              speakItem(r.item, getSlotForLevel(r.item, examState.level), resTarget.text);
             }
           });
         });
@@ -8277,6 +9049,28 @@
       enqueueSeamlessPlayback(nextIdx);
     });
 
+    autoPlayShuffleBtnEl.addEventListener("click", () => {
+      if (!autoPlayState.active || !autoPlayState.originalQueue.length) return;
+      const curItem = autoPlayState.queue[autoPlayState.index];
+      autoPlayState.shuffle = !autoPlayState.shuffle;
+      localStorage.setItem(AUTOPLAY_SHUFFLE_KEY, autoPlayState.shuffle ? "true" : "false");
+
+      if (autoPlayState.shuffle) {
+        let nextQueue = shuffleList(autoPlayState.originalQueue);
+        // 2件以上ある場合、現在再生中のフレーズ以外から切り替わるとランダム化がすぐ体感できる
+        if (nextQueue.length > 1 && curItem && nextQueue[0].id === curItem.id) {
+          const swapIdx = 1 + Math.floor(Math.random() * (nextQueue.length - 1));
+          [nextQueue[0], nextQueue[swapIdx]] = [nextQueue[swapIdx], nextQueue[0]];
+        }
+        autoPlayState.queue = nextQueue;
+        enqueueSeamlessPlayback(0);
+      } else {
+        autoPlayState.queue = [...autoPlayState.originalQueue];
+        const origIdx = curItem ? autoPlayState.queue.findIndex(i => i.id === curItem.id) : 0;
+        enqueueSeamlessPlayback(origIdx >= 0 ? origIdx : 0);
+      }
+    });
+
     autoPlayLoopBtnEl.addEventListener("click", () => {
       autoPlayState.loop = !autoPlayState.loop;
       updateAutoPlayBanner();
@@ -8376,6 +9170,14 @@
         : "例：Выезд до 10 утра.";
       singleSimpleFieldEl.style.display = isEn ? "block" : "none";
       singlePoliteFieldsEl.style.display = isEn ? "none" : "block";
+      if (singleAltAudioLabelEl && singleAltAudioInput) {
+        singleAltAudioLabelEl.textContent = isEn
+          ? "🎵 言い換え音声パス ※空欄OK"
+          : "🎵 本格・丁寧音声パス ※空欄OK";
+        singleAltAudioInput.placeholder = isEn
+          ? "例：audio/en_01_simple.mp3"
+          : "例：audio/ru_01_polite.mp3";
+      }
     }
     updateSingleModeFields();
 
@@ -8428,6 +9230,15 @@
         if (uniqueNew[i].politeKana) {
           newObj.politeKana = uniqueNew[i].politeKana;
         }
+        if (uniqueNew[i].audioUrl) {
+          newObj.audioUrl = uniqueNew[i].audioUrl;
+        }
+        if (uniqueNew[i].politeAudioUrl) {
+          newObj.politeAudioUrl = uniqueNew[i].politeAudioUrl;
+        }
+        if (uniqueNew[i].simpleAudioUrl) {
+          newObj.simpleAudioUrl = uniqueNew[i].simpleAudioUrl;
+        }
         items.unshift(newObj);
       }
 
@@ -8448,6 +9259,8 @@
       const simpleEn = singleSimpleInput.value.trim();
       const politeEn = singlePoliteInput.value.trim();
       const politeKana = singlePoliteKanaInput.value.trim();
+      const audioUrl = normalizeAudioPath(singleAudioInput.value);
+      const altAudioUrl = normalizeAudioPath(singleAltAudioInput.value);
       const lang = bulkLangSelect.value;
       const tag = bulkTagInput.value.trim();
       const customIdioms = parseIdiomInputString(singleIdiomInput.value);
@@ -8488,6 +9301,13 @@
       if (politeKana) {
         newObj.politeKana = politeKana;
       }
+      if (audioUrl) {
+        newObj.audioUrl = audioUrl;
+      }
+      if (altAudioUrl) {
+        if (lang === "en-US") newObj.simpleAudioUrl = altAudioUrl;
+        else newObj.politeAudioUrl = altAudioUrl;
+      }
 
       items.unshift(newObj);
 
@@ -8499,6 +9319,8 @@
       singlePoliteInput.value = "";
       singlePoliteKanaInput.value = "";
       singleIdiomInput.value = "";
+      singleAudioInput.value = "";
+      singleAltAudioInput.value = "";
       currentLang = lang;
       if (tag) currentTag = tag;
       render();
@@ -8551,6 +9373,9 @@
           kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
           politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
           politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined,
+          audioUrl: typeof i.audioUrl === "string" && i.audioUrl.trim() ? i.audioUrl.trim() : undefined,
+          politeAudioUrl: typeof i.politeAudioUrl === "string" && i.politeAudioUrl.trim() ? i.politeAudioUrl.trim() : undefined,
+          simpleAudioUrl: typeof i.simpleAudioUrl === "string" && i.simpleAudioUrl.trim() ? i.simpleAudioUrl.trim() : undefined,
           lastReviewedAt: typeof i.lastReviewedAt === "number" ? i.lastReviewedAt : null,
           nextReviewAt: typeof i.nextReviewAt === "number" ? i.nextReviewAt : null,
           streak: typeof i.streak === "number" ? i.streak : 0,
@@ -8646,9 +9471,12 @@
     document.getElementById("resetChecksBtn").addEventListener("click", () => {
       stopRecognition();
       stopAutoPlay(false);
+      stopCustomAudio();
+      stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
       editingIdiomIds.clear();
+      editingAudioIds.clear();
       openParaphraseIds.clear();
       editingParaphraseIds.clear();
       openEditDrawerIds.clear();
@@ -8659,8 +9487,22 @@
       render();
     });
 
-    // 初期化
+    clearAllLocalAudioBtnEl.addEventListener("click", async () => {
+      if (localAudioMeta.size === 0) return;
+      if (!confirm(`この端末に保存されている音声ファイル ${localAudioMeta.size}件をすべて消去しますか？\n※フレーズ本体やGitHubのaudio/パス指定は消えません。`)) {
+        return;
+      }
+      stopCustomAudio();
+      await clearAllLocalAudio();
+      render();
+      alert("端末保存音声を消去しました。");
+    });
+
+    // 初期化（IndexedDBの端末音声メタを読み込んで反映）
     render();
+    loadAllLocalAudioMeta().then(() => {
+      if (!isExamMode) render();
+    });
   </script>
 </body>
 </html>
