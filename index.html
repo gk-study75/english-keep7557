@@ -465,8 +465,9 @@
       color: var(--text);
       font-weight: 700;
       cursor: pointer;
-      padding: 8px 6px;
-      font-size: 0.8rem;
+      padding: 8px 4px;
+      font-size: 0.76rem;
+      white-space: nowrap;
       text-align: center;
       transition: all 0.16s ease;
     }
@@ -7709,9 +7710,12 @@
           const textEditBtn = drawerEl.querySelector(".btn-text-edit-btn");
           if (textEditBtn) {
             textEditBtn.addEventListener("click", () => {
-              if (editingTextIds.has(item.id)) editingTextIds.delete(item.id);
-          editingAudioIds.delete(item.id);
-              else editingTextIds.add(item.id);
+              if (editingTextIds.has(item.id)) {
+                editingTextIds.delete(item.id);
+              } else {
+                editingTextIds.add(item.id);
+                editingAudioIds.delete(item.id);
+              }
               render();
             });
           }
@@ -7730,13 +7734,11 @@
               item.en = newEn;
               rerollItemSlots(item.id);
               editingTextIds.delete(item.id);
-          editingAudioIds.delete(item.id);
               saveItems();
               render();
             });
             inlineEditorEl.querySelector(".btn-inline-text-cancel").addEventListener("click", () => {
               editingTextIds.delete(item.id);
-          editingAudioIds.delete(item.id);
               render();
             });
           }
@@ -9471,7 +9473,6 @@
     document.getElementById("resetChecksBtn").addEventListener("click", () => {
       stopRecognition();
       stopAutoPlay(false);
-      stopCustomAudio();
       stopCustomAudio();
       stopCompareAudio();
       stopVoiceRecording(true);
