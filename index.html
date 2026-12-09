@@ -2548,12 +2548,152 @@
     .exam-container.active { display: block; animation: fadeSlideDown 0.2s ease; }
 
     .exam-topbar {
+      position: sticky;
+      top: 8px;
+      z-index: 60;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
       gap: 8px;
       flex-wrap: wrap;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .exam-container.has-bottom-dock {
+      padding-bottom: 112px;
+    }
+
+    .fixed-bottom-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.16);
+    }
+    [data-theme="dark"] .fixed-bottom-dock {
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.48);
+    }
+    .fixed-bottom-dock.show {
+      display: block;
+    }
+    .fixed-bottom-dock-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .fixed-bottom-dock button {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .fixed-bottom-dock button:active {
+      transform: scale(0.96);
+    }
+    .dock-btn-back {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--sub);
+    }
+    .dock-btn-back:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .dock-btn-sub {
+      flex: 0.95;
+      padding: 10px 10px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .dock-btn-sub:hover {
+      background: var(--surface-hover);
+    }
+    .dock-btn-retry {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+    .dock-btn-next {
+      flex: 1.45;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.34);
+    }
+    .dock-btn-orange {
+      flex: 1.45;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.34);
+    }
+    .dock-btn-mic {
+      flex: 1.5;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      border: 2px solid var(--red-border);
+      background: var(--red-light);
+      color: var(--red);
+    }
+    .dock-btn-mic.listening {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: #fff;
+      border-color: transparent;
+      animation: micPulse 1.1s infinite;
+    }
+    .dock-btn-ok {
+      flex: 1.3;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+    .dock-btn-ng {
+      flex: 1;
+      padding: 10px 10px;
+      font-size: 0.84rem;
+      border: 1px solid var(--red-border);
+      background: var(--red-light);
+      color: var(--red);
     }
 
     .exam-title-badge {
@@ -3659,7 +3799,7 @@
             <input type="checkbox" id="examSoundOpt" checked /> 🔔 音
           </label>
           <button type="button" class="btn-theme-toggle" id="examThemeToggleBtn" title="ライト／ダーク切替">🌙</button>
-          <button type="button" class="btn" id="closeExamModeBtn">← 戻る</button>
+          <button type="button" class="btn" id="closeExamModeBtn">← 一覧へ</button>
         </div>
       </div>
 
@@ -3749,6 +3889,9 @@
       <div id="examResultSection" style="display:none;">
         <div class="card" id="examResultCard"></div>
       </div>
+
+      <!-- 画面下部固定アクションバー（試験・通し練習） -->
+      <div id="examBottomDock" class="fixed-bottom-dock" aria-label="試験操作バー"></div>
     </div>
 
     <!-- =========================
@@ -3762,7 +3905,7 @@
             <input type="checkbox" id="reflexSoundOpt" checked /> 🔔 音
           </label>
           <button type="button" class="btn-theme-toggle" id="reflexThemeToggleBtn" title="ライト／ダーク切替">🌙</button>
-          <button type="button" class="btn" id="closeReflexModeBtn">← 戻る</button>
+          <button type="button" class="btn" id="closeReflexModeBtn">← 一覧へ</button>
         </div>
       </div>
 
@@ -3872,6 +4015,9 @@
       <div id="reflexResultSection" style="display:none;">
         <div class="card" id="reflexResultCard"></div>
       </div>
+
+      <!-- 画面下部固定アクションバー（反射ノック） -->
+      <div id="reflexBottomDock" class="fixed-bottom-dock" aria-label="反射ノック操作バー"></div>
     </div>
   </div>
 
@@ -8674,6 +8820,38 @@
     const examProgressBarEl = document.getElementById("examProgressBar");
     const examQuestionCardEl = document.getElementById("examQuestionCard");
     const examResultCardEl = document.getElementById("examResultCard");
+    const examBottomDockEl = document.getElementById("examBottomDock");
+
+    function setFixedBottomDock(dockEl, viewEl, buttonsHtml) {
+      if (!dockEl || !viewEl) return;
+      if (buttonsHtml && buttonsHtml.trim()) {
+        dockEl.innerHTML = `<div class="fixed-bottom-dock-inner">${buttonsHtml}</div>`;
+        dockEl.classList.add("show");
+        viewEl.classList.add("has-bottom-dock");
+      } else {
+        dockEl.innerHTML = "";
+        dockEl.classList.remove("show");
+        viewEl.classList.remove("has-bottom-dock");
+      }
+    }
+
+    function returnToExamSetupOrClose() {
+      clearSpeedCountdown();
+      stopRecognition();
+      stopCustomAudio();
+      stopCompareAudio();
+      stopVoiceRecording(true);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (examState.mode === "practice") {
+        closeExamMode();
+      } else {
+        examState.phase = "setup";
+        examState.currentAttempt = null;
+        populateExamSetupSelectors();
+        renderExamView();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
 
     function populateExamSetupSelectors() {
       const prevLang = examLangSelectEl.value || (currentLang !== "ALL" ? currentLang : "ALL");
@@ -8849,6 +9027,7 @@
       stopVoiceRecording(true);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       isExamMode = false;
+      setFixedBottomDock(examBottomDockEl, examViewEl, "");
       examViewEl.classList.remove("active");
       studyViewEl.style.display = "block";
       render();
@@ -9066,6 +9245,7 @@
         const nextItem = examState.queue[examState.currentIndex];
         if (nextItem && itemHasSlots(nextItem)) rerollItemSlots(nextItem.id);
         renderExamView();
+        window.scrollTo({ top: 0, behavior: "instant" });
       } else {
         examState.phase = "result";
         renderExamView();
@@ -9084,6 +9264,7 @@
       examResultSectionEl.style.display = examState.phase === "result" ? "block" : "none";
 
       if (examState.phase === "setup") {
+        setFixedBottomDock(examBottomDockEl, examViewEl, "");
         updateExamAvailableCount();
         return;
       }
@@ -9151,13 +9332,11 @@
         }
 
         let actionOrGradeHtml = "";
+        let examDockHtml = "";
         if (!attempt) {
           const micBtnText = isExamListening
-            ? `⏹️ 聞き取り中...（タップで停止）`
-            : `🎤 ${langInfo.label}で発音して回答する`;
-          const selfCheckBtnHtml = examState.mode === "practice"
-            ? `<button type="button" class="btn-exam-selfcheck" id="examSelfCheckBtn">👀 答えを確認する（声が出せない時・自己確認）</button>`
-            : `<button type="button" class="btn-exam-skip" id="examGiveUpBtn">わからない（答えを見る・不合格扱い）</button>`;
+            ? `⏹️ 聞き取り停止`
+            : `🎤 ${langInfo.label}で回答`;
           const speedBoxHtml = (speedRecallPref.enabled && !isExamListening)
             ? `
               <div class="speed-countdown-box">
@@ -9173,20 +9352,22 @@
               </div>
             `
             : "";
-          actionOrGradeHtml = `
-            ${speedBoxHtml}
-            <div class="exam-speak-area">
-              <button type="button" class="btn-exam-mic ${isExamListening ? "listening" : ""}" id="examSpeakBtn">${micBtnText}</button>
-              ${selfCheckBtnHtml}
-            </div>
+          actionOrGradeHtml = speedBoxHtml;
+          const secondaryBtn = examState.mode === "practice"
+            ? `<button type="button" class="dock-btn-sub" id="examSelfCheckBtn">👀 答え</button>`
+            : `<button type="button" class="dock-btn-sub" id="examGiveUpBtn">👀 パス</button>`;
+          examDockHtml = `
+            <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
+            ${secondaryBtn}
+            <button type="button" class="dock-btn-mic ${isExamListening ? "listening" : ""}" id="examSpeakBtn">${micBtnText}</button>
           `;
         } else {
           const highlightedEnHtml = targetForExam.isOriginalEn
             ? renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, highlightIdiomsOptEl.checked)
             : escapeHtml(targetForExam.text);
           if (attempt.selfCheck) {
-            const nextSelfOkLabel = idx + 1 < total ? "✓ 言えた！（次へ）" : "✓ 言えた！（結果へ）";
-            const nextSelfNgLabel = idx + 1 < total ? "✕ もう一度要復習（次へ）" : "✕ 要復習（結果へ）";
+            const nextSelfOkLabel = idx + 1 < total ? "✓ 言えた！" : "✓ 言えた(結果)";
+            const nextSelfNgLabel = "✕ 要復習";
             actionOrGradeHtml = `
               <div class="exam-grade-box">
                 <div class="exam-verdict-row">
@@ -9210,11 +9391,12 @@
                     </div>
                   ` : ""}
                 </div>
-                <div class="exam-nav-actions">
-                  <button type="button" class="btn-exam-self-ng" id="examSelfNgBtn">${nextSelfNgLabel}</button>
-                  <button type="button" class="btn-exam-self-ok" id="examSelfOkBtn">${nextSelfOkLabel}</button>
-                </div>
               </div>
+            `;
+            examDockHtml = `
+              <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
+              <button type="button" class="dock-btn-ng" id="examSelfNgBtn">${nextSelfNgLabel}</button>
+              <button type="button" class="dock-btn-ok" id="examSelfOkBtn">${nextSelfOkLabel}</button>
             `;
           } else {
             const isPass = attempt.passed;
@@ -9235,7 +9417,7 @@
             }
 
             const nextBtnLabel = idx + 1 < total
-              ? (examState.mode === "practice" ? "次のフレーズへ ➔" : "次の問題へ ➔")
+              ? "次へ ➔"
               : "🏆 結果を見る";
 
             actionOrGradeHtml = `
@@ -9262,11 +9444,12 @@
                     </div>
                   ` : ""}
                 </div>
-                <div class="exam-nav-actions">
-                  <button type="button" class="btn-exam-retry" id="examRetryBtn">🔄 もう一度発音</button>
-                  <button type="button" class="btn-exam-next" id="examNextBtn">${nextBtnLabel}</button>
-                </div>
               </div>
+            `;
+            examDockHtml = `
+              <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
+              <button type="button" class="dock-btn-retry" id="examRetryBtn">🔄 もう一度</button>
+              <button type="button" class="dock-btn-next" id="examNextBtn">${nextBtnLabel}</button>
             `;
           }
         }
@@ -9286,6 +9469,9 @@
           ${hintContentHtml}
           ${actionOrGradeHtml}
         `;
+        setFixedBottomDock(examBottomDockEl, examViewEl, examDockHtml);
+        const examDockBackBtn = document.getElementById("examDockBackBtn");
+        if (examDockBackBtn) examDockBackBtn.addEventListener("click", returnToExamSetupOrClose);
 
         const clozeHintBtn = document.getElementById("examClozeHintBtn");
         if (clozeHintBtn) {
@@ -9538,15 +9724,17 @@
             <div class="exam-result-sub">合格率 ${passRate}% ・ 平均一致率 ${avgScore}%</div>
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-            ${failedItems.length > 0 ? `<button type="button" class="btn-exam-retry" id="examRetryFailedBtn">🔥 不合格の${failedItems.length}問だけ再練習</button>` : ""}
-            ${examState.mode === "practice"
-              ? `<button type="button" class="btn-exam-next" id="examReplayPracticeBtn">🔁 選んだ${examState.sourceQueue.length}件をもう一度通し練習</button>`
-              : `<button type="button" class="btn-exam-next" id="examRestartSameBtn">🔁 条件設定に戻る</button>`}
-          </div>
-
           <div>${reviewListHtml}</div>
         `;
+        setFixedBottomDock(examBottomDockEl, examViewEl, `
+          <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
+          ${failedItems.length > 0 ? `<button type="button" class="dock-btn-retry" id="examRetryFailedBtn">🔥 失敗${failedItems.length}問</button>` : ""}
+          ${examState.mode === "practice"
+            ? `<button type="button" class="dock-btn-next" id="examReplayPracticeBtn">🔁 もう一度(${examState.sourceQueue.length})</button>`
+            : `<button type="button" class="dock-btn-next" id="examRestartSameBtn">🔁 条件設定へ</button>`}
+        `);
+        const examResBackBtn = document.getElementById("examDockBackBtn");
+        if (examResBackBtn) examResBackBtn.addEventListener("click", closeExamMode);
 
         examResultCardEl.querySelectorAll(".exam-res-speak").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -10598,6 +10786,22 @@
     const reflexProgressBarEl = document.getElementById("reflexProgressBar");
     const reflexQuestionCardEl = document.getElementById("reflexQuestionCard");
     const reflexResultCardEl = document.getElementById("reflexResultCard");
+    const reflexBottomDockEl = document.getElementById("reflexBottomDock");
+
+    function returnToReflexSetup() {
+      reflexState.runId++;
+      clearReflexTimers();
+      stopRecognition();
+      stopCustomAudio();
+      stopCompareAudio();
+      stopVoiceRecording(true);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      reflexState.phase = "setup";
+      reflexState.step = "idle";
+      populateReflexSetupSelectors();
+      renderReflexView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
     function playReflexBeep(type) {
       const soundAllowed = isReflexMode
@@ -10766,6 +10970,7 @@
       stopVoiceRecording(true);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       isReflexMode = false;
+      setFixedBottomDock(reflexBottomDockEl, reflexViewEl, "");
       reflexViewEl.classList.remove("active");
       studyViewEl.style.display = "block";
       render();
@@ -10904,6 +11109,7 @@
       reflexState.connectorIndex = 0;
       reflexState.connector = suitConns[0] || CONNECTOR_BANK[0];
       renderReflexView();
+      window.scrollTo({ top: 0, behavior: "instant" });
 
       const afterGuest = () => {
         if (!isReflexMode || reflexState.phase !== "running" || runId !== reflexState.runId) return;
@@ -11353,6 +11559,7 @@
       reflexResultSectionEl.style.display = reflexState.phase === "result" ? "block" : "none";
 
       if (reflexState.phase === "setup") {
+        setFixedBottomDock(reflexBottomDockEl, reflexViewEl, "");
         updateReflexAvailableCount();
         return;
       }
@@ -11467,23 +11674,25 @@
         }
 
         let bodyHtml = "";
+        let reflexDockHtml = "";
         if (reflexState.step === "guest_speaking") {
           bodyHtml = `
-            <div class="reflex-timer-box waiting">
+            <div class="reflex-timer-box waiting" style="margin-bottom:0;">
               <div class="reflex-timer-top">
                 <span>🔊 相手が話しています... 終わり次第 ${reflexState.limitSec}秒タイマー開始</span>
                 <span class="reflex-timer-sec">${reflexState.limitSec}.0s</span>
               </div>
               <div class="reflex-timer-bar-bg"><div class="reflex-timer-bar-fill" style="width:100%;"></div></div>
             </div>
-            <div class="exam-speak-area">
-              <button type="button" class="btn-reflex-start" id="reflexBargeInBtn">⚡ 今すぐ割り込んで答える</button>
-              <button type="button" class="btn-exam-selfcheck" id="reflexSelfCheckBtn">👀 声が出せない時（答えを見て自己チェック）</button>
-            </div>
+          `;
+          reflexDockHtml = `
+            <button type="button" class="dock-btn-back" id="reflexDockBackBtn">← 戻る</button>
+            <button type="button" class="dock-btn-sub" id="reflexSelfCheckBtn">👀 答え</button>
+            <button type="button" class="dock-btn-orange" id="reflexBargeInBtn">⚡ 今すぐ答える</button>
           `;
         } else if (reflexState.step === "listening") {
           bodyHtml = `
-            <div class="reflex-timer-box ${reflexState.hasSpoken ? "detected" : ""}" id="reflexTimerBox">
+            <div class="reflex-timer-box ${reflexState.hasSpoken ? "detected" : ""}" id="reflexTimerBox" style="margin-bottom:0;">
               <div class="reflex-timer-top">
                 <span id="reflexTimerStatus">${reflexState.hasSpoken ? "🎙️ 発話キャッチ！そのまま最後まで話してください" : (isExtMode ? `🚀 とっさのひと言＋接続詞で長く返答！` : `🔥 今すぐ${langInfo.label}で返答！`)}</span>
                 <span class="reflex-timer-sec" id="reflexTimerSec">${reflexState.hasSpoken && reflexState.reactionSec !== null ? `⚡ ${reflexState.reactionSec.toFixed(1)}秒` : `${reflexState.limitSec}.0s`}</span>
@@ -11491,15 +11700,17 @@
               <div class="reflex-timer-bar-bg"><div class="reflex-timer-bar-fill" id="reflexTimerBar"></div></div>
               <div class="reflex-interim-text" id="reflexInterimText">${reflexState.interimText ? `🗣️「${escapeHtml(reflexState.interimText)}」` : "🎙️ マイク待機中..."}</div>
             </div>
-            <div class="exam-speak-area">
-              <button type="button" class="btn-exam-selfcheck" id="reflexSelfCheckBtn">👀 答えを見る（声が出せない時）</button>
-            </div>
+          `;
+          reflexDockHtml = `
+            <button type="button" class="dock-btn-back" id="reflexDockBackBtn">← 戻る</button>
+            <button type="button" class="dock-btn-retry" id="reflexDockReplayBtn">🔄 聞き直す</button>
+            <button type="button" class="dock-btn-sub" id="reflexSelfCheckBtn" style="flex:1.25;">👀 答えを見る</button>
           `;
         } else if (attempt) {
           const highlightedTargetHtml = isExtMode
             ? escapeHtml(targetText)
             : renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, highlightIdiomsOptEl.checked);
-          const nextLabel = idx + 1 < total ? "次のノックへ ➔" : "🏆 結果を見る";
+          const nextLabel = idx + 1 < total ? "次へ ➔" : "🏆 結果を見る";
           const answerTitle = isExtMode ? "🚀 模範ロング拡張（とっさのひと言＋接続詞）" : `模範返答（${langInfo.label}）`;
 
           if (attempt.selfCheck) {
@@ -11519,11 +11730,12 @@
                   ${renderVoiceCompareBarHtml(item.id)}
                 </div>
                 ${connectorChallengeHtml}
-                <div class="exam-nav-actions">
-                  <button type="button" class="btn-exam-self-ng" id="reflexSelfNgBtn">✕ 言えなかった</button>
-                  <button type="button" class="btn-exam-self-ok" id="reflexSelfOkBtn">✓ ${reflexState.limitSec}秒以内に言えた！</button>
-                </div>
               </div>
+            `;
+            reflexDockHtml = `
+              <button type="button" class="dock-btn-back" id="reflexDockBackBtn">← 戻る</button>
+              <button type="button" class="dock-btn-ng" id="reflexSelfNgBtn">✕ 言えない</button>
+              <button type="button" class="dock-btn-ok" id="reflexSelfOkBtn">✓ 言えた！</button>
             `;
           } else {
             const verdictMap = {
@@ -11560,11 +11772,12 @@
                   ${renderVoiceCompareBarHtml(item.id)}
                 </div>
                 ${connectorChallengeHtml}
-                <div class="exam-nav-actions">
-                  <button type="button" class="btn-exam-retry" id="reflexRetryBtn">🔄 もう一度ノック</button>
-                  <button type="button" class="btn-exam-next" id="reflexNextBtn">${nextLabel}</button>
-                </div>
               </div>
+            `;
+            reflexDockHtml = `
+              <button type="button" class="dock-btn-back" id="reflexDockBackBtn">← 戻る</button>
+              <button type="button" class="dock-btn-retry" id="reflexRetryBtn">🔄 もう一度</button>
+              <button type="button" class="dock-btn-next" id="reflexNextBtn">${nextLabel}</button>
             `;
           }
         }
@@ -11579,6 +11792,11 @@
           ${guestBoxHtml}
           ${bodyHtml}
         `;
+        setFixedBottomDock(reflexBottomDockEl, reflexViewEl, reflexDockHtml);
+        const reflexDockBackBtn = document.getElementById("reflexDockBackBtn");
+        if (reflexDockBackBtn) reflexDockBackBtn.addEventListener("click", returnToReflexSetup);
+        const reflexDockReplayBtn = document.getElementById("reflexDockReplayBtn");
+        if (reflexDockReplayBtn) reflexDockReplayBtn.addEventListener("click", triggerReflexGuestPrompt);
 
         const toggleSubBtn = document.getElementById("reflexToggleSubBtn");
         if (toggleSubBtn) {
@@ -11772,12 +11990,15 @@
             </div>
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-            ${failedItems.length > 0 ? `<button type="button" class="btn-exam-retry" id="reflexRetryFailedBtn">🔥 失敗・遅れた${failedItems.length}問だけ再ノック</button>` : ""}
-            <button type="button" class="btn-reflex-start" style="flex:1.2; padding:11px 14px; font-size:0.88rem;" id="reflexBackSetupBtn">🔁 条件設定に戻る</button>
-          </div>
           <div>${listHtml}</div>
         `;
+        setFixedBottomDock(reflexBottomDockEl, reflexViewEl, `
+          <button type="button" class="dock-btn-back" id="reflexDockBackBtn">← 一覧へ</button>
+          ${failedItems.length > 0 ? `<button type="button" class="dock-btn-retry" id="reflexRetryFailedBtn">🔥 失敗${failedItems.length}問</button>` : ""}
+          <button type="button" class="dock-btn-orange" id="reflexBackSetupBtn">🔁 条件設定へ</button>
+        `);
+        const reflexResBackBtn = document.getElementById("reflexDockBackBtn");
+        if (reflexResBackBtn) reflexResBackBtn.addEventListener("click", closeReflexMode);
 
         reflexResultCardEl.querySelectorAll(".reflex-res-speak").forEach(btn => {
           btn.addEventListener("click", () => {
