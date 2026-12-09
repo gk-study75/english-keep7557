@@ -3161,6 +3161,145 @@
       color: var(--sub);
       margin-top: 2px;
     }
+
+    /* 🚀 ロング拡張 ＆ 🎲 ランダム接続詞アドリブチャレンジ */
+    .badge-ext {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(245, 158, 11, 0.16));
+      color: var(--purple);
+      border: 1px solid var(--purple-border);
+      font-weight: 800;
+    }
+    .btn-mini-ext {
+      color: var(--purple);
+      border-color: var(--purple-border);
+      background: var(--purple-light);
+    }
+    .btn-mini-ext:hover { filter: brightness(0.95); }
+    .btn-mini-ext.active {
+      background: linear-gradient(135deg, #7c3aed, #ea580c);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .extended-box {
+      margin-top: 9px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-light), var(--amber-bg));
+      border: 1px solid var(--purple-border);
+      border-left: 4px solid #7c3aed;
+    }
+    .extended-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .extended-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .extended-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.56;
+      word-break: break-word;
+    }
+
+    .connector-challenge-box {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple-light), var(--amber-bg));
+      border: 1.5px solid var(--purple-border);
+      border-left: 4px solid #7c3aed;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .connector-challenge-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .connector-challenge-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--purple);
+    }
+    .connector-mission-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .connector-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7c3aed, #ea580c);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
+    }
+    .connector-tip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .btn-adlib-mic {
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--purple-border);
+      background: var(--surface-elevated);
+      color: var(--purple);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn-adlib-mic:hover { filter: brightness(0.96); }
+    .btn-adlib-mic.listening {
+      background: linear-gradient(135deg, #e11d48, #7c3aed);
+      color: #fff;
+      border-color: transparent;
+      animation: micPulse 1.1s infinite;
+    }
+    .adlib-result-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .adlib-result-box.ok {
+      border-color: var(--green-border);
+      background: var(--green-light);
+    }
+    .reflex-ext-model-box {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--purple-border);
+    }
   </style>
 </head>
 <body>
@@ -3269,7 +3408,7 @@
               <ul class="preview-list" id="previewList"></ul>
             </div>
             <div class="hint">
-              ※「/ きっかけ: 相手のセリフ」「/ きっかけ訳: 日本語訳」「/ 言い換え: 易しい表現」「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 音声: audio/en_01.mp3」に対応。数字等は <code>{2泊|3泊}</code> で連動ランダム変動します。
+              ※「/ きっかけ: 相手のセリフ」「/ 拡張: ロング拡張表現」「/ 言い換え: 易しい表現」「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 音声: audio/en_01.mp3」に対応。数字等は <code>{2泊|3泊}</code> で連動ランダム変動します。
             </div>
             <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
           </div>
@@ -3315,6 +3454,10 @@
                 <label for="singlePromptJpInput">💬 相手のセリフ訳 ※空欄OK</label>
                 <input type="text" id="singlePromptJpInput" class="text-input" placeholder="例：すみません、パスポートが見つからなくて…" />
               </div>
+            </div>
+            <div class="field-group">
+              <label for="singleExtendedInput">🚀 ロング拡張（とっさのひと言＋接続詞で2〜3文）※空欄OK</label>
+              <input type="text" id="singleExtendedInput" class="text-input" placeholder="例：Sure thing—let me check right away. In the meantime, ..." />
             </div>
             <div class="form-grid" style="margin-bottom:8px;">
               <div class="field-group" style="margin-bottom:0;">
@@ -3647,6 +3790,7 @@
             <select id="reflexScopeSelect" class="select-input">
               <option value="prompt_first">💬 きっかけ付き優先（全カード）</option>
               <option value="prompt_only">💬 相手のセリフ付きのみ</option>
+              <option value="extended_only">🚀 ロング拡張付きのみ</option>
               <option value="due">🔥 今日の復習・苦手優先</option>
               <option value="all">すべてランダム</option>
             </select>
@@ -3663,13 +3807,22 @@
           </div>
         </div>
 
-        <div class="field-group" style="margin-top:10px;">
-          <label for="reflexLimitSelect">初動の制限時間（話し始めるまでのタイムリミット）</label>
-          <select id="reflexLimitSelect" class="select-input">
-            <option value="2">🔥 2秒（鬼モード・瞬間反応）</option>
-            <option value="3" selected>⚡ 3秒（標準・実戦リズム）</option>
-            <option value="5">🌱 5秒（じっくり練習）</option>
-          </select>
+        <div class="form-grid" style="margin-top:10px;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="reflexLevelSelect">トレーニング段階（長さ）</label>
+            <select id="reflexLevelSelect" class="select-input">
+              <option value="basic" selected>🌱 Lv.1 基本（3秒で核を返す）</option>
+              <option value="extended">🚀 Lv.2 ロング拡張（とっさのひと言＋接続詞）</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="reflexLimitSelect">初動の制限時間</label>
+            <select id="reflexLimitSelect" class="select-input">
+              <option value="2">🔥 2秒（鬼モード）</option>
+              <option value="3" selected>⚡ 3秒（標準・実戦）</option>
+              <option value="5">🌱 5秒（じっくり）</option>
+            </select>
+          </div>
         </div>
 
         <div class="exam-count-box">
@@ -3686,6 +3839,9 @@
           </label>
           <label class="opt-check">
             <input type="checkbox" id="reflexAutoMasterOpt" checked /> ✅ クリアした問題を自動で「覚えた」にする
+          </label>
+          <label class="opt-check">
+            <input type="checkbox" id="reflexConnectorOpt" checked /> 🎲 採点後に「ランダム接続詞アドリブチャレンジ」を出す
           </label>
           <label class="opt-check">
             <input type="checkbox" id="reflexAutoNextOpt" /> ⚡ クリア時は1.8秒後に自動で次の問題へ進む
@@ -4667,6 +4823,8 @@
     const editingIdiomIds = new Set();
     const openParaphraseIds = new Set();
     const editingParaphraseIds = new Set();
+    const openExtendedIds = new Set();
+    const editingExtendedIds = new Set();
     const openEditDrawerIds = new Set();
     const editingTextIds = new Set();
     const editingAudioIds = new Set();
@@ -4782,6 +4940,7 @@
     const singleIdiomInput = document.getElementById("singleIdiomInput");
     const singlePromptInput = document.getElementById("singlePromptInput");
     const singlePromptJpInput = document.getElementById("singlePromptJpInput");
+    const singleExtendedInput = document.getElementById("singleExtendedInput");
     const singleAudioInput = document.getElementById("singleAudioInput");
     const singleAltAudioInput = document.getElementById("singleAltAudioInput");
     const singleAltAudioLabelEl = document.getElementById("singleAltAudioLabel");
@@ -4961,6 +5120,7 @@
           kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
           politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
           politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined,
+          extendedEn: typeof i.extendedEn === "string" && i.extendedEn.trim() ? i.extendedEn.trim() : undefined,
           prompt: typeof i.prompt === "string" && i.prompt.trim() ? i.prompt.trim() : undefined,
           promptJp: typeof i.promptJp === "string" && i.promptJp.trim() ? i.promptJp.trim() : undefined,
           audioUrl: typeof i.audioUrl === "string" && i.audioUrl.trim() ? i.audioUrl.trim() : undefined,
@@ -4995,6 +5155,8 @@
         editingIdiomIds.delete(id);
         openParaphraseIds.delete(id);
         editingParaphraseIds.delete(id);
+        openExtendedIds.delete(id);
+        editingExtendedIds.delete(id);
         openEditDrawerIds.delete(id);
         selectedDeleteIds.delete(id);
         selectedPracticeIds.delete(id);
@@ -5035,6 +5197,7 @@
         textHasSlots(item.politeEn) ||
         textHasSlots(item.kana) ||
         textHasSlots(item.politeKana) ||
+        textHasSlots(item.extendedEn) ||
         textHasSlots(item.prompt) ||
         textHasSlots(item.promptJp)
       );
@@ -5076,6 +5239,7 @@
         politeEn: typeof item.politeEn === "string" ? applySlotsToText(item.politeEn, item.id) : item.politeEn,
         kana: typeof item.kana === "string" ? applySlotsToText(item.kana, item.id) : item.kana,
         politeKana: typeof item.politeKana === "string" ? applySlotsToText(item.politeKana, item.id) : item.politeKana,
+        extendedEn: typeof item.extendedEn === "string" ? applySlotsToText(item.extendedEn, item.id) : item.extendedEn,
         prompt: typeof item.prompt === "string" ? applySlotsToText(item.prompt, item.id) : item.prompt,
         promptJp: typeof item.promptJp === "string" ? applySlotsToText(item.promptJp, item.id) : item.promptJp,
         _hasSlots: true
@@ -5675,6 +5839,9 @@
 
     function getAudioPathForSlot(item, slot) {
       if (!item) return "";
+      if (slot === "ext") {
+        return normalizeAudioPath(item.extendedAudioUrl || "");
+      }
       if (slot === "alt") {
         if (item.lang === "en-US") return normalizeAudioPath(item.simpleAudioUrl || "");
         return normalizeAudioPath(item.politeAudioUrl || "");
@@ -5696,6 +5863,9 @@
     }
 
     function getSlotForLevel(item, levelPref) {
+      if (levelPref === "extended" && typeof item.extendedEn === "string" && item.extendedEn.trim()) {
+        return "ext";
+      }
       const isEnglish = item.lang === "en-US";
       const effectiveLevel = (levelPref === "polite" || levelPref === "simple")
         ? levelPref
@@ -5864,6 +6034,14 @@
 
     function getTargetForLevel(item, levelPref) {
       const isEnglish = item.lang === "en-US";
+      if (levelPref === "extended" && typeof item.extendedEn === "string" && item.extendedEn.trim()) {
+        return {
+          text: item.extendedEn.trim(),
+          kana: item.kana || "",
+          level: "extended",
+          isOriginalEn: false
+        };
+      }
       const effectiveLevel = (levelPref === "polite" || levelPref === "simple")
         ? levelPref
         : getDefaultLevelForLang(item.lang);
@@ -6067,12 +6245,15 @@
       const shufTag = autoPlayState.shuffle ? "🔀 " : "";
       autoPlayStatusTextEl.textContent = `${icon} ${shufTag}${prefix}${autoPlayState.index + 1} / ${autoPlayState.queue.length}（${langInfo.flag} ${langInfo.label}）`;
 
-      const hasSwitchable = autoPlayState.queue.some(item =>
+      const hasExtendedInQueue = autoPlayState.queue.some(item => typeof item.extendedEn === "string" && item.extendedEn.trim().length > 0);
+      const hasSwitchable = hasExtendedInQueue || autoPlayState.queue.some(item =>
         item.lang === "en-US" || (typeof item.politeEn === "string" && item.politeEn.trim().length > 0)
       );
       autoPlayLevelBtnEl.style.display = hasSwitchable ? "inline-block" : "none";
-      autoPlayLevelBtnEl.textContent = autoPlayState.level === "polite" ? "✨ 丁寧" : "🌱 易しい";
-      autoPlayLevelBtnEl.classList.toggle("active", autoPlayState.level === "polite");
+      autoPlayLevelBtnEl.textContent = autoPlayState.level === "extended"
+        ? "🚀 ロング"
+        : (autoPlayState.level === "polite" ? "✨ 丁寧" : "🌱 易しい");
+      autoPlayLevelBtnEl.classList.toggle("active", autoPlayState.level === "polite" || autoPlayState.level === "extended");
 
       if (isReflexKnock && cur.prompt) {
         autoPlayNowJpEl.textContent = `💬 相手: ${cur.prompt}`;
@@ -6883,6 +7064,7 @@
             let kana;
             let politeEn;
             let politeKana;
+            let extendedEn;
             let promptText;
             let promptJpText;
             let audioUrl;
@@ -6894,7 +7076,9 @@
               const extras = parts.slice(2).map(s => s.trim()).filter(Boolean);
               const remainingForIdioms = [];
               extras.forEach(ext => {
-                if (/^(?:💬\s*)?(?:きっかけ訳|相手訳|状況訳|prompt_?jp|guest_?jp)\s*[:：=]\s*/i.test(ext)) {
+                if (/^(?:🚀\s*)?(?:拡張|ロング|ロング拡張|発展|extended|long|expand)\s*[:：=]\s*/i.test(ext)) {
+                  extendedEn = ext.replace(/^(?:🚀\s*)?(?:拡張|ロング|ロング拡張|発展|extended|long|expand)\s*[:：=]\s*/i, "").trim();
+                } else if (/^(?:💬\s*)?(?:きっかけ訳|相手訳|状況訳|prompt_?jp|guest_?jp)\s*[:：=]\s*/i.test(ext)) {
                   promptJpText = ext.replace(/^(?:💬\s*)?(?:きっかけ訳|相手訳|状況訳|prompt_?jp|guest_?jp)\s*[:：=]\s*/i, "").trim();
                 } else if (/^(?:💬\s*)?(?:きっかけ|相手|ゲスト|問いかけ|prompt|guest|trigger)\s*[:：=]\s*/i.test(ext)) {
                   promptText = ext.replace(/^(?:💬\s*)?(?:きっかけ|相手|ゲスト|問いかけ|prompt|guest|trigger)\s*[:：=]\s*/i, "").trim();
@@ -6924,8 +7108,8 @@
             if (left && second) {
               parsedPairs.push(
                 isSwap
-                  ? { jp: second, en: left, idioms, simpleEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
-                  : { jp: left, en: second, idioms, simpleEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
+                  ? { jp: second, en: left, idioms, simpleEn, extendedEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
+                  : { jp: left, en: second, idioms, simpleEn, extendedEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
               );
             }
           }
@@ -7227,6 +7411,43 @@
       `;
     }
 
+
+    function renderExtendedBoxHtml(item) {
+      if (!openExtendedIds.has(item.id)) return "";
+      const hasExt = typeof item.extendedEn === "string" && item.extendedEn.trim().length > 0;
+      const isEditing = editingExtendedIds.has(item.id);
+      if (isEditing) {
+        return `
+          <div class="extended-box">
+            <div class="extended-header">
+              <span class="extended-title">🚀 ロング拡張（とっさのひと言＋接続詞）を編集</span>
+            </div>
+            <div class="paraphrase-editor">
+              <textarea class="paraphrase-edit-input ext-in-text" style="height:84px; resize:vertical;" placeholder="とっさのひと言＋本題＋接続詞で2〜3文に伸ばした表現を入力">${escapeHtml(item.extendedEn || "")}</textarea>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-sm btn-primary btn-ext-save" style="color:#fff;">保存</button>
+                <button type="button" class="btn-sm btn-ext-cancel">閉じる</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (!hasExt) return "";
+      return `
+        <div class="extended-box">
+          <div class="extended-header">
+            <span class="extended-title">🚀 ロング拡張（とっさのひと言＋接続詞）</span>
+            <div class="paraphrase-actions">
+              <button type="button" class="btn-para-mini btn-ext-speak" style="color:var(--purple); border-color:var(--purple-border);" title="ロング拡張を聞く">🔊</button>
+              <button type="button" class="btn-para-mini btn-ext-edit" style="color:var(--purple); border-color:var(--purple-border);" title="編集">✏️</button>
+              <button type="button" class="btn-para-mini btn-ext-close" style="color:var(--purple); border-color:var(--purple-border);" title="閉じる">✕</button>
+            </div>
+          </div>
+          <div class="extended-text">${escapeHtml(item.extendedEn)}</div>
+        </div>
+      `;
+    }
+
     function renderParaphraseBoxHtml(item) {
       if (!openParaphraseIds.has(item.id)) return "";
 
@@ -7468,6 +7689,10 @@
         const promptBadge = (resolved.prompt && resolved.prompt.trim())
           ? `<span class="badge-sm badge-prompt">💬きっかけ</span>`
           : "";
+        const hasExtendedText = !!(resolved.extendedEn && resolved.extendedEn.trim());
+        const extBadge = hasExtendedText
+          ? `<span class="badge-sm badge-ext">🚀拡張</span>`
+          : "";
 
         let scoreBadge = "";
         if (typeof item.bestScore === "number") {
@@ -7707,6 +7932,10 @@
                 <label>💬 相手のセリフ日本語訳 ※空欄OK</label>
                 <input type="text" class="inline-in-prompt-jp" placeholder="例：すみません、パスポートが見つからなくて…" value="${escapeHtml(item.promptJp || "")}" />
               </div>
+              <div>
+                <label>🚀 ロング拡張（とっさのひと言＋接続詞で2〜3文）※空欄OK</label>
+                <input type="text" class="inline-in-extended" placeholder="例：Sure thing—... That said, ..." value="${escapeHtml(item.extendedEn || "")}" />
+              </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn-sm btn-primary btn-inline-text-save" style="color:#fff;">保存</button>
                 <button type="button" class="btn-sm btn-inline-text-cancel">キャンセル</button>
@@ -7804,16 +8033,18 @@
               ` : ""}
               ${frontTextHtml}
               <div class="meta-row">
-                <div class="meta-badges">${statusBadge}${overdueBadge}${weakBadge}${promptBadge}${audioBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
+                <div class="meta-badges">${statusBadge}${overdueBadge}${weakBadge}${extBadge}${promptBadge}${audioBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
                 <div class="quick-audio-btns">
                   ${resolved._hasSlots ? `<button type="button" class="btn-mini btn-mini-slot" title="変数スロットの条件をランダム変更">🎲</button>` : ""}
                   ${isJpFront && !item.revealed ? `<button type="button" class="btn-mini btn-mini-hint ${hintLevel > 0 ? "active" : ""}" title="虫食い・頭文字ヒントを段階表示">🧩</button>` : ""}
+                  ${hasExtendedText ? `<button type="button" class="btn-mini btn-mini-ext ${openExtendedIds.has(item.id) ? "active" : ""}" title="とっさのひと言＋接続詞のロング拡張を表示">🚀 拡張</button>` : ""}
                   ${showParaMiniBtn ? `<button type="button" class="btn-mini ${paraMiniBtnClass} ${isParaOpen ? "active" : ""}" title="${paraMiniBtnTitle}">${paraMiniBtnLabel}</button>` : ""}
                   <button type="button" class="btn-mini btn-mini-speak" title="音声を聞く">🔊</button>
                   <button type="button" class="btn-mini btn-mini-mic ${isListening ? "listening" : ""}" title="発音判定">${micMiniLabel}</button>
                 </div>
               </div>
               ${cardHintBoxHtml}
+              ${renderExtendedBoxHtml(resolved)}
               ${renderParaphraseBoxHtml(resolved)}
               ${renderPronPanelHtml(item, langInfo)}
               <div class="reveal-panel">
@@ -7839,6 +8070,7 @@
           if (
             e.target.closest(".quick-audio-btns") ||
             e.target.closest(".btn-prompt-speak") ||
+            e.target.closest(".extended-box") ||
             e.target.closest(".paraphrase-box") ||
             e.target.closest(".hint-preview-box") ||
             e.target.closest(".voice-compare-bar") ||
@@ -7880,6 +8112,65 @@
           }
           render();
         };
+
+        const miniExtBtn = div.querySelector(".btn-mini-ext");
+        if (miniExtBtn) {
+          miniExtBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (openExtendedIds.has(item.id)) {
+              openExtendedIds.delete(item.id);
+              editingExtendedIds.delete(item.id);
+            } else {
+              openExtendedIds.add(item.id);
+            }
+            render();
+          });
+        }
+
+        const extBoxEl = div.querySelector(".extended-box");
+        if (extBoxEl) {
+          extBoxEl.addEventListener("click", (e) => e.stopPropagation());
+          const extSpeakBtn = extBoxEl.querySelector(".btn-ext-speak");
+          if (extSpeakBtn) {
+            extSpeakBtn.addEventListener("click", () => {
+              if (listeningItemId) stopRecognition();
+              if (resolved.extendedEn) speak(resolved.extendedEn, item.lang);
+            });
+          }
+          const extEditBtn = extBoxEl.querySelector(".btn-ext-edit");
+          if (extEditBtn) {
+            extEditBtn.addEventListener("click", () => {
+              editingExtendedIds.add(item.id);
+              render();
+            });
+          }
+          const extCloseBtn = extBoxEl.querySelector(".btn-ext-close");
+          if (extCloseBtn) {
+            extCloseBtn.addEventListener("click", () => {
+              openExtendedIds.delete(item.id);
+              editingExtendedIds.delete(item.id);
+              render();
+            });
+          }
+          const extSaveBtn = extBoxEl.querySelector(".btn-ext-save");
+          if (extSaveBtn) {
+            extSaveBtn.addEventListener("click", () => {
+              const val = extBoxEl.querySelector(".ext-in-text").value.trim();
+              if (val) item.extendedEn = val;
+              else delete item.extendedEn;
+              editingExtendedIds.delete(item.id);
+              saveItems();
+              render();
+            });
+          }
+          const extCancelBtn = extBoxEl.querySelector(".btn-ext-cancel");
+          if (extCancelBtn) {
+            extCancelBtn.addEventListener("click", () => {
+              editingExtendedIds.delete(item.id);
+              render();
+            });
+          }
+        }
 
         const miniParaBtn = div.querySelector(".btn-mini-para, .btn-mini-polite");
         if (miniParaBtn) {
@@ -8293,6 +8584,10 @@
               else delete item.prompt;
               if (newPromptJp) item.promptJp = newPromptJp;
               else delete item.promptJp;
+              const extEl = inlineEditorEl.querySelector(".inline-in-extended");
+              const newExt = extEl ? extEl.value.trim() : "";
+              if (newExt) item.extendedEn = newExt;
+              else delete item.extendedEn;
               rerollItemSlots(item.id);
               editingTextIds.delete(item.id);
               saveItems();
@@ -9592,7 +9887,10 @@
 
     autoPlayLevelBtnEl.addEventListener("click", () => {
       if (!autoPlayState.active || !autoPlayState.queue.length) return;
-      autoPlayState.level = autoPlayState.level === "polite" ? "simple" : "polite";
+      const hasExt = autoPlayState.queue.some(i => typeof i.extendedEn === "string" && i.extendedEn.trim().length > 0);
+      const levels = hasExt ? ["polite", "extended", "simple"] : ["polite", "simple"];
+      const curIdx = levels.indexOf(autoPlayState.level);
+      autoPlayState.level = levels[(curIdx + 1) % levels.length];
       enqueueSeamlessPlayback(autoPlayState.index);
     });
 
@@ -9800,6 +10098,9 @@
         if (uniqueNew[i].politeKana) {
           newObj.politeKana = uniqueNew[i].politeKana;
         }
+        if (uniqueNew[i].extendedEn) {
+          newObj.extendedEn = uniqueNew[i].extendedEn;
+        }
         if (uniqueNew[i].prompt) {
           newObj.prompt = uniqueNew[i].prompt;
         }
@@ -9835,6 +10136,7 @@
       const simpleEn = singleSimpleInput.value.trim();
       const politeEn = singlePoliteInput.value.trim();
       const politeKana = singlePoliteKanaInput.value.trim();
+      const extendedVal = singleExtendedInput ? singleExtendedInput.value.trim() : "";
       const promptVal = singlePromptInput ? singlePromptInput.value.trim() : "";
       const promptJpVal = singlePromptJpInput ? singlePromptJpInput.value.trim() : "";
       const audioUrl = normalizeAudioPath(singleAudioInput.value);
@@ -9879,6 +10181,9 @@
       if (politeKana) {
         newObj.politeKana = politeKana;
       }
+      if (extendedVal) {
+        newObj.extendedEn = extendedVal;
+      }
       if (promptVal) {
         newObj.prompt = promptVal;
       }
@@ -9903,6 +10208,7 @@
       singlePoliteInput.value = "";
       singlePoliteKanaInput.value = "";
       singleIdiomInput.value = "";
+      if (singleExtendedInput) singleExtendedInput.value = "";
       if (singlePromptInput) singlePromptInput.value = "";
       if (singlePromptJpInput) singlePromptJpInput.value = "";
       singleAudioInput.value = "";
@@ -9964,6 +10270,7 @@
           kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
           politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
           politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined,
+          extendedEn: typeof i.extendedEn === "string" && i.extendedEn.trim() ? i.extendedEn.trim() : undefined,
           prompt: typeof i.prompt === "string" && i.prompt.trim() ? i.prompt.trim() : undefined,
           promptJp: typeof i.promptJp === "string" && i.promptJp.trim() ? i.promptJp.trim() : undefined,
           audioUrl: typeof i.audioUrl === "string" && i.audioUrl.trim() ? i.audioUrl.trim() : undefined,
@@ -9990,6 +10297,7 @@
               const existing = byId.get(inc.id) || byKey.get(makeDupKey(inc.lang, inc.jp, inc.en));
               if (existing) {
                 let changed = false;
+                if (!existing.extendedEn && inc.extendedEn) { existing.extendedEn = inc.extendedEn; changed = true; }
                 if (!existing.prompt && inc.prompt) { existing.prompt = inc.prompt; changed = true; }
                 if (!existing.promptJp && inc.promptJp) { existing.promptJp = inc.promptJp; changed = true; }
                 if (!existing.audioUrl && inc.audioUrl) { existing.audioUrl = inc.audioUrl; changed = true; }
@@ -10008,7 +10316,7 @@
             saveItems();
             backupArea.classList.remove("open");
             render();
-            alert(`追加取込が完了しました！\n・新規追加: ${addedCount}件\n・既存カードへきっかけ/音声を補完: ${enrichedCount}件`);
+            alert(`追加取込が完了しました！\n・新規追加: ${addedCount}件\n・既存カードへロング拡張/きっかけ/音声を補完: ${enrichedCount}件`);
           } else if (confirm(`${validItems.length}件のフレーズを復元しますか？（現在のリストは上書きされます）`)) {
             stopRecognition();
             items = validItems;
@@ -10120,17 +10428,39 @@
 
 
     /* =========================================================
-       ⚡ 3秒反射ノックモード（Reflex Reaction Mode）制御ロジック
+       ⚡ 3秒反射ノックモード v2（Lv.1 基本 / Lv.2 ロング拡張 ＋ 🎲 接続詞アドリブ）
        ========================================================= */
+    const CONNECTOR_BANK = [
+      { phrase: "That said,", regex: /\bthat\s+said\b/i, role: "柔らかい切り替え", tip: "断りや制約の直後に代替案・フォローを繋ぐ" },
+      { phrase: "In the meantime,", regex: /\bin\s+the\s+meantime\b/i, role: "待ち時間の提案", tip: "準備や確認を待つ間の過ごし方を添える" },
+      { phrase: "Just to give you a heads-up,", regex: /\b(?:just\s+to\s+give\s+you\s+a\s+)?heads[\s-]?up\b|\bjust\s+so\s+you\s+know\b/i, role: "事前の一言", tip: "料金・制限・注意点を角なく先に伝える" },
+      { phrase: "On the bright side,", regex: /\bon\s+the\s+bright\s+side\b|\bgood\s+news\s+is\b/i, role: "ポジティブ転換", tip: "不便や制約のあとに安心材料・メリットを足す" },
+      { phrase: "which means", regex: /\bwhich\s+means\b/i, role: "分かりやすく言い換え", tip: "ルールの意味やゲスト側のアクションを噛み砕く" },
+      { phrase: "so that", regex: /\bso\s+that\b|\bthat\s+way\b/i, role: "メリット補足", tip: "「そうすれば安心・快適」という目的を繋ぐ" },
+      { phrase: "On top of that,", regex: /\bon\s+top\s+of\s+that\b|\bplus\b/i, role: "追加の親切", tip: "もう1つ嬉しいサービスや設備情報を上乗せする" },
+      { phrase: "and just in case", regex: /\bjust\s+in\s+case\b/i, role: "万一のフォロー", tip: "「もし〜になったら」の安心策を添える" },
+      { phrase: "as long as", regex: /\bas\s+long\s+as\b/i, role: "条件付きOK", tip: "「〜であれば大丈夫ですよ」と前向きに条件を伝える" },
+      { phrase: "whenever", regex: /\bwhenever\b/i, role: "気軽な案内", tip: "「いつでも〜な時は」と余裕のある対応を添える" },
+      { phrase: "feel free to", regex: /\bfeel\s+free\s+to\b/i, role: "締めの親切", tip: "「遠慮なく〜してくださいね」で温かく締める" },
+      { phrase: "though", regex: /\bthough\b|\bhowever\b/i, role: "ソフトな逆接", tip: "文中で柔らかく条件や補足を挟む" }
+    ];
+
+    function pickRandomConnector(excludePhrase = "") {
+      const pool = CONNECTOR_BANK.filter(c => c.phrase !== excludePhrase);
+      return pool[Math.floor(Math.random() * pool.length)] || CONNECTOR_BANK[0];
+    }
+
     const reflexLangSelectEl = document.getElementById("reflexLangSelect");
     const reflexTagSelectEl = document.getElementById("reflexTagSelect");
     const reflexScopeSelectEl = document.getElementById("reflexScopeSelect");
     const reflexCountSelectEl = document.getElementById("reflexCountSelect");
+    const reflexLevelSelectEl = document.getElementById("reflexLevelSelect");
     const reflexLimitSelectEl = document.getElementById("reflexLimitSelect");
     const reflexAvailableCountEl = document.getElementById("reflexAvailableCount");
     const reflexHideSubOptEl = document.getElementById("reflexHideSubOpt");
     const reflexAllowSimpleOptEl = document.getElementById("reflexAllowSimpleOpt");
     const reflexAutoMasterOptEl = document.getElementById("reflexAutoMasterOpt");
+    const reflexConnectorOptEl = document.getElementById("reflexConnectorOpt");
     const reflexAutoNextOptEl = document.getElementById("reflexAutoNextOpt");
     const reflexSoundOptEl = document.getElementById("reflexSoundOpt");
     const startReflexBtnEl = document.getElementById("startReflexBtn");
@@ -10243,6 +10573,7 @@
       const langVal = reflexLangSelectEl.value;
       const tagVal = reflexTagSelectEl.value;
       const scopeVal = reflexScopeSelectEl.value;
+      const levelVal = reflexLevelSelectEl ? reflexLevelSelectEl.value : "basic";
 
       const base = items.filter(item => {
         if (langVal !== "ALL" && item.lang !== langVal) return false;
@@ -10252,6 +10583,11 @@
         return true;
       });
 
+      if (scopeVal === "extended_only" || levelVal === "extended") {
+        const extPool = base.filter(i => i.extendedEn && i.extendedEn.trim().length > 0);
+        if (scopeVal === "extended_only") return extPool;
+        if (extPool.length > 0) return extPool;
+      }
       if (scopeVal === "prompt_only") {
         return base.filter(i => i.prompt && i.prompt.trim().length > 0);
       }
@@ -10264,7 +10600,8 @@
     function updateReflexAvailableCount() {
       const pool = getReflexCandidateItems();
       const promptCount = pool.filter(i => i.prompt && i.prompt.trim()).length;
-      reflexAvailableCountEl.textContent = `${pool.length}件（💬きっかけ付き: ${promptCount}件）`;
+      const extCount = pool.filter(i => i.extendedEn && i.extendedEn.trim()).length;
+      reflexAvailableCountEl.textContent = `${pool.length}件（💬きっかけ:${promptCount} / 🚀拡張:${extCount}）`;
       startReflexBtnEl.disabled = pool.length === 0;
       startReflexHandsFreeBtnEl.disabled = pool.length === 0;
     }
@@ -10333,6 +10670,13 @@
       return ordered;
     }
 
+    function getReflexTargetText(resolvedItem) {
+      if (reflexState.level === "extended" && resolvedItem.extendedEn && resolvedItem.extendedEn.trim()) {
+        return resolvedItem.extendedEn.trim();
+      }
+      return resolvedItem.en;
+    }
+
     function startReflexSession(customQueue) {
       reflexState.runId++;
       clearReflexTimers();
@@ -10351,6 +10695,7 @@
       reflexState = {
         phase: "running",
         step: "guest_speaking",
+        level: reflexLevelSelectEl ? reflexLevelSelectEl.value : "basic",
         queue,
         sourceQueue: [...queue],
         currentIndex: 0,
@@ -10360,6 +10705,10 @@
         combo: 0,
         maxCombo: 0,
         showGuestText: !reflexHideSubOptEl.checked,
+        connector: pickRandomConnector(),
+        adlibListening: false,
+        adlibResult: null,
+        showExtendedModel: false,
         runId: reflexState.runId + 1,
         listenStartMs: 0,
         hasSpoken: false,
@@ -10375,6 +10724,10 @@
     }
 
     function evaluateReflexResponse(resolvedItem, transcript) {
+      if (reflexState.level === "extended" && resolvedItem.extendedEn && resolvedItem.extendedEn.trim()) {
+        const ev = evaluatePronunciation(resolvedItem.extendedEn.trim(), transcript, resolvedItem.lang);
+        return { ...ev, matchedLabel: "🚀 ロング拡張", matchedTarget: resolvedItem.extendedEn.trim() };
+      }
       const candidates = [{ label: "標準表現", text: resolvedItem.en }];
       if (reflexAllowSimpleOptEl && reflexAllowSimpleOptEl.checked) {
         const para = getParaphraseDisplayInfo(resolvedItem);
@@ -10384,6 +10737,9 @@
             text: para.text.trim()
           });
         }
+      }
+      if (resolvedItem.extendedEn && resolvedItem.extendedEn.trim()) {
+        candidates.push({ label: "🚀 ロング拡張", text: resolvedItem.extendedEn.trim() });
       }
       let best = null;
       candidates.forEach(c => {
@@ -10414,6 +10770,10 @@
       reflexState.hasSpoken = false;
       reflexState.reactionSec = null;
       reflexState.interimText = "";
+      reflexState.adlibListening = false;
+      reflexState.adlibResult = null;
+      reflexState.showExtendedModel = false;
+      reflexState.connector = pickRandomConnector(reflexState.connector ? reflexState.connector.phrase : "");
       renderReflexView();
 
       const afterGuest = () => {
@@ -10475,7 +10835,14 @@
       if (attempt.passed && reflexAutoNextOptEl.checked && !attempt.selfCheck) {
         const curRunId = reflexState.runId;
         reflexState.autoNextTimerId = setTimeout(() => {
-          if (isReflexMode && reflexState.phase === "running" && reflexState.step === "graded" && curRunId === reflexState.runId) {
+          if (
+            isReflexMode &&
+            reflexState.phase === "running" &&
+            reflexState.step === "graded" &&
+            !reflexState.adlibListening &&
+            !reflexState.adlibResult &&
+            curRunId === reflexState.runId
+          ) {
             advanceReflexQuestion();
           }
         }, 1800);
@@ -10507,6 +10874,7 @@
 
       const resolved = resolveItemSlots(item);
       const limitMs = reflexState.limitSec * 1000;
+      const maxSpeechMs = reflexState.level === "extended" ? 22000 : 13000;
       reflexState.step = "listening";
       reflexState.listenStartMs = Date.now();
       reflexState.hasSpoken = false;
@@ -10540,12 +10908,11 @@
         if (secEl) secEl.textContent = `⚡ ${reflexState.reactionSec.toFixed(1)}秒`;
         if (barEl) barEl.style.width = "100%";
 
-        // 話し始めを検知したら最大12秒まで話し終えるのを待つ
         reflexState.maxSpeechTimerId = setTimeout(() => {
           if (!settled && runId === reflexState.runId) {
             try { recognition.stop(); } catch {}
           }
-        }, 12000);
+        }, maxSpeechMs);
       };
 
       const commitFromTranscripts = (alts) => {
@@ -10580,7 +10947,8 @@
           return;
         }
 
-        const scorePass = bestEval.score >= EXAM_PASS_THRESHOLD;
+        const passThreshold = reflexState.level === "extended" ? 72 : EXAM_PASS_THRESHOLD;
+        const scorePass = bestEval.score >= passThreshold;
         const onTime = rSec <= reflexState.limitSec + 0.15;
         const passed = scorePass && onTime;
         const verdictType = (passed && rSec <= 1.5)
@@ -10668,7 +11036,6 @@
         }
       };
 
-      // ミリ秒カウントダウン（発話開始まで3秒計測）
       reflexState.timerIntervalId = setInterval(() => {
         if (settled || !isReflexMode || reflexState.phase !== "running" || runId !== reflexState.runId) {
           clearReflexTimers();
@@ -10722,6 +11089,89 @@
       }
     }
 
+    // 🎲 ランダム接続詞アドリブ拡張チェック
+    function runReflexAdlibCheck() {
+      if (!SpeechRecognitionAPI) {
+        alert("お使いのブラウザは音声認識に対応していません。");
+        return;
+      }
+      clearReflexTimers();
+      if (reflexState.adlibListening) {
+        stopRecognition();
+        reflexState.adlibListening = false;
+        renderReflexView();
+        return;
+      }
+
+      stopRecognition();
+      stopCustomAudio();
+      stopCompareAudio();
+      stopVoiceRecording(true);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const item = reflexState.queue[reflexState.currentIndex];
+      const conn = reflexState.connector || CONNECTOR_BANK[0];
+      const runId = ++reflexState.runId;
+      reflexState.adlibListening = true;
+      reflexState.adlibResult = null;
+      renderReflexView();
+
+      const recognition = new SpeechRecognitionAPI();
+      recognition.lang = (item && item.lang) ? item.lang : "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
+      activeRecognition = recognition;
+
+      let settled = false;
+      recognition.onresult = (event) => {
+        if (settled || runId !== reflexState.runId) return;
+        settled = true;
+        const res = event.results[0];
+        const alts = [];
+        for (let i = 0; i < res.length; i++) {
+          if (res[i].transcript) alts.push(res[i].transcript.trim());
+        }
+        const matchedTranscript = alts.find(t => conn.regex.test(t)) || alts[0] || "";
+        const usedConnector = conn.regex.test(matchedTranscript);
+        const wordCount = matchedTranscript ? matchedTranscript.split(/\s+/).filter(Boolean).length : 0;
+        reflexState.adlibListening = false;
+        reflexState.adlibResult = {
+          heard: matchedTranscript,
+          usedConnector,
+          wordCount
+        };
+        if (usedConnector && wordCount >= 5) playReflexBeep("fast");
+        else if (wordCount >= 4) playReflexBeep("pass");
+        renderReflexView();
+      };
+
+      recognition.onerror = (ev) => {
+        if (settled || runId !== reflexState.runId) return;
+        if (ev.error === "aborted") return;
+        settled = true;
+        reflexState.adlibListening = false;
+        reflexState.adlibResult = { error: "音声を認識できませんでした。もう一度お試しください。" };
+        renderReflexView();
+      };
+
+      recognition.onend = () => {
+        if (runId !== reflexState.runId) return;
+        activeRecognition = null;
+        if (!settled) {
+          reflexState.adlibListening = false;
+          renderReflexView();
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        reflexState.adlibListening = false;
+        reflexState.adlibResult = { error: "マイクの起動に失敗しました。" };
+        renderReflexView();
+      }
+    }
+
     function advanceReflexQuestion() {
       reflexState.runId++;
       clearReflexTimers();
@@ -10754,6 +11204,9 @@
       if (reflexState.currentIndex + 1 < reflexState.queue.length) {
         reflexState.currentIndex++;
         reflexState.currentAttempt = null;
+        reflexState.adlibListening = false;
+        reflexState.adlibResult = null;
+        reflexState.showExtendedModel = false;
         reflexState.showGuestText = !reflexHideSubOptEl.checked;
         const nextItem = reflexState.queue[reflexState.currentIndex];
         if (nextItem && itemHasSlots(nextItem)) rerollItemSlots(nextItem.id);
@@ -10785,6 +11238,9 @@
         const idiomInfo = analyzeItemIdioms(resolved);
         const attempt = reflexState.currentAttempt;
         const hasPrompt = !!(resolved.prompt && resolved.prompt.trim());
+        const isExtMode = reflexState.level === "extended";
+        const targetText = getReflexTargetText(resolved);
+        const hasExtModel = !!(resolved.extendedEn && resolved.extendedEn.trim());
 
         const validTimes = reflexState.results.map(r => r.reactionSec).filter(t => typeof t === "number");
         if (attempt && typeof attempt.reactionSec === "number") validTimes.push(attempt.reactionSec);
@@ -10792,15 +11248,17 @@
           ? `${(validTimes.reduce((a, b) => a + b, 0) / validTimes.length).toFixed(1)}秒`
           : "--";
 
-        reflexProgressTextEl.textContent = `⚡ ${idx + 1} / ${total} 本目`;
+        reflexProgressTextEl.textContent = `${isExtMode ? "🚀" : "⚡"} ${idx + 1} / ${total} 本目`;
         reflexAvgSpeedTextEl.textContent = `平均初動: ${avgTimeStr}`;
         reflexComboBadgeEl.style.display = reflexState.combo >= 2 ? "inline-flex" : "none";
         reflexComboBadgeEl.textContent = `🔥 ${reflexState.combo}コンボ`;
         reflexProgressBarEl.style.width = `${Math.round(((idx + (reflexState.step === "graded" ? 1 : 0)) / total) * 100)}%`;
 
         const tagBadge = item.tag ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>` : "";
+        const levelPill = isExtMode
+          ? `<span class="badge-sm badge-ext">🚀 Lv.2 ロング拡張</span>`
+          : `<span class="badge-sm status-mastered">🌱 Lv.1 基本</span>`;
 
-        // 相手（ゲスト）の投げかけボックス
         const guestSubtitleHtml = (reflexState.showGuestText || reflexState.step === "graded")
           ? `
             <div class="reflex-guest-text">${escapeHtml(hasPrompt ? resolved.prompt : resolved.jp)}</div>
@@ -10823,6 +11281,62 @@
           </div>
         `;
 
+        // 🎲 ランダム接続詞アドリブチャレンジ HTML（採点後・英語カードでON時）
+        let connectorChallengeHtml = "";
+        if (reflexState.step === "graded" && item.lang === "en-US" && reflexConnectorOptEl && reflexConnectorOptEl.checked) {
+          const conn = reflexState.connector || CONNECTOR_BANK[0];
+          const adRes = reflexState.adlibResult;
+          let adResHtml = "";
+          if (adRes) {
+            if (adRes.error) {
+              adResHtml = `<div class="adlib-result-box" style="color:var(--red); font-weight:700;">${escapeHtml(adRes.error)}</div>`;
+            } else {
+              const badge = adRes.usedConnector
+                ? `<span class="badge-sm status-mastered">🎉 接続詞キャッチ！（${adRes.wordCount}語発話）</span>`
+                : `<span class="badge-sm badge-overdue">💡 接続詞「${escapeHtml(conn.phrase)}」を混ぜてみよう（${adRes.wordCount}語）</span>`;
+              adResHtml = `
+                <div class="adlib-result-box ${adRes.usedConnector ? "ok" : ""}">
+                  <div style="margin-bottom:4px;">${badge}</div>
+                  <div style="font-weight:700; color:var(--text);">🗣️「${escapeHtml(adRes.heard || "(なし)")}」</div>
+                </div>
+              `;
+            }
+          }
+
+          const extModelSectionHtml = (!isExtMode && hasExtModel)
+            ? (reflexState.showExtendedModel
+              ? `
+                <div class="reflex-ext-model-box">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                    <span style="font-size:0.72rem; font-weight:800; color:var(--purple);">🚀 ロング拡張お手本（とっさのひと言＋接続詞）</span>
+                    <button type="button" class="btn-sm" id="reflexSpeakExtModelBtn">🔊 聞く</button>
+                  </div>
+                  <div style="font-size:0.88rem; font-weight:700; color:var(--text); line-height:1.52;">${escapeHtml(resolved.extendedEn)}</div>
+                </div>
+              `
+              : `<button type="button" class="btn-sm" id="reflexShowExtModelBtn" style="align-self:flex-start; color:var(--purple); border-color:var(--purple-border);">🚀 この場面のロング拡張お手本を見る</button>`
+            )
+            : "";
+
+          connectorChallengeHtml = `
+            <div class="connector-challenge-box">
+              <div class="connector-challenge-head">
+                <span class="connector-challenge-title">🎲 もうひと言！接続詞アドリブチャレンジ</span>
+                <button type="button" class="btn-sm" id="reflexRerollConnBtn">🎲 別の接続詞</button>
+              </div>
+              <div class="connector-mission-row">
+                <span class="connector-chip">${escapeHtml(conn.phrase)}</span>
+                <span class="connector-tip">${escapeHtml(conn.role)}：${escapeHtml(conn.tip)}</span>
+              </div>
+              <button type="button" class="btn-adlib-mic ${reflexState.adlibListening ? "listening" : ""}" id="reflexAdlibMicBtn">
+                ${reflexState.adlibListening ? "⏹️ 聞き取り中... そのまま続けて話してください" : `🎤「${escapeHtml(conn.phrase)}」を使って1文足してみる`}
+              </button>
+              ${adResHtml}
+              ${extModelSectionHtml}
+            </div>
+          `;
+        }
+
         let bodyHtml = "";
         if (reflexState.step === "guest_speaking") {
           bodyHtml = `
@@ -10842,7 +11356,7 @@
           bodyHtml = `
             <div class="reflex-timer-box ${reflexState.hasSpoken ? "detected" : ""}" id="reflexTimerBox">
               <div class="reflex-timer-top">
-                <span id="reflexTimerStatus">${reflexState.hasSpoken ? "🎙️ 発話キャッチ！そのまま最後まで話してください" : `🔥 今すぐ${langInfo.label}で返答！`}</span>
+                <span id="reflexTimerStatus">${reflexState.hasSpoken ? "🎙️ 発話キャッチ！そのまま最後まで話してください" : (isExtMode ? `🚀 とっさのひと言＋接続詞で長く返答！` : `🔥 今すぐ${langInfo.label}で返答！`)}</span>
                 <span class="reflex-timer-sec" id="reflexTimerSec">${reflexState.hasSpoken && reflexState.reactionSec !== null ? `⚡ ${reflexState.reactionSec.toFixed(1)}秒` : `${reflexState.limitSec}.0s`}</span>
               </div>
               <div class="reflex-timer-bar-bg"><div class="reflex-timer-bar-fill" id="reflexTimerBar"></div></div>
@@ -10853,8 +11367,11 @@
             </div>
           `;
         } else if (attempt) {
-          const highlightedEnHtml = renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, highlightIdiomsOptEl.checked);
+          const highlightedTargetHtml = isExtMode
+            ? escapeHtml(targetText)
+            : renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, highlightIdiomsOptEl.checked);
           const nextLabel = idx + 1 < total ? "次のノックへ ➔" : "🏆 結果を見る";
+          const answerTitle = isExtMode ? "🚀 模範ロング拡張（とっさのひと言＋接続詞）" : `模範返答（${langInfo.label}）`;
 
           if (attempt.selfCheck) {
             bodyHtml = `
@@ -10865,16 +11382,17 @@
                 </div>
                 ${attempt.error ? `<div style="font-size:0.78rem; color:var(--sub); margin-bottom:6px;">${escapeHtml(attempt.error)}</div>` : ""}
                 <div class="exam-answer-card">
-                  <div class="answer-revealed-label">模範返答（${langInfo.label}）</div>
-                  <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+                  <div class="answer-revealed-label">${answerTitle}</div>
+                  <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedTargetHtml}</div>
                   <div style="font-size:0.82rem; color:var(--sub); margin-bottom:8px;">🇯🇵 ${escapeHtml(resolved.jp)}</div>
-                  ${(paraInfo.text && !paraInfo.isSame) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
+                  ${(!isExtMode && paraInfo.text && !paraInfo.isSame) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
                   <button type="button" class="btn-sm" id="reflexAnswerSpeakBtn">🔊 お手本を聞く</button>
                   ${renderVoiceCompareBarHtml(item.id)}
                 </div>
+                ${connectorChallengeHtml}
                 <div class="exam-nav-actions">
                   <button type="button" class="btn-exam-self-ng" id="reflexSelfNgBtn">✕ 言えなかった</button>
-                  <button type="button" class="btn-exam-self-ok" id="reflexSelfOkBtn">✓ 3秒以内に言えた！</button>
+                  <button type="button" class="btn-exam-self-ok" id="reflexSelfOkBtn">✓ ${reflexState.limitSec}秒以内に言えた！</button>
                 </div>
               </div>
             `;
@@ -10905,13 +11423,14 @@
                   <div class="pron-heard">あなたの発音: ${escapeHtml(attempt.heard || "(なし)")}${attempt.matchedLabel ? `（${escapeHtml(attempt.matchedLabel)}で判定）` : ""}</div>
                 `}
                 <div class="exam-answer-card">
-                  <div class="answer-revealed-label">模範返答（${langInfo.label}）</div>
-                  <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
+                  <div class="answer-revealed-label">${answerTitle}</div>
+                  <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedTargetHtml}</div>
                   <div style="font-size:0.82rem; color:var(--sub); margin-bottom:6px;">🇯🇵 ${escapeHtml(resolved.jp)}</div>
-                  ${(paraInfo.text && !paraInfo.isSame) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
+                  ${(!isExtMode && paraInfo.text && !paraInfo.isSame) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
                   <button type="button" class="btn-sm" id="reflexAnswerSpeakBtn">🔊 お手本を聞く</button>
                   ${renderVoiceCompareBarHtml(item.id)}
                 </div>
+                ${connectorChallengeHtml}
                 <div class="exam-nav-actions">
                   <button type="button" class="btn-exam-retry" id="reflexRetryBtn">🔄 もう一度ノック</button>
                   <button type="button" class="btn-exam-next" id="reflexNextBtn">${nextLabel}</button>
@@ -10924,6 +11443,7 @@
         reflexQuestionCardEl.innerHTML = `
           <div class="exam-q-meta">
             <span class="badge-sm lang-badge">${langInfo.flag} ${langInfo.label}</span>
+            ${levelPill}
             ${tagBadge}
             <span class="badge-sm badge-prompt">⏱️ 制限 ${reflexState.limitSec}秒</span>
           </div>
@@ -10997,7 +11517,8 @@
         const ansSpeakBtn = document.getElementById("reflexAnswerSpeakBtn");
         if (ansSpeakBtn) {
           ansSpeakBtn.addEventListener("click", () => {
-            speakItem(item, "main", resolved.en);
+            if (isExtMode) speak(targetText, item.lang);
+            else speakItem(item, "main", resolved.en);
           });
         }
         const retryBtn = document.getElementById("reflexRetryBtn");
@@ -11011,6 +11532,35 @@
           nextBtn.addEventListener("click", advanceReflexQuestion);
         }
 
+        // 🎲 ランダム接続詞アドリブチャレンジボタン
+        const rerollConnBtn = document.getElementById("reflexRerollConnBtn");
+        if (rerollConnBtn) {
+          rerollConnBtn.addEventListener("click", () => {
+            clearReflexTimers();
+            reflexState.connector = pickRandomConnector(reflexState.connector ? reflexState.connector.phrase : "");
+            reflexState.adlibResult = null;
+            renderReflexView();
+          });
+        }
+        const adlibMicBtn = document.getElementById("reflexAdlibMicBtn");
+        if (adlibMicBtn) {
+          adlibMicBtn.addEventListener("click", runReflexAdlibCheck);
+        }
+        const showExtModelBtn = document.getElementById("reflexShowExtModelBtn");
+        if (showExtModelBtn) {
+          showExtModelBtn.addEventListener("click", () => {
+            clearReflexTimers();
+            reflexState.showExtendedModel = true;
+            renderReflexView();
+          });
+        }
+        const speakExtModelBtn = document.getElementById("reflexSpeakExtModelBtn");
+        if (speakExtModelBtn) {
+          speakExtModelBtn.addEventListener("click", () => {
+            if (resolved.extendedEn) speak(resolved.extendedEn, item.lang);
+          });
+        }
+
         const rVcBar = reflexQuestionCardEl.querySelector(".voice-compare-bar");
         if (rVcBar) {
           const recBtn = rVcBar.querySelector('[data-vc-act="record"]');
@@ -11018,7 +11568,7 @@
           const playBtn = rVcBar.querySelector('[data-vc-act="play"]');
           if (playBtn) playBtn.addEventListener("click", () => playMyVoice(item.id));
           const cmpBtn = rVcBar.querySelector('[data-vc-act="compare"]');
-          if (cmpBtn) cmpBtn.addEventListener("click", () => playCompareModelAndMine(item.id, resolved.en, item.lang, item, "main"));
+          if (cmpBtn) cmpBtn.addEventListener("click", () => playCompareModelAndMine(item.id, targetText, item.lang, item, isExtMode ? "ext" : "main"));
           const clrBtn = rVcBar.querySelector('[data-vc-act="clear"]');
           if (clrBtn) {
             clrBtn.addEventListener("click", () => {
@@ -11041,9 +11591,11 @@
         const times = results.map(r => r.reactionSec).filter(t => typeof t === "number");
         const avgTime = times.length > 0 ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) + "秒" : "--";
         const failedItems = results.filter(r => !r.passed).map(r => r.item);
+        const isExtMode = reflexState.level === "extended";
 
         const listHtml = results.map((r, i) => {
           const resResolved = resolveItemSlots(r.item);
+          const shownTarget = getReflexTargetText(resResolved);
           const speedTag = typeof r.reactionSec === "number" ? `⚡${r.reactionSec.toFixed(1)}s` : "時間切れ";
           const badge = r.verdictType === "fast"
             ? `<span class="badge-sm status-mastered">⚡ 神速 (${speedTag} / ${r.score}%)</span>`
@@ -11058,7 +11610,7 @@
               </div>
               ${resResolved.prompt ? `<div style="font-size:0.78rem; color:var(--amber-text); font-weight:700;">💬 ${escapeHtml(resResolved.prompt)}</div>` : ""}
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <span style="font-size:0.9rem; color:var(--en-color); font-weight:700;">${escapeHtml(resResolved.en)}</span>
+                <span style="font-size:0.9rem; color:var(--en-color); font-weight:700;">${escapeHtml(shownTarget)}</span>
                 <button type="button" class="btn-mini reflex-res-speak" data-idx="${i}">🔊</button>
               </div>
               <div style="font-size:0.78rem; color:var(--sub);">${escapeHtml(resResolved.jp)}</div>
@@ -11068,7 +11620,7 @@
 
         reflexResultCardEl.innerHTML = `
           <div class="exam-result-hero">
-            <div style="font-size:0.84rem; font-weight:700; color:var(--sub);">⚡ 3秒反射ノック完了！</div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--sub);">${isExtMode ? "🚀 ロング拡張" : "⚡ 3秒基本"} 反射ノック完了！</div>
             <div class="exam-result-big">${passedCount} / ${total} クリア</div>
             <div class="reflex-result-grid">
               <div class="reflex-stat-card">
@@ -11096,7 +11648,11 @@
         reflexResultCardEl.querySelectorAll(".reflex-res-speak").forEach(btn => {
           btn.addEventListener("click", () => {
             const r = results[Number(btn.dataset.idx)];
-            if (r) speakItem(r.item, "main", resolveItemSlots(r.item).en);
+            if (r) {
+              const resResolved = resolveItemSlots(r.item);
+              if (isExtMode) speak(getReflexTargetText(resResolved), r.item.lang);
+              else speakItem(r.item, "main", resResolved.en);
+            }
           });
         });
         const retryFailedBtn = document.getElementById("reflexRetryFailedBtn");
@@ -11138,6 +11694,7 @@
     });
     reflexTagSelectEl.addEventListener("change", updateReflexAvailableCount);
     reflexScopeSelectEl.addEventListener("change", updateReflexAvailableCount);
+    if (reflexLevelSelectEl) reflexLevelSelectEl.addEventListener("change", updateReflexAvailableCount);
     startReflexBtnEl.addEventListener("click", () => startReflexSession(null));
     startReflexHandsFreeBtnEl.addEventListener("click", () => {
       const queue = buildReflexQueue(null);
@@ -11145,10 +11702,13 @@
         alert("該当するフレーズがありません。");
         return;
       }
+      const isExt = reflexLevelSelectEl && reflexLevelSelectEl.value === "extended";
       const limitSec = Number(reflexLimitSelectEl.value) || 3;
       closeReflexMode();
-      autoPlayState.pauseSec = limitSec;
-      startSeamlessAutoPlay(queue, getActiveScopeDefaultLevel(queue), "⚡ 対話ノック", "reflex");
+      autoPlayState.pauseSec = isExt ? Math.max(limitSec, 5) : limitSec;
+      const levelArg = isExt ? "extended" : getActiveScopeDefaultLevel(queue);
+      const labelArg = isExt ? "🚀 ロング対話ノック" : "⚡ 対話ノック";
+      startSeamlessAutoPlay(queue, levelArg, labelArg, "reflex");
     });
 
     // 初期化（IndexedDBの端末音声メタを読み込んで反映）
