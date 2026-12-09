@@ -3841,7 +3841,7 @@
             <input type="checkbox" id="reflexAutoMasterOpt" checked /> ✅ クリアした問題を自動で「覚えた」にする
           </label>
           <label class="opt-check">
-            <input type="checkbox" id="reflexConnectorOpt" checked /> 🎲 採点後に「ランダム接続詞アドリブチャレンジ」を出す
+            <input type="checkbox" id="reflexConnectorOpt" checked /> 🎯 採点後に「場面別・接続詞アドリブチャレンジ」を出す
           </label>
           <label class="opt-check">
             <input type="checkbox" id="reflexAutoNextOpt" /> ⚡ クリア時は1.8秒後に自動で次の問題へ進む
@@ -10431,23 +10431,147 @@
        ⚡ 3秒反射ノックモード v2（Lv.1 基本 / Lv.2 ロング拡張 ＋ 🎲 接続詞アドリブ）
        ========================================================= */
     const CONNECTOR_BANK = [
-      { phrase: "That said,", regex: /\bthat\s+said\b/i, role: "柔らかい切り替え", tip: "断りや制約の直後に代替案・フォローを繋ぐ" },
-      { phrase: "In the meantime,", regex: /\bin\s+the\s+meantime\b/i, role: "待ち時間の提案", tip: "準備や確認を待つ間の過ごし方を添える" },
-      { phrase: "Just to give you a heads-up,", regex: /\b(?:just\s+to\s+give\s+you\s+a\s+)?heads[\s-]?up\b|\bjust\s+so\s+you\s+know\b/i, role: "事前の一言", tip: "料金・制限・注意点を角なく先に伝える" },
-      { phrase: "On the bright side,", regex: /\bon\s+the\s+bright\s+side\b|\bgood\s+news\s+is\b/i, role: "ポジティブ転換", tip: "不便や制約のあとに安心材料・メリットを足す" },
-      { phrase: "which means", regex: /\bwhich\s+means\b/i, role: "分かりやすく言い換え", tip: "ルールの意味やゲスト側のアクションを噛み砕く" },
-      { phrase: "so that", regex: /\bso\s+that\b|\bthat\s+way\b/i, role: "メリット補足", tip: "「そうすれば安心・快適」という目的を繋ぐ" },
-      { phrase: "On top of that,", regex: /\bon\s+top\s+of\s+that\b|\bplus\b/i, role: "追加の親切", tip: "もう1つ嬉しいサービスや設備情報を上乗せする" },
-      { phrase: "and just in case", regex: /\bjust\s+in\s+case\b/i, role: "万一のフォロー", tip: "「もし〜になったら」の安心策を添える" },
-      { phrase: "as long as", regex: /\bas\s+long\s+as\b/i, role: "条件付きOK", tip: "「〜であれば大丈夫ですよ」と前向きに条件を伝える" },
-      { phrase: "whenever", regex: /\bwhenever\b/i, role: "気軽な案内", tip: "「いつでも〜な時は」と余裕のある対応を添える" },
-      { phrase: "feel free to", regex: /\bfeel\s+free\s+to\b/i, role: "締めの親切", tip: "「遠慮なく〜してくださいね」で温かく締める" },
-      { phrase: "though", regex: /\bthough\b|\bhowever\b/i, role: "ソフトな逆接", tip: "文中で柔らかく条件や補足を挟む" }
+      { id: "that_said", phrase: "That said,", regex: /\bthat\s+said\b|\bhowever\b/i, role: "柔らかい切り替え", tip: "断りや制約の直後に代替案・フォローを繋ぐ" },
+      { id: "meantime", phrase: "In the meantime,", regex: /\bin\s+the\s+meantime\b|\bwhile\s+you\s+wait\b/i, role: "待ち時間の提案", tip: "準備や確認を待つ間の過ごし方を添える" },
+      { id: "heads_up", phrase: "Just to give you a heads-up,", regex: /\b(?:just\s+to\s+give\s+you\s+a\s+)?heads[\s-]?up\b|\bjust\s+so\s+you\s+know\b/i, role: "事前の一言", tip: "料金・制限・注意点を角なく先に伝える" },
+      { id: "bright_side", phrase: "On the bright side,", regex: /\bon\s+the\s+bright\s+side\b|\bgood\s+news\s+is\b|\bat\s+least\b/i, role: "ポジティブ転換", tip: "不便や残念な話のあとに安心材料・救いを足す" },
+      { id: "which_means", phrase: "which means", regex: /\bwhich\s+means\b/i, role: "分かりやすく言い換え", tip: "ルールの意味やゲスト側のアクションを噛み砕く" },
+      { id: "that_way", phrase: "That way,", regex: /\bthat\s+way\b|\bso\s+that\b/i, role: "メリット補足", tip: "「そうすれば安心・快適」という目的や利点を繋ぐ" },
+      { id: "on_top", phrase: "On top of that,", regex: /\bon\s+top\s+of\s+that\b|\bplus\b/i, role: "追加の親切", tip: "もう1つ嬉しいサービスや設備情報を上乗せする" },
+      { id: "just_in_case", phrase: "and just in case", regex: /\bjust\s+in\s+case\b|\bin\s+case\b/i, role: "万一のフォロー", tip: "「もし〜になったら」の安心策を添える" },
+      { id: "as_long_as", phrase: "as long as", regex: /\bas\s+long\s+as\b/i, role: "条件付きOK", tip: "「〜であれば大丈夫ですよ」と前向きに条件を伝える" },
+      { id: "whenever", phrase: "whenever", regex: /\bwhenever\b|\banytime\b/i, role: "気軽な案内", tip: "「いつでも〜な時は」と余裕のある対応を添える" },
+      { id: "feel_free", phrase: "feel free to", regex: /\bfeel\s+free\s+to\b|\bwelcome\s+to\b/i, role: "締めの親切", tip: "「遠慮なく〜してくださいね」で温かく締める" },
+      { id: "once", phrase: "Once ...", regex: /\bonce\b|\bas\s+soon\s+as\b/i, role: "次の流れを案内", tip: "「〜が済んだら／確認できたら」と次の見通しを示す" },
+      { id: "if_youd_like", phrase: "and if you'd like,", regex: /\bif\s+you(?:'d|\s+would)\s+like\b|\bif\s+you\s+prefer\b/i, role: "優しい追加提案", tip: "「よろしければ〜しましょうか」と一歩先の気遣いを足す" },
+      { id: "so_smooth", phrase: "so", regex: /\bso\b/i, role: "自然な締め・結論", tip: "「なので〜してくださいね／〜でよかったです」と滑らかに締める" }
     ];
 
-    function pickRandomConnector(excludePhrase = "") {
-      const pool = CONNECTOR_BANK.filter(c => c.phrase !== excludePhrase);
-      return pool[Math.floor(Math.random() * pool.length)] || CONNECTOR_BANK[0];
+    const CONNECTOR_BY_ID = Object.fromEntries(CONNECTOR_BANK.map(c => [c.id, c]));
+
+    const STRICT_EXT_CONNECTOR_RX = {
+      that_said: /\bthat\s+said\b|\bhowever\b/i,
+      meantime: /\bin\s+the\s+meantime\b|\bwhile\s+you\s+wait\b/i,
+      heads_up: /\bheads[\s-]?up\b|\bjust\s+so\s+you\s+know\b/i,
+      bright_side: /\bon\s+the\s+bright\s+side\b|\bat\s+least\b/i,
+      which_means: /\bwhich\s+means\b/i,
+      that_way: /\bthat\s+way\b|\bso\s+that\b/i,
+      on_top: /\bon\s+top\s+of\s+that\b|\bplus\b/i,
+      just_in_case: /\bjust\s+in\s+case\b|\bin\s+case\b/i,
+      as_long_as: /\bas\s+long\s+as\b/i,
+      whenever: /\bwhenever\b/i,
+      feel_free: /\bfeel\s+free\s+to\b/i,
+      once: /\bonce\s+(?:we|you|it|the|they)\b/i,
+      if_youd_like: /\bif\s+you(?:'d|\s+would)\s+like\b|\bif\s+you\s+prefer\b/i
+    };
+
+    function getSuitableConnectorsForItem(item) {
+      if (!item) return [CONNECTOR_BY_ID.feel_free, CONNECTOR_BY_ID.so_smooth];
+      const en = (item.en || "").trim();
+      const ext = (item.extendedEn || "").trim();
+      const prompt = (item.prompt || "").trim();
+      const enLow = en.toLowerCase();
+      const core = `${prompt} ${en}`.toLowerCase();
+
+      const alreadyInEn = (cid) => {
+        if (cid === "so_smooth") return false;
+        const rx = STRICT_EXT_CONNECTOR_RX[cid];
+        return !!(rx && rx.test(enLow));
+      };
+
+      const picked = [];
+      const add = (cid) => {
+        if (CONNECTOR_BY_ID[cid] && !picked.includes(cid) && !alreadyInEn(cid)) {
+          picked.push(cid);
+        }
+      };
+
+      // 1. カードに明示的な接続詞指定がある場合は最優先
+      if (Array.isArray(item.connectors) && item.connectors.length > 0) {
+        item.connectors.forEach(p => {
+          const hit = CONNECTOR_BANK.find(c => c.id === p || c.phrase.toLowerCase() === String(p).toLowerCase());
+          if (hit) add(hit.id);
+        });
+        if (picked.length > 0) return picked.map(cid => CONNECTOR_BY_ID[cid]);
+      }
+
+      // 2. ロング拡張お手本に実際に使われている接続詞を最優先抽出（100%場面適合）
+      if (ext) {
+        Object.entries(STRICT_EXT_CONNECTOR_RX).forEach(([cid, rx]) => {
+          if (rx.test(ext)) add(cid);
+        });
+      }
+
+      // 3. 場面・発話意図に合わせた精密マッチング
+      if (/\b(?:let\s+me\s+(?:check|look\s+into)|bear\s+with|shortly|10\s+minutes|until\s+your\s+room|copies|copied|arrange\s+a\s+taxi|while\s+you\s+wait|lost-and-found|check\s+our\s+stock|check\s+tomorrow's\s+availability|check\s+if\s+your\s+room|early\s+at\s+1\s+pm)\b/i.test(core)) {
+        add("meantime");
+        add("once");
+      }
+      if (/\b(?:i'm\s+afraid|cannot|can't|unable|only\s+(?:issue|store|registered|allowed)|prohibited|smoke-free|non-smoking|penalty|replacement\s+fee|late\s+check-out|accommodation\s+tax|mandatory|centrally|auto-lock|locks\s+up|third-party|didn't\s+go\s+through|declin|by\s+noon|two\s+days|doesn't\s+cover|supplies\s+are\s+limited|out\s+of\s+order|10\s+am\s+sharp|double\s+room|4\s+pm)\b/i.test(core)) {
+        add("that_said");
+        add("heads_up");
+        add("which_means");
+        if (/\b(?:afraid|cannot|can't|unable|penalty|fee|tax|prepaid|overnight|lost\s+key|out\s+of\s+order|don't\s+have)\b/i.test(core)) {
+          add("bright_side");
+        }
+      }
+      if (/\b(?:disturbance|loud|cold\s+water|dropped\s+out|disconnect|draining|won't\s+light|not\s+unlock|re-encode|fever|not\s+feeling\s+well|charged\s+twice|wi-fi|pulling\s+up\s+your\s+reservation)\b/i.test(core)) {
+        add("just_in_case");
+        add("once");
+        add("that_way");
+      }
+      if (/\b(?:likewise|wonderful\s+stay|great\s+shift)\b/i.test(core)) {
+        add("so_smooth");
+        add("feel_free");
+        add("just_in_case");
+      }
+      if (/\b(?:coming\s+right\s+up|say\s+no\s+more|hold\s+onto\s+my\s+umbrella|got\s+you\s+covered|consider\s+it\s+done|be\s+my\s+guest)\b/i.test(core)) {
+        add("so_smooth");
+        add("feel_free");
+        add("whenever");
+        add("if_youd_like");
+      }
+      if (/\b(?:no\s+worries|no\s+harm\s+done|don't\s+sweat|no\s+need\s+to\s+apologize|not\s+to\s+worry|happens\s+to\s+the\s+best|take\s+your\s+time|not\s+a\s+problem|coins)\b/i.test(core)) {
+        add("so_smooth");
+        add("feel_free");
+        add("whenever");
+      }
+      if (/\b(?:parcel|amazon|store\s+your\s+luggage|hold\s+onto\s+your\s+luggage|hold\s+your\s+bags|keep\s+our\s+suitcases|leave\s+our\s+bags|store\s+one\s+suitcase)\b/i.test(core)) {
+        add("as_long_as");
+        add("that_way");
+        add("heads_up");
+      }
+      if (/\b(?:map|subway\s+station|closest\s+exit|kansai\s+airport|convenience\s+store|supermarket|coin\s+laundry|parking|microwave|restaurant|okonomiyaki|takoyaki|ramen|dotonbori|nara|umeda|loaner\s+umbrella|travel\s+adapter|individual\s+ac|do\s+not\s+disturb|5\s+am|2\s+am|garlicky|dispose\s+of)\b/i.test(core)) {
+        add("on_top");
+        add("if_youd_like");
+        add("heads_up");
+        add("feel_free");
+      }
+      if (/\b(?:makes\s+total\s+sense|fair\s+enough|i\s+hear\s+you|tell\s+me\s+about|no\s+kidding|you\s+don't\s+say|go\s+figure|way\s+to\s+do\s+it|point\s+there|couldn't\s+agree|words\s+right\s+out|spot\s+on|right\s+there\s+with|say\s+that\s+again|all\s+for\s+it)\b/i.test(core)) {
+        add("so_smooth");
+        add("bright_side");
+        add("on_top");
+        add("that_said");
+      }
+      if (/\b(?:sure\s+thing|you\s+bet|my\s+pleasure|happy\s+to\s+help|anytime|good\s+hands|all\s+set|rest\s+assured|by\s+all\s+means|got\s+it|good\s+to\s+know|same\s+page)\b/i.test(core)) {
+        add("feel_free");
+        add("whenever");
+        add("just_in_case");
+        add("so_smooth");
+      }
+      if (/\b(?:taxi|fare|driver|sagawa|yamato|shipping|receipt|valuables|power\s+banks|translation\s+app)\b/i.test(core)) {
+        add("heads_up");
+        add("if_youd_like");
+        add("that_way");
+      }
+
+      if (picked.length < 2) {
+        ["feel_free", "so_smooth", "just_in_case", "heads_up"].forEach(cid => {
+          if (picked.length < 2) add(cid);
+        });
+      }
+
+      return picked.slice(0, 3).map(cid => CONNECTOR_BY_ID[cid]);
     }
 
     const reflexLangSelectEl = document.getElementById("reflexLangSelect");
@@ -10705,7 +10829,9 @@
         combo: 0,
         maxCombo: 0,
         showGuestText: !reflexHideSubOptEl.checked,
-        connector: pickRandomConnector(),
+        connectorList: [],
+        connectorIndex: 0,
+        connector: CONNECTOR_BANK[0],
         adlibListening: false,
         adlibResult: null,
         showExtendedModel: false,
@@ -10773,7 +10899,10 @@
       reflexState.adlibListening = false;
       reflexState.adlibResult = null;
       reflexState.showExtendedModel = false;
-      reflexState.connector = pickRandomConnector(reflexState.connector ? reflexState.connector.phrase : "");
+      const suitConns = getSuitableConnectorsForItem(resolved);
+      reflexState.connectorList = suitConns;
+      reflexState.connectorIndex = 0;
+      reflexState.connector = suitConns[0] || CONNECTOR_BANK[0];
       renderReflexView();
 
       const afterGuest = () => {
@@ -11321,8 +11450,8 @@
           connectorChallengeHtml = `
             <div class="connector-challenge-box">
               <div class="connector-challenge-head">
-                <span class="connector-challenge-title">🎲 もうひと言！接続詞アドリブチャレンジ</span>
-                <button type="button" class="btn-sm" id="reflexRerollConnBtn">🎲 別の接続詞</button>
+                <span class="connector-challenge-title">🎯 この場面に合う接続詞チャレンジ（${(reflexState.connectorIndex || 0) + 1} / ${(reflexState.connectorList && reflexState.connectorList.length) || 1}）</span>
+                ${(reflexState.connectorList && reflexState.connectorList.length > 1) ? `<button type="button" class="btn-sm" id="reflexRerollConnBtn">🔄 別の適合候補</button>` : ""}
               </div>
               <div class="connector-mission-row">
                 <span class="connector-chip">${escapeHtml(conn.phrase)}</span>
@@ -11537,7 +11666,12 @@
         if (rerollConnBtn) {
           rerollConnBtn.addEventListener("click", () => {
             clearReflexTimers();
-            reflexState.connector = pickRandomConnector(reflexState.connector ? reflexState.connector.phrase : "");
+            const list = (reflexState.connectorList && reflexState.connectorList.length > 0)
+              ? reflexState.connectorList
+              : getSuitableConnectorsForItem(resolved);
+            reflexState.connectorList = list;
+            reflexState.connectorIndex = ((reflexState.connectorIndex || 0) + 1) % list.length;
+            reflexState.connector = list[reflexState.connectorIndex] || CONNECTOR_BANK[0];
             reflexState.adlibResult = null;
             renderReflexView();
           });
