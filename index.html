@@ -2311,6 +2311,53 @@
       flex-shrink: 0;
     }
 
+    .badge-multi-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      margin-bottom: 6px;
+    }
+
+    .idiom-alt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .idiom-alt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.3;
+      transition: filter 0.14s ease, transform 0.12s ease;
+    }
+    .idiom-alt-pill:hover { filter: brightness(0.95); }
+    .idiom-alt-pill:active { transform: scale(0.96); }
+
+    .multi-ok-line {
+      font-size: 0.8rem;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
     .idiom-empty-note {
       font-size: 0.76rem;
       color: var(--sub);
@@ -4338,7 +4385,9 @@
       [`\\bfor\\s+the\\s+time\\s+being\\b`, "for the time being", "当面の間・差し当たり"],
       [`\\bin\\s+the\\s+meantime\\b`, "in the meantime", "その間に・差し当たり"],
       [`\\bon\\s+the\\s+spot\\b`, "on the spot", "その場で・即座に"],
-      [`\\baround\\s+the\\s+clock\\b`, "around the clock", "24時間体制で・昼夜を問わず"]
+      [`\\baround\\s+the\\s+clock\\b`, "around the clock", "24時間体制で・昼夜を問わず"],
+      [`\\b(?:i\\s+)?don['’‘]t\\s+blame\\s+you\\b`, "I don't blame you", "そりゃそうですよね・無理もないですよ"],
+      [`\\bi\\s+hear\\s+you\\b`, "I hear you", "お気持ちはよく分かります・受け止めました"]
     ];
 
     const COMPILED_EN_IDIOMS = RAW_EN_IDIOM_DEFS.map(([pat, base, meaning]) => ({
@@ -4780,10 +4829,74 @@
       };
     }
 
+    function sanitizeText(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD]/g, "")
+        .replace(/\u00A0/g, " ")
+        .trim();
+    }
+
+    function sanitizeIdioms(arr) {
+      if (!Array.isArray(arr)) return undefined;
+      return arr
+        .map(e => (e && typeof e.phrase === "string")
+          ? { phrase: sanitizeText(e.phrase), meaning: sanitizeText(e.meaning || "") }
+          : null
+        )
+        .filter(e => e && e.phrase);
+    }
+
     function buildCustomIdiomRegex(phrase) {
-      const escaped = phrase.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const withGap = escaped.replace(/\s*\\\.\\\.\\\.\s*/g, "(?:\\s+\\S+){1,3}\\s+");
+      const cleaned = sanitizeText(phrase);
+      const core = cleaned.replace(/[.!?。！？,，;；:：]+$/g, "").trim() || cleaned;
+      const escaped = core.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const withGap = escaped
+        .replace(/\s*\\\.\\\.\\\.\s*/g, "(?:\\s+\\S+){1,4}\\s+")
+        .replace(/['’‘`]/g, "['’‘`]")
+        .replace(/[-–—]/g, "[-–—]")
+        .replace(/\s+/g, "[\\s\\u00A0\\u200B-\\u200D\\uFEFF]+");
       return new RegExp(withGap, "gi");
+    }
+
+    function splitSlashAlternatives(str) {
+      const cleaned = sanitizeText(str || "");
+      if (!cleaned || !/[\/／|｜]/.test(cleaned)) return [];
+      const parts = cleaned
+        .split(/\s*[\/／|｜]\s*/)
+        .map(p => sanitizeText(p))
+        .filter(p => p && !p.includes("..."));
+      return parts.length >= 2 ? parts : [];
+    }
+
+    function getMultiOkAnswers(resolvedItem) {
+      if (!resolvedItem) return [];
+      const seen = new Set();
+      const out = [];
+      const add = (text, label) => {
+        const t = sanitizeText(text);
+        if (!t || t.includes("...")) return;
+        const key = t.toLowerCase().replace(/[.!?。！？]+$/g, "");
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        out.push({ text: t, label });
+      };
+
+      splitSlashAlternatives(resolvedItem.en).forEach(p => add(p, "別解OK"));
+
+      const para = getParaphraseDisplayInfo(resolvedItem);
+      if (para && para.text) {
+        splitSlashAlternatives(para.text).forEach(p => add(p, para.mode === "polite" ? "丁寧OK" : "言い換えOK"));
+      }
+
+      if (Array.isArray(resolvedItem.idioms)) {
+        resolvedItem.idioms.forEach(entry => {
+          if (!entry || !entry.phrase) return;
+          splitSlashAlternatives(entry.phrase).forEach(p => add(p, "候補OK"));
+        });
+      }
+
+      return out;
     }
 
     function analyzeItemIdioms(item) {
@@ -4794,25 +4907,31 @@
       if (hasCustom) {
         item.idioms.forEach(entry => {
           if (!entry || !entry.phrase) return;
-          const rx = buildCustomIdiomRegex(entry.phrase);
-          let m;
+          const alts = splitSlashAlternatives(entry.phrase);
+          const patterns = alts.length >= 2 ? alts : [entry.phrase];
           let foundRange = false;
-          while ((m = rx.exec(text)) !== null) {
-            foundRange = true;
-            candidates.push({
-              start: m.index,
-              end: m.index + m[0].length,
-              matchedText: m[0],
-              base: entry.phrase,
-              meaning: entry.meaning || ""
-            });
-          }
+          patterns.forEach(pat => {
+            const rx = buildCustomIdiomRegex(pat);
+            let m;
+            while ((m = rx.exec(text)) !== null) {
+              foundRange = true;
+              candidates.push({
+                start: m.index,
+                end: m.index + m[0].length,
+                matchedText: m[0],
+                base: entry.phrase,
+                alts: alts.length >= 2 ? alts : null,
+                meaning: entry.meaning || ""
+              });
+            }
+          });
           if (!foundRange) {
             candidates.push({
               start: -1,
               end: -1,
-              matchedText: entry.phrase,
+              matchedText: alts.length >= 2 ? alts[0] : entry.phrase,
               base: entry.phrase,
+              alts: alts.length >= 2 ? alts : null,
               meaning: entry.meaning || ""
             });
           }
@@ -4884,17 +5003,18 @@
     }
 
     function parseIdiomInputString(rawStr) {
-      if (!rawStr || !rawStr.trim()) return [];
-      return rawStr
+      const cleanedRaw = sanitizeText(rawStr || "");
+      if (!cleanedRaw) return [];
+      return cleanedRaw
         .split(/[,、;；\n]+/)
-        .map(part => part.trim())
+        .map(part => sanitizeText(part))
         .filter(Boolean)
         .map(part => {
           const m = part.split(/\s*[:：=→]\s*/);
           if (m.length >= 2) {
-            return { phrase: m[0].trim(), meaning: m.slice(1).join(" / ").trim() };
+            return { phrase: sanitizeText(m[0]), meaning: sanitizeText(m.slice(1).join(" / ")) };
           }
-          return { phrase: part, meaning: "" };
+          return { phrase: sanitizeText(part), meaning: "" };
         })
         .filter(x => x.phrase);
     }
@@ -5258,17 +5378,19 @@
         return parsed.map(i => ({
           ...i,
           id: i.id || crypto.randomUUID(),
+          jp: sanitizeText(i.jp || ""),
+          en: sanitizeText(i.en || ""),
           lang: LANG_MAP[i.lang] ? i.lang : "en-US",
-          tag: (i.tag || "").trim(),
+          tag: sanitizeText(i.tag || ""),
           bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
-          idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
-          simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined,
-          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
-          politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
-          politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined,
-          extendedEn: typeof i.extendedEn === "string" && i.extendedEn.trim() ? i.extendedEn.trim() : undefined,
-          prompt: typeof i.prompt === "string" && i.prompt.trim() ? i.prompt.trim() : undefined,
-          promptJp: typeof i.promptJp === "string" && i.promptJp.trim() ? i.promptJp.trim() : undefined,
+          idioms: sanitizeIdioms(i.idioms),
+          simpleEn: sanitizeText(i.simpleEn) || undefined,
+          kana: sanitizeText(i.kana) || undefined,
+          politeEn: sanitizeText(i.politeEn) || undefined,
+          politeKana: sanitizeText(i.politeKana) || undefined,
+          extendedEn: sanitizeText(i.extendedEn) || undefined,
+          prompt: sanitizeText(i.prompt) || undefined,
+          promptJp: sanitizeText(i.promptJp) || undefined,
           audioUrl: typeof i.audioUrl === "string" && i.audioUrl.trim() ? i.audioUrl.trim() : undefined,
           politeAudioUrl: typeof i.politeAudioUrl === "string" && i.politeAudioUrl.trim() ? i.politeAudioUrl.trim() : undefined,
           simpleAudioUrl: typeof i.simpleAudioUrl === "string" && i.simpleAudioUrl.trim() ? i.simpleAudioUrl.trim() : undefined,
@@ -6934,13 +7056,30 @@
         let bestEval = null;
         let bestHeard = "";
 
+        const targetCandidates = [];
+        const mainSplits = splitSlashAlternatives(resolvedItem.en);
+        if (mainSplits.length >= 2) {
+          mainSplits.forEach(t => targetCandidates.push({ text: t, label: `候補OK「${t}」` }));
+        } else {
+          targetCandidates.push({ text: resolvedItem.en, label: "" });
+        }
+        getMultiOkAnswers(resolvedItem).forEach(alt => {
+          if (!targetCandidates.some(c => c.text.toLowerCase() === alt.text.toLowerCase())) {
+            targetCandidates.push({ text: alt.text, label: `${alt.label}「${alt.text}」` });
+          }
+        });
+
+        let bestMatchedLabel = "";
         for (let i = 0; i < resultList.length; i++) {
           const transcript = resultList[i].transcript || "";
-          const ev = evaluatePronunciation(resolvedItem.en, transcript, item.lang);
-          if (!bestEval || ev.score > bestEval.score) {
-            bestEval = ev;
-            bestHeard = transcript;
-          }
+          targetCandidates.forEach(c => {
+            const ev = evaluatePronunciation(c.text, transcript, item.lang);
+            if (!bestEval || ev.score > bestEval.score) {
+              bestEval = ev;
+              bestHeard = transcript;
+              bestMatchedLabel = c.label;
+            }
+          });
         }
 
         if (bestEval) {
@@ -6948,7 +7087,8 @@
             score: bestEval.score,
             heard: bestHeard,
             tokensHtml: bestEval.tokensHtml,
-            level: bestEval.level
+            level: bestEval.level,
+            matchedLabel: bestMatchedLabel
           };
           item.reviewCount = (item.reviewCount || 0) + 1;
           item.lastReviewedAt = Date.now();
@@ -7158,7 +7298,7 @@
     }
 
     function cleanLine(str) {
-      return str
+      return sanitizeText(str)
         .replace(/^\s*(?:[\[\(（][xX✓✔\s]?[\]\)）]|☐|☑|✅|□|■|・|•|●|○|\*|-|–|—|\d+\s*[.)．、:])\s*/g, "")
         .replace(/^\s*(?:[\[\(（][xX✓✔\s]?[\]\)）]|☐|☑|✅|□|■|・|•|●|○|\*|-|–|—|\d+\s*[.)．、:])\s*/g, "")
         .trim();
@@ -7552,7 +7692,7 @@
             <span class="pron-score">${label} 一致率 ${res.score}%</span>
           </div>
           <div class="pron-diff ${langInfo.rtl ? "rtl" : ""}">${res.tokensHtml}</div>
-          <div class="pron-heard">認識結果: ${escapeHtml(res.heard || "(なし)")}</div>
+          <div class="pron-heard">認識結果: ${escapeHtml(res.heard || "(なし)")}${res.matchedLabel ? `（${escapeHtml(res.matchedLabel)}で判定）` : ""}</div>
         </div>
       `;
     }
@@ -7707,9 +7847,21 @@
       let chipsHtml = "";
       if (list.length > 0) {
         chipsHtml = `<div class="idiom-list">` + list.map(entry => {
+          const meaningHtml = entry.meaning ? `<span class="idiom-meaning">${escapeHtml(entry.meaning)}</span>` : "";
+          if (Array.isArray(entry.alts) && entry.alts.length >= 2) {
+            const pillsHtml = entry.alts.map(alt =>
+              `<button type="button" class="idiom-alt-pill btn-idiom-speak" data-phrase="${escapeHtml(alt)}" title="発音を聞く">${escapeHtml(alt)} 🔊</button>`
+            ).join("");
+            return `
+              <div class="idiom-chip-row" style="flex-direction:column; align-items:stretch; gap:4px;">
+                <div><span class="badge-multi-ok">✅ どれでもOK（${entry.alts.length}パターン）</span></div>
+                <div class="idiom-alt-pills">${pillsHtml}</div>
+                ${meaningHtml}
+              </div>
+            `;
+          }
           const matchedDiffers = entry.matchedText && entry.matchedText.toLowerCase() !== entry.base.toLowerCase();
           const matchedNote = matchedDiffers ? `<span class="idiom-matched-note">(${escapeHtml(entry.matchedText)})</span>` : "";
-          const meaningHtml = entry.meaning ? `<span class="idiom-meaning">${escapeHtml(entry.meaning)}</span>` : "";
           const speakPhrase = entry.matchedText || entry.base.replace(/\s*\.\.\.\s*/g, " ");
           return `
             <div class="idiom-chip-row">
@@ -7739,6 +7891,7 @@
         editorHtml = `
           <div class="idiom-editor">
             <div class="idiom-edit-rows">${rowsHtml}</div>
+            <div style="font-size:0.72rem; color:var(--sub); margin-top:4px;">※「/」で区切って書くと、どれを話してもOK（複数正解）として判定されます</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
               <button type="button" class="btn-sm btn-idiom-add-row">＋ 行を追加</button>
               <button type="button" class="btn-sm btn-primary btn-idiom-save" style="color:#fff;">保存</button>
@@ -7753,7 +7906,7 @@
         <div class="idiom-pickup-box">
           <div class="idiom-pickup-header">
             <span class="idiom-pickup-title">💡 慣用表現</span>
-            <button type="button" class="btn-idiom-edit-inline">${isEditing ? "編集中" : "✏️ 編集"}</button>
+            <button type="button" class="btn-idiom-edit-inline">${isEditing ? "慣用編集中" : "✏️ 慣用編集"}</button>
           </div>
           ${chipsHtml}
           ${editorHtml}
@@ -8201,7 +8354,7 @@
                 <div class="panel-actions-main">
                   <button type="button" class="btn-judge btn-judge-again">✕ もう一度</button>
                   <button type="button" class="btn-judge btn-judge-ok">✓ 覚えた</button>
-                  <button type="button" class="btn-more-edit ${isEditDrawerOpen ? "active" : ""}" title="本文・タグ・イディオム・言語・削除">⋯ 編集</button>
+                  <button type="button" class="btn-more-edit ${isEditDrawerOpen ? "active" : ""}" title="本文・タグ・イディオム・言語・削除">⋯ カード編集</button>
                 </div>
                 ${editDrawerHtml}
               </div>
@@ -8301,7 +8454,7 @@
           const extSaveBtn = extBoxEl.querySelector(".btn-ext-save");
           if (extSaveBtn) {
             extSaveBtn.addEventListener("click", () => {
-              const val = extBoxEl.querySelector(".ext-in-text").value.trim();
+              const val = sanitizeText(extBoxEl.querySelector(".ext-in-text").value);
               if (val) item.extendedEn = val;
               else delete item.extendedEn;
               editingExtendedIds.delete(item.id);
@@ -8356,10 +8509,10 @@
           const paraSaveBtn = paraBoxEl.querySelector(".btn-para-save");
           if (paraSaveBtn) {
             paraSaveBtn.addEventListener("click", () => {
-              const val = paraBoxEl.querySelector(".para-in-text").value.trim();
+              const val = sanitizeText(paraBoxEl.querySelector(".para-in-text").value);
               if (item.lang !== "en-US") {
                 const kanaInputEl = paraBoxEl.querySelector(".para-in-kana");
-                const kanaVal = kanaInputEl ? kanaInputEl.value.trim() : "";
+                const kanaVal = kanaInputEl ? sanitizeText(kanaInputEl.value) : "";
                 if (val) {
                   item.politeEn = val;
                 } else {
@@ -8566,8 +8719,8 @@
             const rows = Array.from(editorEl.querySelectorAll(".idiom-edit-row"));
             const updated = rows
               .map(r => ({
-                phrase: r.querySelector(".idiom-in-phrase").value.trim(),
-                meaning: r.querySelector(".idiom-in-meaning").value.trim()
+                phrase: sanitizeText(r.querySelector(".idiom-in-phrase").value),
+                meaning: sanitizeText(r.querySelector(".idiom-in-meaning").value)
               }))
               .filter(x => x.phrase);
             item.idioms = updated;
@@ -8716,22 +8869,22 @@
           if (inlineEditorEl) {
             inlineEditorEl.addEventListener("click", (e) => e.stopPropagation());
             inlineEditorEl.querySelector(".btn-inline-text-save").addEventListener("click", () => {
-              const newJp = inlineEditorEl.querySelector(".inline-in-jp").value.trim();
-              const newEn = inlineEditorEl.querySelector(".inline-in-en").value.trim();
+              const newJp = sanitizeText(inlineEditorEl.querySelector(".inline-in-jp").value);
+              const newEn = sanitizeText(inlineEditorEl.querySelector(".inline-in-en").value);
               if (!newJp || !newEn) {
                 alert("日本語と外国語の両方を入力してください。");
                 return;
               }
               item.jp = newJp;
               item.en = newEn;
-              const newPrompt = inlineEditorEl.querySelector(".inline-in-prompt").value.trim();
-              const newPromptJp = inlineEditorEl.querySelector(".inline-in-prompt-jp").value.trim();
+              const newPrompt = sanitizeText(inlineEditorEl.querySelector(".inline-in-prompt").value);
+              const newPromptJp = sanitizeText(inlineEditorEl.querySelector(".inline-in-prompt-jp").value);
               if (newPrompt) item.prompt = newPrompt;
               else delete item.prompt;
               if (newPromptJp) item.promptJp = newPromptJp;
               else delete item.promptJp;
               const extEl = inlineEditorEl.querySelector(".inline-in-extended");
-              const newExt = extEl ? extEl.value.trim() : "";
+              const newExt = extEl ? sanitizeText(extEl.value) : "";
               if (newExt) item.extendedEn = newExt;
               else delete item.extendedEn;
               rerollItemSlots(item.id);
@@ -9124,13 +9277,30 @@
         let bestHeard = "";
 
         const targetForCheck = getTargetForLevel(resolvedCurrent, examState.level);
+        const examCandidates = [];
+        const targetSplits = splitSlashAlternatives(targetForCheck.text);
+        if (targetSplits.length >= 2) {
+          targetSplits.forEach(t => examCandidates.push({ text: t, label: `候補OK「${t}」` }));
+        } else {
+          examCandidates.push({ text: targetForCheck.text, label: "" });
+        }
+        getMultiOkAnswers(resolvedCurrent).forEach(alt => {
+          if (!examCandidates.some(c => c.text.toLowerCase() === alt.text.toLowerCase())) {
+            examCandidates.push({ text: alt.text, label: `${alt.label}「${alt.text}」` });
+          }
+        });
+
+        let bestMatchedLabel = "";
         for (let i = 0; i < resultList.length; i++) {
           const transcript = resultList[i].transcript || "";
-          const ev = evaluatePronunciation(targetForCheck.text, transcript, currentItem.lang);
-          if (!bestEval || ev.score > bestEval.score) {
-            bestEval = ev;
-            bestHeard = transcript;
-          }
+          examCandidates.forEach(c => {
+            const ev = evaluatePronunciation(c.text, transcript, currentItem.lang);
+            if (!bestEval || ev.score > bestEval.score) {
+              bestEval = ev;
+              bestHeard = transcript;
+              bestMatchedLabel = c.label;
+            }
+          });
         }
 
         if (bestEval) {
@@ -9140,6 +9310,7 @@
             score: bestEval.score,
             heard: bestHeard,
             tokensHtml: bestEval.tokensHtml,
+            matchedLabel: bestMatchedLabel,
             skipped: false
           };
 
@@ -9362,6 +9533,10 @@
             <button type="button" class="dock-btn-mic ${isExamListening ? "listening" : ""}" id="examSpeakBtn">${micBtnText}</button>
           `;
         } else {
+          const examMultiOk = getMultiOkAnswers(resolved);
+          const examMultiOkHtml = examMultiOk.length >= 2
+            ? `<div class="multi-ok-line">✅ どれでもOK: ${escapeHtml(examMultiOk.map(a => a.text).join(" / "))}</div>`
+            : "";
           const highlightedEnHtml = targetForExam.isOriginalEn
             ? renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, highlightIdiomsOptEl.checked)
             : escapeHtml(targetForExam.text);
@@ -9378,6 +9553,7 @@
                   <div class="answer-revealed-label">正解の${langInfo.label}</div>
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
                   ${(showKanaOptEl.checked && targetForExam.kana) ? `<div class="kana-guide-line" style="margin-bottom:8px;"><span class="kana-guide-icon">🗣️</span>${escapeHtml(targetForExam.kana)}</div>` : ""}
+                  ${examMultiOkHtml}
                   <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
                   ${renderVoiceCompareBarHtml(item.id)}
                   ${(paraInfo.mode === "polite" && targetForExam.level === "simple" && paraInfo.text) ? `
@@ -9412,7 +9588,7 @@
             } else if (!attempt.skipped) {
               detailHtml = `
                 <div class="pron-diff ${langInfo.rtl ? "rtl" : ""}">${attempt.tokensHtml}</div>
-                <div class="pron-heard">あなたの発音認識: ${escapeHtml(attempt.heard || "(なし)")}</div>
+                <div class="pron-heard">あなたの発音認識: ${escapeHtml(attempt.heard || "(なし)")}${attempt.matchedLabel ? `（${escapeHtml(attempt.matchedLabel)}で判定）` : ""}</div>
               `;
             }
 
@@ -9431,6 +9607,7 @@
                   <div class="answer-revealed-label">正解の${langInfo.label}</div>
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedEnHtml}</div>
                   ${(showKanaOptEl.checked && targetForExam.kana) ? `<div class="kana-guide-line" style="margin-bottom:8px;"><span class="kana-guide-icon">🗣️</span>${escapeHtml(targetForExam.kana)}</div>` : ""}
+                  ${examMultiOkHtml}
                   <button type="button" class="btn-sm" id="examAnswerSpeakBtn">🔊 お手本を聞く</button>
                   ${renderVoiceCompareBarHtml(item.id)}
                   ${(paraInfo.mode === "polite" && targetForExam.level === "simple" && paraInfo.text) ? `
@@ -10318,15 +10495,15 @@
 
     // 1件クイック追加実行
     document.getElementById("addSingleBtn").addEventListener("click", () => {
-      const jp = singleJpInput.value.trim();
-      const en = singleEnInput.value.trim();
-      const kana = singleKanaInput.value.trim();
-      const simpleEn = singleSimpleInput.value.trim();
-      const politeEn = singlePoliteInput.value.trim();
-      const politeKana = singlePoliteKanaInput.value.trim();
-      const extendedVal = singleExtendedInput ? singleExtendedInput.value.trim() : "";
-      const promptVal = singlePromptInput ? singlePromptInput.value.trim() : "";
-      const promptJpVal = singlePromptJpInput ? singlePromptJpInput.value.trim() : "";
+      const jp = sanitizeText(singleJpInput.value);
+      const en = sanitizeText(singleEnInput.value);
+      const kana = sanitizeText(singleKanaInput.value);
+      const simpleEn = sanitizeText(singleSimpleInput.value);
+      const politeEn = sanitizeText(singlePoliteInput.value);
+      const politeKana = sanitizeText(singlePoliteKanaInput.value);
+      const extendedVal = singleExtendedInput ? sanitizeText(singleExtendedInput.value) : "";
+      const promptVal = singlePromptInput ? sanitizeText(singlePromptInput.value) : "";
+      const promptJpVal = singlePromptJpInput ? sanitizeText(singlePromptJpInput.value) : "";
       const audioUrl = normalizeAudioPath(singleAudioInput.value);
       const altAudioUrl = normalizeAudioPath(singleAltAudioInput.value);
       const lang = bulkLangSelect.value;
@@ -10446,21 +10623,21 @@
             .filter(i => i && typeof i.jp === "string" && typeof i.en === "string")
             .map(i => ({
               id: i.id || crypto.randomUUID(),
-              jp: i.jp,
-              en: i.en,
+              jp: sanitizeText(i.jp),
+              en: sanitizeText(i.en),
               lang: LANG_MAP[i.lang] ? i.lang : "en-US",
-              tag: typeof i.tag === "string" ? i.tag.trim() : "",
+              tag: sanitizeText(i.tag || ""),
               status: i.status === "mastered" ? "mastered" : "review",
               revealed: false,
               bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
-              idioms: Array.isArray(i.idioms) ? i.idioms : undefined,
-              simpleEn: typeof i.simpleEn === "string" && i.simpleEn.trim() ? i.simpleEn.trim() : undefined,
-          kana: typeof i.kana === "string" && i.kana.trim() ? i.kana.trim() : undefined,
-          politeEn: typeof i.politeEn === "string" && i.politeEn.trim() ? i.politeEn.trim() : undefined,
-          politeKana: typeof i.politeKana === "string" && i.politeKana.trim() ? i.politeKana.trim() : undefined,
-          extendedEn: typeof i.extendedEn === "string" && i.extendedEn.trim() ? i.extendedEn.trim() : undefined,
-          prompt: typeof i.prompt === "string" && i.prompt.trim() ? i.prompt.trim() : undefined,
-          promptJp: typeof i.promptJp === "string" && i.promptJp.trim() ? i.promptJp.trim() : undefined,
+              idioms: sanitizeIdioms(i.idioms),
+              simpleEn: sanitizeText(i.simpleEn) || undefined,
+          kana: sanitizeText(i.kana) || undefined,
+          politeEn: sanitizeText(i.politeEn) || undefined,
+          politeKana: sanitizeText(i.politeKana) || undefined,
+          extendedEn: sanitizeText(i.extendedEn) || undefined,
+          prompt: sanitizeText(i.prompt) || undefined,
+          promptJp: sanitizeText(i.promptJp) || undefined,
           audioUrl: typeof i.audioUrl === "string" && i.audioUrl.trim() ? i.audioUrl.trim() : undefined,
           politeAudioUrl: typeof i.politeAudioUrl === "string" && i.politeAudioUrl.trim() ? i.politeAudioUrl.trim() : undefined,
           simpleAudioUrl: typeof i.simpleAudioUrl === "string" && i.simpleAudioUrl.trim() ? i.simpleAudioUrl.trim() : undefined,
@@ -11059,19 +11236,43 @@
         const ev = evaluatePronunciation(resolvedItem.extendedEn.trim(), transcript, resolvedItem.lang);
         return { ...ev, matchedLabel: "🚀 ロング拡張", matchedTarget: resolvedItem.extendedEn.trim() };
       }
-      const candidates = [{ label: "標準表現", text: resolvedItem.en }];
+      const candidates = [];
+      const addCand = (label, text) => {
+        const t = sanitizeText(text);
+        if (!t) return;
+        const key = t.toLowerCase().replace(/[.!?。！？]+$/g, "");
+        if (!key || candidates.some(c => c.key === key)) return;
+        candidates.push({ label, text: t, key });
+      };
+
+      const mainSplits = splitSlashAlternatives(resolvedItem.en);
+      if (mainSplits.length >= 2) {
+        mainSplits.forEach(t => addCand(`候補OK「${t}」`, t));
+      } else {
+        addCand("標準表現", resolvedItem.en);
+      }
+
       if (reflexAllowSimpleOptEl && reflexAllowSimpleOptEl.checked) {
         const para = getParaphraseDisplayInfo(resolvedItem);
-        if (para.text && para.text.trim() && para.text.trim().toLowerCase() !== resolvedItem.en.trim().toLowerCase()) {
-          candidates.push({
-            label: para.mode === "polite" ? "本格・丁寧表現" : "言い換え表現",
-            text: para.text.trim()
-          });
+        if (para.text && para.text.trim()) {
+          const paraSplits = splitSlashAlternatives(para.text);
+          if (paraSplits.length >= 2) {
+            paraSplits.forEach(t => addCand(`言い換えOK「${t}」`, t));
+          } else {
+            addCand(para.mode === "polite" ? "本格・丁寧表現" : "言い換え表現", para.text.trim());
+          }
         }
       }
+
+      // 💡 慣用表現や本文・言い換えの「/」区切り候補はすべて自動OK
+      getMultiOkAnswers(resolvedItem).forEach(alt => {
+        addCand(`${alt.label}「${alt.text}」`, alt.text);
+      });
+
       if (resolvedItem.extendedEn && resolvedItem.extendedEn.trim()) {
-        candidates.push({ label: "🚀 ロング拡張", text: resolvedItem.extendedEn.trim() });
+        addCand("🚀 ロング拡張", resolvedItem.extendedEn.trim());
       }
+
       let best = null;
       candidates.forEach(c => {
         const ev = evaluatePronunciation(c.text, transcript, resolvedItem.lang);
@@ -11707,6 +11908,13 @@
             <button type="button" class="dock-btn-sub" id="reflexSelfCheckBtn" style="flex:1.25;">👀 答えを見る</button>
           `;
         } else if (attempt) {
+          const reflexMultiOk = !isExtMode ? getMultiOkAnswers(resolved) : [];
+          const reflexMultiOkHtml = reflexMultiOk.length >= 2
+            ? `<div class="multi-ok-line">✅ どれでもOK: ${escapeHtml(reflexMultiOk.map(a => a.text).join(" / "))}</div>`
+            : "";
+          const paraAlreadyInMulti = !!(paraInfo.text && reflexMultiOk.some(a =>
+            a.text.toLowerCase().replace(/[.!?]+$/g, "") === paraInfo.text.trim().toLowerCase().replace(/[.!?]+$/g, "")
+          ));
           const highlightedTargetHtml = isExtMode
             ? escapeHtml(targetText)
             : renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, highlightIdiomsOptEl.checked);
@@ -11725,7 +11933,8 @@
                   <div class="answer-revealed-label">${answerTitle}</div>
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedTargetHtml}</div>
                   <div style="font-size:0.82rem; color:var(--sub); margin-bottom:8px;">🇯🇵 ${escapeHtml(resolved.jp)}</div>
-                  ${(!isExtMode && paraInfo.text && !paraInfo.isSame) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
+                  ${reflexMultiOkHtml}
+                  ${(!isExtMode && paraInfo.text && !paraInfo.isSame && !paraAlreadyInMulti) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
                   <button type="button" class="btn-sm" id="reflexAnswerSpeakBtn">🔊 お手本を聞く</button>
                   ${renderVoiceCompareBarHtml(item.id)}
                 </div>
@@ -11767,7 +11976,8 @@
                   <div class="answer-revealed-label">${answerTitle}</div>
                   <div class="exam-answer-en ${langInfo.rtl ? "rtl" : ""}">${highlightedTargetHtml}</div>
                   <div style="font-size:0.82rem; color:var(--sub); margin-bottom:6px;">🇯🇵 ${escapeHtml(resolved.jp)}</div>
-                  ${(!isExtMode && paraInfo.text && !paraInfo.isSame) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
+                  ${reflexMultiOkHtml}
+                  ${(!isExtMode && paraInfo.text && !paraInfo.isSame && !paraAlreadyInMulti) ? `<div style="font-size:0.8rem; color:var(--teal); font-weight:700; margin-bottom:8px;">🔄 言い換えOK: ${escapeHtml(paraInfo.text)}</div>` : ""}
                   <button type="button" class="btn-sm" id="reflexAnswerSpeakBtn">🔊 お手本を聞く</button>
                   ${renderVoiceCompareBarHtml(item.id)}
                 </div>
