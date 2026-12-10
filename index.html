@@ -3487,6 +3487,40 @@
       background: var(--surface-elevated);
       border: 1px solid var(--purple-border);
     }
+    mark.conn-hl {
+      background: rgba(124, 58, 237, 0.13);
+      color: #5b21b6;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border-bottom: 2px solid #7c3aed;
+      font-weight: 800;
+    }
+    [data-theme="dark"] mark.conn-hl {
+      background: rgba(168, 85, 247, 0.24);
+      color: #e9d5ff;
+      border-bottom-color: #c084fc;
+    }
+    mark.conn-hl-active {
+      background: linear-gradient(135deg, #7c3aed, #ea580c);
+      color: #ffffff;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.34);
+    }
+    .conn-used-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(234, 88, 12, 0.2));
+      color: var(--purple);
+      border: 1px solid var(--purple-border);
+      margin-left: 5px;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
@@ -7729,7 +7763,7 @@
               <button type="button" class="btn-para-mini btn-ext-close" style="color:var(--purple); border-color:var(--purple-border);" title="閉じる">✕</button>
             </div>
           </div>
-          <div class="extended-text">${escapeHtml(item.extendedEn)}</div>
+          <div class="extended-text" style="line-height:1.68;">${renderHighlightedConnectorsHtml(item.extendedEn, null)}</div>
         </div>
       `;
     }
@@ -10814,6 +10848,90 @@
 
     const CONNECTOR_BY_ID = Object.fromEntries(CONNECTOR_BANK.map(c => [c.id, c]));
 
+    const CONNECTOR_HL_DEFS = [
+      { id: "heads_up", regex: /\b(?:just\s+to\s+give\s+you\s+a\s+heads[\s-]?up|give\s+you\s+a\s+heads[\s-]?up|just\s+so\s+you\s+know)\b/gi },
+      { id: "bright_side", regex: /\b(?:on\s+the\s+bright\s+side|the\s+good\s+news\s+is|at\s+least)\b/gi },
+      { id: "meantime", regex: /\b(?:in\s+the\s+meantime|while\s+you\s+wait)\b/gi },
+      { id: "on_top", regex: /\b(?:on\s+top\s+of\s+that|plus)\b/gi },
+      { id: "just_in_case", regex: /\b(?:and\s+just\s+in\s+case|just\s+in\s+case|in\s+case)\b/gi },
+      { id: "that_said", regex: /\b(?:that\s+said|however)\b/gi },
+      { id: "which_means", regex: /\bwhich\s+means\b/gi },
+      { id: "that_way", regex: /\b(?:that\s+way|so\s+that)\b/gi },
+      { id: "as_long_as", regex: /\bas\s+long\s+as\b/gi },
+      { id: "if_youd_like", regex: /\b(?:and\s+if\s+you(?:'d|\s+would)\s+like|if\s+you(?:'d|\s+would)\s+like|if\s+you\s+prefer)\b/gi },
+      { id: "feel_free", regex: /\bfeel\s+free\s+to\b/gi },
+      { id: "whenever", regex: /\bwhenever\b/gi },
+      { id: "once", regex: /\bonce\b(?=\s+(?:we|you|it|the|they|your|everything)\b)/gi },
+      { id: "though", regex: /\bthough\b/gi },
+      { id: "so_smooth", regex: /\bso\b/gi, isSo: true }
+    ];
+
+    const SO_ADVERB_FOLLOW_RX = /^\s+(?:sorry|glad|much|many|easy|close|humid|silly|thoughtful|fast|long|far|good|nice|warm|cold|hot|slow|loud|great|true|cute|bad|well|excited|happy|tired|busy)\b/i;
+    const SO_CLAUSE_FOLLOW_RX = /^\s+(?:you(?:'ll|'re|'d|'ve|\s+can|\s+don't|\s+won't|\s+get|\s+have)?|we(?:'ll|'re|'d|\s+can)?|i(?:'ll|'m|'d|\s+can)?|it(?:'s|'ll|\s+is)?|they(?:'ll|'re)?|whoever|please|feel\s+free|just\s+(?:hand|let|make|drop|pop|leave)|definitely|enjoy|make\s+sure|let\s+me|don't)\b/i;
+
+    function findConnectorRanges(text, activeConn = null) {
+      if (!text) return [];
+      const candidates = [];
+      CONNECTOR_HL_DEFS.forEach(def => {
+        def.regex.lastIndex = 0;
+        let m;
+        while ((m = def.regex.exec(text)) !== null) {
+          const start = m.index;
+          const end = start + m[0].length;
+          if (def.isSo) {
+            const after = text.slice(end);
+            if (SO_ADVERB_FOLLOW_RX.test(after)) continue;
+            const before = text.slice(Math.max(0, start - 3), start);
+            const afterPunct = start === 0 || /[,;—–-]\s*$/.test(before);
+            if (!afterPunct && !SO_CLAUSE_FOLLOW_RX.test(after)) continue;
+          }
+          const isActive = !!(activeConn && activeConn.id === def.id);
+          candidates.push({ start, end, id: def.id, isActive });
+        }
+      });
+
+      // アクティブなお題接続詞が他の表現（例: anytime / welcome to など）でマッチする場合も拾う
+      if (activeConn && activeConn.regex) {
+        const flags = activeConn.regex.flags.includes("g") ? activeConn.regex.flags : activeConn.regex.flags + "g";
+        const rx = new RegExp(activeConn.regex.source, flags);
+        let m;
+        while ((m = rx.exec(text)) !== null) {
+          const start = m.index;
+          const end = start + m[0].length;
+          if (activeConn.id === "so_smooth" && SO_ADVERB_FOLLOW_RX.test(text.slice(end))) continue;
+          candidates.push({ start, end, id: activeConn.id, isActive: true });
+        }
+      }
+
+      // アクティブ優先 → 長い一致優先 → 先頭優先
+      candidates.sort((a, b) => (b.isActive - a.isActive) || ((b.end - b.start) - (a.end - a.start)) || (a.start - b.start));
+      const accepted = [];
+      candidates.forEach(c => {
+        const overlaps = accepted.some(r => !(c.end <= r.start || c.start >= r.end));
+        if (!overlaps) accepted.push(c);
+      });
+      accepted.sort((a, b) => a.start - b.start);
+      return accepted;
+    }
+
+    function renderHighlightedConnectorsHtml(text, activeConn = null) {
+      if (!text) return "";
+      const ranges = findConnectorRanges(text, activeConn);
+      if (ranges.length === 0) return escapeHtml(text);
+      let html = "";
+      let cursor = 0;
+      ranges.forEach(r => {
+        if (r.start > cursor) html += escapeHtml(text.slice(cursor, r.start));
+        const cls = r.isActive ? "conn-hl-active" : "conn-hl";
+        const info = CONNECTOR_BY_ID[r.id];
+        const tip = info ? ` title="${escapeHtml(info.role + "：" + info.tip)}"` : "";
+        html += `<mark class="${cls}"${tip}>${escapeHtml(text.slice(r.start, r.end))}</mark>`;
+        cursor = r.end;
+      });
+      if (cursor < text.length) html += escapeHtml(text.slice(cursor));
+      return html;
+    }
+
     const STRICT_EXT_CONNECTOR_RX = {
       that_said: /\bthat\s+said\b|\bhowever\b/i,
       meantime: /\bin\s+the\s+meantime\b|\bwhile\s+you\s+wait\b/i,
@@ -11834,7 +11952,7 @@
               adResHtml = `
                 <div class="adlib-result-box ${adRes.usedConnector ? "ok" : ""}">
                   <div style="margin-bottom:4px;">${badge}</div>
-                  <div style="font-weight:700; color:var(--text);">🗣️「${escapeHtml(adRes.heard || "(なし)")}」</div>
+                  <div style="font-weight:700; color:var(--text); line-height:1.65;">🗣️「${adRes.heard ? renderHighlightedConnectorsHtml(adRes.heard, conn) : "(なし)"}」</div>
                 </div>
               `;
             }
@@ -11844,11 +11962,11 @@
             ? (reflexState.showExtendedModel
               ? `
                 <div class="reflex-ext-model-box">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-                    <span style="font-size:0.72rem; font-weight:800; color:var(--purple);">🚀 ロング拡張お手本（とっさのひと言＋接続詞）</span>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
+                    <span style="font-size:0.72rem; font-weight:800; color:var(--purple);">🚀 ロング拡張お手本（とっさのひと言＋接続詞）${findConnectorRanges(resolved.extendedEn, conn).some(r => r.isActive) ? `<span class="conn-used-badge">✨「${escapeHtml(conn.phrase)}」使用</span>` : ""}</span>
                     <button type="button" class="btn-sm" id="reflexSpeakExtModelBtn">🔊 聞く</button>
                   </div>
-                  <div style="font-size:0.88rem; font-weight:700; color:var(--text); line-height:1.52;">${escapeHtml(resolved.extendedEn)}</div>
+                  <div style="font-size:0.88rem; font-weight:700; color:var(--text); line-height:1.68;">${renderHighlightedConnectorsHtml(resolved.extendedEn, conn)}</div>
                 </div>
               `
               : `<button type="button" class="btn-sm" id="reflexShowExtModelBtn" style="align-self:flex-start; color:var(--purple); border-color:var(--purple-border);">🚀 この場面のロング拡張お手本を見る</button>`
@@ -11916,7 +12034,7 @@
             a.text.toLowerCase().replace(/[.!?]+$/g, "") === paraInfo.text.trim().toLowerCase().replace(/[.!?]+$/g, "")
           ));
           const highlightedTargetHtml = isExtMode
-            ? escapeHtml(targetText)
+            ? renderHighlightedConnectorsHtml(targetText, null)
             : renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, highlightIdiomsOptEl.checked);
           const nextLabel = idx + 1 < total ? "次へ ➔" : "🏆 結果を見る";
           const answerTitle = isExtMode ? "🚀 模範ロング拡張（とっさのひと言＋接続詞）" : `模範返答（${langInfo.label}）`;
