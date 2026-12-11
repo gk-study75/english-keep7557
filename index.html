@@ -1508,6 +1508,77 @@
       border-top: 1px dashed var(--teal-border);
     }
 
+    .practice-tag-bulk-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--teal-border);
+    }
+    .practice-tag-bulk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .practice-tag-bulk-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal-text);
+    }
+    .practice-tag-all-btn {
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal);
+      border-color: var(--teal-border);
+      background: var(--teal-light);
+    }
+    .practice-tag-all-btn.all-on {
+      background: var(--teal);
+      color: #fff;
+      border-color: transparent;
+    }
+    .practice-tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .practice-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      transition: all 0.14s ease;
+    }
+    .practice-tag-chip:hover { filter: brightness(0.95); }
+    .practice-tag-chip:active { transform: scale(0.96); }
+    .practice-tag-chip.partial {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+    .practice-tag-chip.full {
+      background: var(--teal);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.26);
+    }
+
     .item.selected-practice {
       background: var(--teal-light);
       border-color: var(--teal-border);
@@ -3795,6 +3866,13 @@
           <button type="button" class="btn-sm" id="selectReviewVisiblePracticeBtn">🔥 要復習のみ</button>
           <button type="button" class="btn-sm" id="clearSelectedPracticeBtn">⬜ 全解除</button>
         </div>
+        <div class="practice-tag-bulk-box" id="practiceTagBulkBox">
+          <div class="practice-tag-bulk-head">
+            <span class="practice-tag-bulk-label">🏷️ タグ一括選択（タップで全選択／解除）</span>
+            <button type="button" class="btn-sm practice-tag-all-btn" id="selectAllTagsPracticeBtn">☑️ 全タグ選択</button>
+          </div>
+          <div class="practice-tag-chips" id="practiceTagChips"></div>
+        </div>
         <div class="practice-level-row">
           <span class="practice-level-label">表現レベル:</span>
           <div class="practice-level-seg" role="group" aria-label="通し練習の表現レベル">
@@ -5266,6 +5344,9 @@
     const selectPracticeModeBtn = document.getElementById("selectPracticeModeBtn");
     const selectPracticeBannerEl = document.getElementById("selectPracticeBanner");
     const selectPracticeStatusTextEl = document.getElementById("selectPracticeStatusText");
+    const practiceTagBulkBoxEl = document.getElementById("practiceTagBulkBox");
+    const practiceTagChipsEl = document.getElementById("practiceTagChips");
+    const selectAllTagsPracticeBtnEl = document.getElementById("selectAllTagsPracticeBtn");
     const startSelectedPracticeBtnEl = document.getElementById("startSelectedPracticeBtn");
     const startAutoPlaySelectedBtnEl = document.getElementById("startAutoPlaySelectedBtn");
     const startHandsFreeSelectedBtnEl = document.getElementById("startHandsFreeSelectedBtn");
@@ -6411,9 +6492,13 @@
       return getOrderedItems().filter(matchesCurrentLang).filter(matchesCurrentTag);
     }
 
+    function getPracticePoolItems() {
+      return getOrderedItems().filter(matchesCurrentLang);
+    }
+
     function getSelectedPracticeQueue(randomize) {
-      const scoped = getScopedItemsInCurrentOrder();
-      let queue = scoped.filter(item => selectedPracticeIds.has(item.id));
+      const pool = getPracticePoolItems();
+      let queue = pool.filter(item => selectedPracticeIds.has(item.id));
       if (randomize) {
         queue = [...queue];
         for (let i = queue.length - 1; i > 0; i--) {
@@ -7301,15 +7386,82 @@
       executeSelectedDelBtnEl.textContent = `🗑️ 選択した${delCount}件を削除`;
       executeSelectedDelBtnEl.disabled = delCount === 0;
 
+      const practicePool = getPracticePoolItems();
+      const practicePoolIdSet = new Set(practicePool.map(i => i.id));
       const scopedIdSet = new Set(getScopedItemsInCurrentOrder().map(i => i.id));
-      const scopedPracCount = Array.from(selectedPracticeIds).filter(id => scopedIdSet.has(id)).length;
-      selectPracticeStatusTextEl.textContent = `通し練習するフレーズにチェックを入れてください（選択中：${scopedPracCount}件）`;
+      const selectedInPool = Array.from(selectedPracticeIds).filter(id => practicePoolIdSet.has(id));
+      const scopedPracCount = selectedInPool.length;
+      const hasOtherTagSelected = currentTag !== "ALL" && selectedInPool.some(id => !scopedIdSet.has(id));
+      const otherTagNote = hasOtherTagSelected ? "・他タグ含む" : "";
+      selectPracticeStatusTextEl.textContent = `通し練習するフレーズにチェックを入れてください（選択中：${scopedPracCount}件${otherTagNote}）`;
       startSelectedPracticeBtnEl.textContent = `🎤 通し練習スタート（${scopedPracCount}件）`;
       startSelectedPracticeBtnEl.disabled = scopedPracCount === 0;
       startAutoPlaySelectedBtnEl.disabled = scopedPracCount === 0;
       if (startHandsFreeSelectedBtnEl) startHandsFreeSelectedBtnEl.disabled = scopedPracCount === 0;
+      if (isSelectPracticeMode) {
+        renderPracticeTagChips(practicePool);
+      }
       updatePracticeLevelButtons();
       updateAutoPlayBanner();
+    }
+
+    function renderPracticeTagChips(poolItems) {
+      if (!practiceTagBulkBoxEl || !practiceTagChipsEl || !selectAllTagsPracticeBtnEl) return;
+      if (!poolItems || poolItems.length === 0) {
+        practiceTagBulkBoxEl.style.display = "none";
+        return;
+      }
+      practiceTagBulkBoxEl.style.display = "flex";
+
+      const allPoolSelected = poolItems.every(item => selectedPracticeIds.has(item.id));
+      selectAllTagsPracticeBtnEl.classList.toggle("all-on", allPoolSelected);
+      selectAllTagsPracticeBtnEl.textContent = allPoolSelected
+        ? `⬜ 全タグ解除 (${poolItems.length})`
+        : `☑️ 全タグ選択 (${poolItems.length})`;
+
+      const tagGroups = new Map();
+      let untaggedList = [];
+      poolItems.forEach(item => {
+        const t = (item.tag || "").trim();
+        if (t) {
+          if (!tagGroups.has(t)) tagGroups.set(t, []);
+          tagGroups.get(t).push(item);
+        } else {
+          untaggedList.push(item);
+        }
+      });
+
+      const entries = [];
+      tagGroups.forEach((arr, tagName) => {
+        entries.push({ key: tagName, label: `# ${tagName}`, items: arr });
+      });
+      if (untaggedList.length > 0) {
+        entries.push({ key: "__UNTAGGED__", label: "タグなし", items: untaggedList });
+      }
+
+      practiceTagChipsEl.innerHTML = "";
+      entries.forEach(entry => {
+        const total = entry.items.length;
+        const selCount = entry.items.filter(it => selectedPracticeIds.has(it.id)).length;
+        const isFull = selCount === total && total > 0;
+        const isPartial = selCount > 0 && selCount < total;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `practice-tag-chip${isFull ? " full" : isPartial ? " partial" : ""}`;
+        const prefix = isFull ? "✓ " : isPartial ? "◐ " : "";
+        const countLabel = isPartial ? `${selCount}/${total}` : `${total}`;
+        btn.textContent = `${prefix}${entry.label} (${countLabel})`;
+        btn.addEventListener("click", () => {
+          if (isFull) {
+            entry.items.forEach(it => selectedPracticeIds.delete(it.id));
+          } else {
+            entry.items.forEach(it => selectedPracticeIds.add(it.id));
+          }
+          render();
+        });
+        practiceTagChipsEl.appendChild(btn);
+      });
     }
 
     function getOrderedItems() {
@@ -8047,7 +8199,7 @@
           // 現在の並び順での通し番号を計算（現在の表示スコープ内）
           let orderBadgeHtml = "";
           if (isChecked) {
-            const orderedSelected = scoped.filter(i => selectedPracticeIds.has(i.id));
+            const orderedSelected = langScoped.filter(i => selectedPracticeIds.has(i.id));
             const orderNum = orderedSelected.findIndex(i => i.id === item.id) + 1;
             if (orderNum > 0) {
               orderBadgeHtml = `<span class="practice-order-pill">${orderNum}</span>`;
@@ -10227,10 +10379,10 @@
         practiceLevelManual = false;
         practiceLevelPref = getActiveScopeDefaultLevel(lastScopedItems);
 
-        // まだ現在スコープ内の選択が空で、通常画面でチェック（展開）済みのカードがあれば自動で引き継ぐ
-        const scopedIds = new Set(lastScopedItems.map(i => i.id));
-        const hasScopedSelected = Array.from(selectedPracticeIds).some(id => scopedIds.has(id));
-        if (!hasScopedSelected) {
+        // まだ現在言語内の選択が空で、通常画面でチェック（展開）済みのカードがあれば自動で引き継ぐ
+        const poolIds = new Set(getPracticePoolItems().map(i => i.id));
+        const hasPoolSelected = Array.from(selectedPracticeIds).some(id => poolIds.has(id));
+        if (!hasPoolSelected) {
           lastFilteredItems.forEach(item => {
             if (item.revealed) selectedPracticeIds.add(item.id);
           });
@@ -10261,6 +10413,18 @@
 
     document.getElementById("clearSelectedPracticeBtn").addEventListener("click", () => {
       selectedPracticeIds.clear();
+      render();
+    });
+
+    selectAllTagsPracticeBtnEl.addEventListener("click", () => {
+      const poolItems = getPracticePoolItems();
+      if (poolItems.length === 0) return;
+      const allSelected = poolItems.every(item => selectedPracticeIds.has(item.id));
+      if (allSelected) {
+        poolItems.forEach(item => selectedPracticeIds.delete(item.id));
+      } else {
+        poolItems.forEach(item => selectedPracticeIds.add(item.id));
+      }
       render();
     });
 
