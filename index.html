@@ -2072,6 +2072,15 @@
       font-weight: 700;
     }
 
+    .badge-card-num {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
     .status-review {
       background: var(--red-light);
       color: var(--red);
@@ -2816,6 +2825,83 @@
       border: 1px solid var(--red-border);
       background: var(--red-light);
       color: var(--red);
+    }
+    .dock-btn-step {
+      flex: 0 0 46px;
+      width: 46px;
+      padding: 10px 0;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .dock-btn-step:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .dock-btn-step:disabled {
+      opacity: 0.34;
+      cursor: default;
+      transform: none;
+    }
+
+    .exam-nav-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+    .exam-nav-btn {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .exam-nav-btn:hover:not(:disabled) {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+    .exam-nav-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    .exam-nav-btn:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+    .exam-jump-select {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .exam-jump-select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px var(--ring);
+    }
+    .badge-skipped {
+      background: var(--surface-soft);
+      color: var(--sub);
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
     }
 
     .exam-title-badge {
@@ -4042,6 +4128,11 @@
           </div>
           <div class="progress-bar-bg" style="margin-bottom:0;">
             <div class="progress-bar-fill" id="examProgressBar"></div>
+          </div>
+          <div class="exam-nav-strip" id="examNavStrip">
+            <button type="button" class="exam-nav-btn" id="examPrevQBtn">◀ 前へ</button>
+            <select class="exam-jump-select" id="examJumpSelect" aria-label="問題番号へ移動"></select>
+            <button type="button" class="exam-nav-btn" id="examSkipQBtn">スキップ ▶</button>
           </div>
         </div>
 
@@ -7487,6 +7578,24 @@
       return ordered;
     }
 
+    function buildTagNumberMap() {
+      const counters = new Map();
+      const numMap = new Map();
+      items.forEach(item => {
+        const key = `${item.lang}__${(item.tag || "").trim()}`;
+        const nextNum = (counters.get(key) || 0) + 1;
+        counters.set(key, nextNum);
+        numMap.set(item.id, nextNum);
+      });
+      return numMap;
+    }
+
+    function getItemTagNumber(item) {
+      if (!item) return null;
+      const numMap = buildTagNumberMap();
+      return numMap.get(item.id) || null;
+    }
+
     function cleanLine(str) {
       return sanitizeText(str)
         .replace(/^\s*(?:[\[\(（][xX✓✔\s]?[\]\)）]|☐|☑|✅|□|■|・|•|●|○|\*|-|–|—|\d+\s*[.)．、:])\s*/g, "")
@@ -8143,6 +8252,7 @@
       const enableIdiomHighlight = highlightIdiomsOptEl.checked;
       const isJpFront = defaultSide === "jp";
       const usedLangCount = new Set(items.map(i => i.lang)).size;
+      const tagNumMap = buildTagNumberMap();
       listEl.innerHTML = "";
 
       filtered.forEach((item, visibleIndex) => {
@@ -8151,6 +8261,9 @@
         const langInfo = getLangInfo(item.lang);
         const idiomInfo = analyzeItemIdioms(resolved);
         const highlightedEnHtml = renderHighlightedEnHtml(resolved.en, idiomInfo.ranges, enableIdiomHighlight);
+
+        const tagNum = tagNumMap.get(item.id);
+        const numBadge = tagNum ? `<span class="badge-sm badge-card-num">No.${tagNum}</span>` : "";
 
         const statusBadge = item.status === "mastered"
           ? `<span class="badge-sm status-mastered">覚えた</span>`
@@ -8224,7 +8337,7 @@
               <input type="checkbox" class="item-practice-checkbox" ${isChecked ? "checked" : ""} />
               <div class="item-content">
                 ${primaryLineHtml}
-                <div class="meta-badges" style="margin-top:5px;">${statusBadge}${langBadge}${fullTagBadge}${scoreBadge}</div>
+                <div class="meta-badges" style="margin-top:5px;">${numBadge}${statusBadge}${langBadge}${fullTagBadge}${scoreBadge}</div>
               </div>
               ${orderBadgeHtml}
             </div>
@@ -8266,7 +8379,7 @@
               <input type="checkbox" class="item-del-checkbox" ${isChecked ? "checked" : ""} />
               <div class="item-content">
                 ${primaryLineHtml}
-                <div class="meta-badges" style="margin-top:5px;">${langBadge}${statusBadge}${fullTagBadge}</div>
+                <div class="meta-badges" style="margin-top:5px;">${numBadge}${langBadge}${statusBadge}${fullTagBadge}</div>
               </div>
             </div>
           `;
@@ -8306,7 +8419,7 @@
               <div class="drag-handle" title="ドラッグして移動">≡</div>
               <div class="item-content">
                 ${primaryLineHtml}
-                <div class="meta-badges" style="margin-top:5px;">${langBadge}${statusBadge}${fullTagBadge}</div>
+                <div class="meta-badges" style="margin-top:5px;">${numBadge}${langBadge}${statusBadge}${fullTagBadge}</div>
               </div>
               <div class="sort-btns">
                 <button type="button" class="btn-sort btn-sort-up" title="1つ上へ" ${visibleIndex === 0 ? "disabled" : ""}>▲</button>
@@ -8522,7 +8635,7 @@
               ` : ""}
               ${frontTextHtml}
               <div class="meta-row">
-                <div class="meta-badges">${statusBadge}${overdueBadge}${weakBadge}${extBadge}${promptBadge}${audioBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
+                <div class="meta-badges">${numBadge}${statusBadge}${overdueBadge}${weakBadge}${extBadge}${promptBadge}${audioBadge}${langBadge}${tagBadge}${idiomBadge}${scoreBadge}</div>
                 <div class="quick-audio-btns">
                   ${resolved._hasSlots ? `<button type="button" class="btn-mini btn-mini-slot" title="変数スロットの条件をランダム変更">🎲</button>` : ""}
                   ${isJpFront && !item.revealed ? `<button type="button" class="btn-mini btn-mini-hint ${hintLevel > 0 ? "active" : ""}" title="虫食い・頭文字ヒントを段階表示">🧩</button>` : ""}
@@ -9161,6 +9274,9 @@
     const examProgressTextEl = document.getElementById("examProgressText");
     const examClearCountTextEl = document.getElementById("examClearCountText");
     const examProgressBarEl = document.getElementById("examProgressBar");
+    const examPrevQBtnEl = document.getElementById("examPrevQBtn");
+    const examJumpSelectEl = document.getElementById("examJumpSelect");
+    const examSkipQBtnEl = document.getElementById("examSkipQBtn");
     const examQuestionCardEl = document.getElementById("examQuestionCard");
     const examResultCardEl = document.getElementById("examResultCard");
     const examBottomDockEl = document.getElementById("examBottomDock");
@@ -9311,7 +9427,7 @@
         isRandomized: randomize,
         queue: runQueue,
         currentIndex: 0,
-        results: [],
+        results: new Array(runQueue.length).fill(null),
         currentAttempt: null,
         showIdiomHint: false,
         showParaHint: false,
@@ -9349,7 +9465,7 @@
         isRandomized: false,
         queue: [...dueQueue],
         currentIndex: 0,
-        results: [],
+        results: new Array(dueQueue.length).fill(null),
         currentAttempt: null,
         showIdiomHint: false,
         showParaHint: false,
@@ -9413,7 +9529,7 @@
         isRandomized: customQueue ? examState.isRandomized : examRandomOptEl.checked,
         queue: pool,
         currentIndex: 0,
-        results: [],
+        results: new Array(pool.length).fill(null),
         currentAttempt: null,
         showIdiomHint: false,
         showParaHint: false,
@@ -9567,6 +9683,59 @@
       }
     }
 
+    function commitCurrentExamAttemptIfGraded() {
+      const idx = examState.currentIndex;
+      const currentItem = examState.queue[idx];
+      const attempt = examState.currentAttempt;
+      if (!currentItem || !attempt || attempt.selfCheck) return;
+      examState.results[idx] = {
+        item: currentItem,
+        passed: !!attempt.passed,
+        score: typeof attempt.score === "number" ? attempt.score : 0,
+        heard: attempt.heard || "",
+        tokensHtml: attempt.tokensHtml || "",
+        error: attempt.error,
+        skipped: !!attempt.skipped
+      };
+    }
+
+    function navigateExamQuestion(targetIndex) {
+      if (!isExamMode || examState.phase !== "running") return;
+      if (targetIndex < 0) return;
+
+      clearSpeedCountdown();
+      stopRecognition();
+      stopCustomAudio();
+      stopCompareAudio();
+      stopVoiceRecording(true);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      commitCurrentExamAttemptIfGraded();
+
+      if (targetIndex >= examState.queue.length) {
+        examState.phase = "result";
+        examState.currentAttempt = null;
+        renderExamView();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+
+      examState.currentIndex = targetIndex;
+      examState.currentAttempt = null;
+      examState.showIdiomHint = false;
+      examState.showParaHint = false;
+      examState.showKanaHint = false;
+      examState.showClozeHint = false;
+      examState.showInitialsHint = false;
+      examState.speedPaused = false;
+      const nextItem = examState.queue[targetIndex];
+      if (nextItem && itemHasSlots(nextItem) && !Array.isArray(activeSlotSeeds[nextItem.id])) {
+        rerollItemSlots(nextItem.id);
+      }
+      renderExamView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
     function advanceExamQuestion() {
       clearSpeedCountdown();
       stopRecognition();
@@ -9575,7 +9744,8 @@
       stopVoiceRecording(true);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 
-      const currentItem = examState.queue[examState.currentIndex];
+      const idx = examState.currentIndex;
+      const currentItem = examState.queue[idx];
       const attempt = examState.currentAttempt || {
         passed: false,
         score: 0,
@@ -9584,18 +9754,18 @@
         skipped: true
       };
 
-      examState.results.push({
+      examState.results[idx] = {
         item: currentItem,
-        passed: attempt.passed,
-        score: attempt.score,
-        heard: attempt.heard,
-        tokensHtml: attempt.tokensHtml,
+        passed: !!attempt.passed,
+        score: typeof attempt.score === "number" ? attempt.score : 0,
+        heard: attempt.heard || "",
+        tokensHtml: attempt.tokensHtml || "",
         error: attempt.error,
         skipped: !!attempt.skipped
-      });
+      };
 
-      if (examState.currentIndex + 1 < examState.queue.length) {
-        examState.currentIndex++;
+      if (idx + 1 < examState.queue.length) {
+        examState.currentIndex = idx + 1;
         examState.currentAttempt = null;
         examState.showIdiomHint = false;
         examState.showParaHint = false;
@@ -9604,12 +9774,16 @@
         examState.showInitialsHint = false;
         examState.speedPaused = false;
         const nextItem = examState.queue[examState.currentIndex];
-        if (nextItem && itemHasSlots(nextItem)) rerollItemSlots(nextItem.id);
+        if (nextItem && itemHasSlots(nextItem) && !Array.isArray(activeSlotSeeds[nextItem.id])) {
+          rerollItemSlots(nextItem.id);
+        }
         renderExamView();
         window.scrollTo({ top: 0, behavior: "instant" });
       } else {
         examState.phase = "result";
+        examState.currentAttempt = null;
         renderExamView();
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
     }
 
@@ -9642,12 +9816,38 @@
         const targetForExam = getTargetForLevel(resolved, examState.level);
         const attempt = examState.currentAttempt;
 
-        const clearedSoFar = examState.results.filter(r => r.passed).length + (attempt && attempt.passed ? 1 : 0);
+        let clearedSoFar = 0;
+        for (let i = 0; i < total; i++) {
+          if (i === idx && attempt && !attempt.selfCheck) {
+            if (attempt.passed) clearedSoFar++;
+          } else if (examState.results[i] && examState.results[i].passed) {
+            clearedSoFar++;
+          }
+        }
         const progressPct = Math.round(((idx + (attempt ? 1 : 0)) / total) * 100);
 
         examProgressTextEl.textContent = `第 ${idx + 1} / ${total} 問`;
         examClearCountTextEl.textContent = `クリア: ${clearedSoFar}問（80%以上で合格）`;
         examProgressBarEl.style.width = `${progressPct}%`;
+
+        if (examPrevQBtnEl) {
+          examPrevQBtnEl.disabled = idx <= 0;
+        }
+        if (examSkipQBtnEl) {
+          examSkipQBtnEl.textContent = idx + 1 < total ? "スキップ ▶" : "結果へ ▶";
+        }
+        const examTagNumMap = buildTagNumberMap();
+        if (examJumpSelectEl) {
+          examJumpSelectEl.innerHTML = examState.queue.map((qItem, qIdx) => {
+            const res = examState.results[qIdx];
+            const mark = res ? (res.passed ? "✅ " : (res.skipped ? "⏭️ " : "❌ ")) : "";
+            const qTagNum = examTagNumMap.get(qItem.id);
+            const tagNumLabel = (qTagNum && qTagNum !== qIdx + 1) ? `[No.${qTagNum}] ` : "";
+            const preview = (qItem.jp || "").replace(/\s+/g, " ").slice(0, 16);
+            return `<option value="${qIdx}" ${qIdx === idx ? "selected" : ""}>Q${qIdx + 1}/${total} ${tagNumLabel}${mark}${escapeHtml(preview)}</option>`;
+          }).join("");
+        }
+        const savedPrevRec = examState.results[idx];
 
         const tagBadge = item.tag ? `<span class="badge-sm tag-badge"># ${escapeHtml(item.tag)}</span>` : "";
         const statusBadge = item.status === "mastered"
@@ -9718,9 +9918,10 @@
             ? `<button type="button" class="dock-btn-sub" id="examSelfCheckBtn">👀 答え</button>`
             : `<button type="button" class="dock-btn-sub" id="examGiveUpBtn">👀 パス</button>`;
           examDockHtml = `
-            <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
+            <button type="button" class="dock-btn-step" id="examDockPrevBtn" title="前の問題へ戻る" ${idx <= 0 ? "disabled" : ""}>◀</button>
             ${secondaryBtn}
             <button type="button" class="dock-btn-mic ${isExamListening ? "listening" : ""}" id="examSpeakBtn">${micBtnText}</button>
+            <button type="button" class="dock-btn-step" id="examDockSkipBtn" title="${idx + 1 < total ? "スキップして次の問題へ" : "結果画面へ"}">⏭</button>
           `;
         } else {
           const examMultiOk = getMultiOkAnswers(resolved);
@@ -9760,9 +9961,10 @@
               </div>
             `;
             examDockHtml = `
-              <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
+              <button type="button" class="dock-btn-step" id="examDockPrevBtn" title="前の問題へ戻る" ${idx <= 0 ? "disabled" : ""}>◀</button>
               <button type="button" class="dock-btn-ng" id="examSelfNgBtn">${nextSelfNgLabel}</button>
               <button type="button" class="dock-btn-ok" id="examSelfOkBtn">${nextSelfOkLabel}</button>
+              <button type="button" class="dock-btn-step" id="examDockSkipBtn" title="${idx + 1 < total ? "スキップして次の問題へ" : "結果画面へ"}">⏭</button>
             `;
           } else {
             const isPass = attempt.passed;
@@ -9814,18 +10016,27 @@
               </div>
             `;
             examDockHtml = `
-              <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
+              <button type="button" class="dock-btn-step" id="examDockPrevBtn" title="前の問題へ戻る" ${idx <= 0 ? "disabled" : ""}>◀</button>
               <button type="button" class="dock-btn-retry" id="examRetryBtn">🔄 もう一度</button>
               <button type="button" class="dock-btn-next" id="examNextBtn">${nextBtnLabel}</button>
             `;
           }
         }
 
+        const prevRecBadge = (!attempt && savedPrevRec && !savedPrevRec.skipped)
+          ? (savedPrevRec.passed
+            ? `<span class="badge-sm status-mastered">前回 ✅${savedPrevRec.score}%</span>`
+            : `<span class="badge-sm status-review">前回 ❌${savedPrevRec.score}%</span>`)
+          : "";
+        const examCurNum = examTagNumMap.get(item.id);
+        const examNumBadge = examCurNum ? `<span class="badge-sm badge-card-num">No.${examCurNum}</span>` : "";
         examQuestionCardEl.innerHTML = `
           <div class="exam-q-meta">
+            ${examNumBadge}
             <span class="badge-sm lang-badge">${langInfo.flag} ${langInfo.label}</span>
             ${tagBadge}
             ${statusBadge}
+            ${prevRecBadge}
             ${(item.lang === "en-US" || (paraInfo.mode === "polite" && paraInfo.text))
               ? `<button type="button" class="exam-level-pill ${targetForExam.level === "simple" ? "simple" : ""}" id="examToggleLevelBtn" title="タップで表現レベルを切替">${targetForExam.level === "polite" ? "✨ 丁寧・標準" : "🌱 易しい"}</button>`
               : ""}
@@ -9837,8 +10048,10 @@
           ${actionOrGradeHtml}
         `;
         setFixedBottomDock(examBottomDockEl, examViewEl, examDockHtml);
-        const examDockBackBtn = document.getElementById("examDockBackBtn");
-        if (examDockBackBtn) examDockBackBtn.addEventListener("click", returnToExamSetupOrClose);
+        const examDockPrevBtn = document.getElementById("examDockPrevBtn");
+        if (examDockPrevBtn) examDockPrevBtn.addEventListener("click", () => navigateExamQuestion(idx - 1));
+        const examDockSkipBtn = document.getElementById("examDockSkipBtn");
+        if (examDockSkipBtn) examDockSkipBtn.addEventListener("click", () => navigateExamQuestion(idx + 1));
 
         const clozeHintBtn = document.getElementById("examClozeHintBtn");
         if (clozeHintBtn) {
@@ -10054,20 +10267,36 @@
       }
 
       if (examState.phase === "result") {
-        const results = examState.results;
+        const results = examState.queue.map((qItem, i) => {
+          const rec = examState.results[i];
+          if (rec) return rec;
+          return {
+            item: qItem,
+            passed: false,
+            score: 0,
+            heard: "",
+            tokensHtml: "",
+            skipped: true
+          };
+        });
         const total = results.length;
-        const passedCount = results.filter(r => r.passed).length;
-        const passRate = total === 0 ? 0 : Math.round((passedCount / total) * 100);
-        const avgScore = total === 0 ? 0 : Math.round(results.reduce((sum, r) => sum + r.score, 0) / total);
-        const failedItems = results.filter(r => !r.passed).map(r => r.item);
+        const answered = results.filter(r => !r.skipped);
+        const skippedCount = total - answered.length;
+        const passedCount = answered.filter(r => r.passed).length;
+        const passRate = answered.length === 0 ? 0 : Math.round((passedCount / answered.length) * 100);
+        const avgScore = answered.length === 0 ? 0 : Math.round(answered.reduce((sum, r) => sum + r.score, 0) / answered.length);
+        const failedItems = answered.filter(r => !r.passed).map(r => r.item);
+        const skippedItems = results.filter(r => r.skipped).map(r => r.item);
 
         const reviewListHtml = results.map((r, i) => {
           const resResolved = resolveItemSlots(r.item);
           const langInfo = getLangInfo(r.item.lang);
           const resTarget = getTargetForLevel(resResolved, examState.level);
-          const badge = r.passed
-            ? `<span class="badge-sm status-mastered">✅ CLEAR (${r.score}%)</span>`
-            : `<span class="badge-sm status-review">❌ 不合格 (${r.score}%)</span>`;
+          const badge = r.skipped
+            ? `<span class="badge-sm badge-skipped">⏭️ スキップ</span>`
+            : r.passed
+              ? `<span class="badge-sm status-mastered">✅ CLEAR (${r.score}%)</span>`
+              : `<span class="badge-sm status-review">❌ 不合格 (${r.score}%)</span>`;
           return `
             <div class="exam-review-item">
               <div class="exam-review-top">
@@ -10084,18 +10313,24 @@
           `;
         }).join("");
 
+        const skipNote = skippedCount > 0 ? ` ・ スキップ ${skippedCount}問` : "";
+        const retryTargetItems = failedItems.length > 0 ? failedItems : skippedItems;
+        const retryBtnLabel = failedItems.length > 0
+          ? `🔥 失敗${failedItems.length}問`
+          : (skippedItems.length > 0 ? `⏭️ スキップ${skippedItems.length}問` : "");
+
         examResultCardEl.innerHTML = `
           <div class="exam-result-hero">
-            <div style="font-size:0.85rem; font-weight:700; color:var(--sub);">試験終了！</div>
-            <div class="exam-result-big">${passedCount} / ${total} 問クリア</div>
-            <div class="exam-result-sub">合格率 ${passRate}% ・ 平均一致率 ${avgScore}%</div>
+            <div style="font-size:0.85rem; font-weight:700; color:var(--sub);">${examState.mode === "practice" ? "通し練習終了！" : "試験終了！"}</div>
+            <div class="exam-result-big">${passedCount} / ${answered.length} 問クリア</div>
+            <div class="exam-result-sub">合格率 ${passRate}% ・ 平均一致率 ${avgScore}%${skipNote}</div>
           </div>
 
           <div>${reviewListHtml}</div>
         `;
         setFixedBottomDock(examBottomDockEl, examViewEl, `
           <button type="button" class="dock-btn-back" id="examDockBackBtn">← 戻る</button>
-          ${failedItems.length > 0 ? `<button type="button" class="dock-btn-retry" id="examRetryFailedBtn">🔥 失敗${failedItems.length}問</button>` : ""}
+          ${retryTargetItems.length > 0 ? `<button type="button" class="dock-btn-retry" id="examRetryFailedBtn">${retryBtnLabel}</button>` : ""}
           ${examState.mode === "practice"
             ? `<button type="button" class="dock-btn-next" id="examReplayPracticeBtn">🔁 もう一度(${examState.sourceQueue.length})</button>`
             : `<button type="button" class="dock-btn-next" id="examRestartSameBtn">🔁 条件設定へ</button>`}
@@ -10116,7 +10351,7 @@
         const retryFailedBtn = document.getElementById("examRetryFailedBtn");
         if (retryFailedBtn) {
           retryFailedBtn.addEventListener("click", () => {
-            startExamWithQueue(failedItems);
+            startExamWithQueue(retryTargetItems);
           });
         }
 
@@ -10148,6 +10383,12 @@
     // 試験モード開閉・設定イベント
     document.getElementById("openExamModeBtn").addEventListener("click", openExamMode);
     document.getElementById("closeExamModeBtn").addEventListener("click", closeExamMode);
+    examPrevQBtnEl.addEventListener("click", () => navigateExamQuestion(examState.currentIndex - 1));
+    examSkipQBtnEl.addEventListener("click", () => navigateExamQuestion(examState.currentIndex + 1));
+    examJumpSelectEl.addEventListener("change", () => {
+      const targetIdx = Number(examJumpSelectEl.value);
+      if (!Number.isNaN(targetIdx)) navigateExamQuestion(targetIdx);
+    });
 
     examLangSelectEl.addEventListener("change", () => {
       const selectedLang = examLangSelectEl.value;
@@ -12278,8 +12519,11 @@
           }
         }
 
+        const reflexCurNum = getItemTagNumber(item);
+        const reflexNumBadge = reflexCurNum ? `<span class="badge-sm badge-card-num">No.${reflexCurNum}</span>` : "";
         reflexQuestionCardEl.innerHTML = `
           <div class="exam-q-meta">
+            ${reflexNumBadge}
             <span class="badge-sm lang-badge">${langInfo.flag} ${langInfo.label}</span>
             ${levelPill}
             ${tagBadge}
