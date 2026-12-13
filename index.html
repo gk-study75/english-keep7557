@@ -12979,9 +12979,10 @@
       if (!isExamMode) render();
     });
   </script>
-  <!-- =========================================================
-     🔊 Azure AI Speech (F0) + IndexedDBキャッシュ + 🐢0.75x 追加モジュール
-     ※ </body> の直前にそのまま貼り付けてください
+<!-- =========================================================
+     🔊 Azure AI Speech (F0) + IndexedDBキャッシュ + 🐢0.75x
+        全10言語ボイス＆アクセント切替対応版
+     ※ </body> の直前に貼り付けてください（旧版は丸ごと上書き）
      ========================================================= -->
 <style>
   .tool-row.azure-4col {
@@ -13016,6 +13017,19 @@
     color: var(--green);
     border-color: var(--green-border);
   }
+  .azure-voice-box {
+    margin: 10px 0;
+    padding: 10px 11px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+  }
+  .azure-voice-box-head {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
   .azure-row-actions {
     display: flex;
     gap: 7px;
@@ -13031,44 +13045,141 @@
   const AZURE_DB_NAME = "keep_recall_azure_tts_cache_v1";
   const AZURE_STORE = "tts_blobs";
 
-  const AZURE_VOICE_MAP = {
-    "en-US": "en-US-JennyNeural",
-    "zh-CN": "zh-CN-XiaoxiaoNeural",
-    "ko-KR": "ko-KR-SunHiNeural",
-    "es-ES": "es-ES-ElviraNeural",
-    "fr-FR": "fr-FR-DeniseNeural",
-    "it-IT": "it-IT-ElsaNeural",
-    "ru-RU": "ru-RU-SvetlanaNeural",
-    "de-DE": "de-DE-KatjaNeural",
-    "pt-BR": "pt-BR-FranciscaNeural",
-    "ar-SA": "ar-SA-ZariyahNeural"
+  const AZURE_VOICE_CATALOG = {
+    "en-US": {
+      label: "🇺🇸 英語",
+      sample: "Welcome to our hotel. Please enjoy your stay with us.",
+      voices: [
+        { id: "en-US-JennyNeural", label: "🇺🇸 Jenny（アメリカ・女性・自然）" },
+        { id: "en-US-GuyNeural", label: "🇺🇸 Guy（アメリカ・男性）" },
+        { id: "en-US-AvaMultilingualNeural", label: "🇺🇸 Ava（アメリカ・女性・滑らか）" },
+        { id: "en-GB-SoniaNeural", label: "🇬🇧 Sonia（イギリス・女性）" },
+        { id: "en-GB-RyanNeural", label: "🇬🇧 Ryan（イギリス・男性）" },
+        { id: "en-AU-NatashaNeural", label: "🇦🇺 Natasha（オーストラリア・女性）" },
+        { id: "en-IN-NeerjaNeural", label: "🇮🇳 Neerja（インド・女性）" }
+      ]
+    },
+    "zh-CN": {
+      label: "🇨🇳 中国語",
+      sample: "欢迎光临，祝您入住愉快。",
+      voices: [
+        { id: "zh-CN-XiaoxiaoNeural", label: "🇨🇳 Xiaoxiao（普通話・女性・標準）" },
+        { id: "zh-CN-YunxiNeural", label: "🇨🇳 Yunxi（普通話・男性・自然）" },
+        { id: "zh-TW-HsiaoChenNeural", label: "🇹🇼 HsiaoChen（台湾華語・女性）" },
+        { id: "zh-TW-YunJheNeural", label: "🇹🇼 YunJhe（台湾華語・男性）" },
+        { id: "zh-HK-HiuMaanNeural", label: "🇭🇰 HiuMaan（広東語・女性）" },
+        { id: "zh-HK-WanLungNeural", label: "🇭🇰 WanLung（広東語・男性）" }
+      ]
+    },
+    "ko-KR": {
+      label: "🇰🇷 韓国語",
+      sample: "호텔에 오신 것을 환영합니다. 편안한 시간 보내세요.",
+      voices: [
+        { id: "ko-KR-SunHiNeural", label: "🇰🇷 SunHi（女性・標準）" },
+        { id: "ko-KR-InJoonNeural", label: "🇰🇷 InJoon（男性・標準）" },
+        { id: "ko-KR-YuJinNeural", label: "🇰🇷 YuJin（女性・やわらかい）" },
+        { id: "ko-KR-BongJinNeural", label: "🇰🇷 BongJin（男性・落ち着き）" }
+      ]
+    },
+    "es-ES": {
+      label: "🇪🇸 スペイン語",
+      sample: "Bienvenido a nuestro hotel. Que tenga una excelente estancia.",
+      voices: [
+        { id: "es-ES-ElviraNeural", label: "🇪🇸 Elvira（スペイン・女性）" },
+        { id: "es-ES-AlvaroNeural", label: "🇪🇸 Alvaro（スペイン・男性）" },
+        { id: "es-MX-DaliaNeural", label: "🇲🇽 Dalia（メキシコ・女性）" },
+        { id: "es-MX-JorgeNeural", label: "🇲🇽 Jorge（メキシコ・男性）" }
+      ]
+    },
+    "fr-FR": {
+      label: "🇫🇷 フランス語",
+      sample: "Bienvenue dans notre hôtel. Passez un excellent séjour.",
+      voices: [
+        { id: "fr-FR-DeniseNeural", label: "🇫🇷 Denise（フランス・女性）" },
+        { id: "fr-FR-HenriNeural", label: "🇫🇷 Henri（フランス・男性）" },
+        { id: "fr-CA-SylvieNeural", label: "🇨🇦 Sylvie（カナダ・女性）" },
+        { id: "fr-CA-JeanNeural", label: "🇨🇦 Jean（カナダ・男性）" }
+      ]
+    },
+    "it-IT": {
+      label: "🇮🇹 イタリア語",
+      sample: "Benvenuto nel nostro hotel. Le auguriamo un piacevole soggiorno.",
+      voices: [
+        { id: "it-IT-ElsaNeural", label: "🇮🇹 Elsa（女性・標準）" },
+        { id: "it-IT-DiegoNeural", label: "🇮🇹 Diego（男性・標準）" },
+        { id: "it-IT-IsabellaNeural", label: "🇮🇹 Isabella（女性・落ち着き）" }
+      ]
+    },
+    "ru-RU": {
+      label: "🇷🇺 ロシア語",
+      sample: "Добро пожаловать в наш отель. Приятного вам отдыха.",
+      voices: [
+        { id: "ru-RU-SvetlanaNeural", label: "🇷🇺 Svetlana（女性・標準）" },
+        { id: "ru-RU-DmitryNeural", label: "🇷🇺 Dmitry（男性・標準）" },
+        { id: "ru-RU-DariyaNeural", label: "🇷🇺 Dariya（女性・明るめ）" }
+      ]
+    },
+    "de-DE": {
+      label: "🇩🇪 ドイツ語",
+      sample: "Willkommen in unserem Hotel. Wir wünschen Ihnen einen angenehmen Aufenthalt.",
+      voices: [
+        { id: "de-DE-KatjaNeural", label: "🇩🇪 Katja（ドイツ・女性）" },
+        { id: "de-DE-ConradNeural", label: "🇩🇪 Conrad（ドイツ・男性）" },
+        { id: "de-AT-IngridNeural", label: "🇦🇹 Ingrid（オーストリア・女性）" }
+      ]
+    },
+    "pt-BR": {
+      label: "🇧🇷 ポルトガル語",
+      sample: "Bem-vindo ao nosso hotel. Tenha uma ótima estadia.",
+      voices: [
+        { id: "pt-BR-FranciscaNeural", label: "🇧🇷 Francisca（ブラジル・女性）" },
+        { id: "pt-BR-AntonioNeural", label: "🇧🇷 Antonio（ブラジル・男性）" },
+        { id: "pt-PT-RaquelNeural", label: "🇵🇹 Raquel（ポルトガル・女性）" }
+      ]
+    },
+    "ar-SA": {
+      label: "🇸🇦 アラビア語",
+      sample: "أهلاً بكم في فندقنا. نتمنى لكم إقامة سعيدة.",
+      voices: [
+        { id: "ar-SA-ZariyahNeural", label: "🇸🇦 Zariyah（サウジ・女性）" },
+        { id: "ar-SA-HamedNeural", label: "🇸🇦 Hamed（サウジ・男性）" },
+        { id: "ar-EG-SalmaNeural", label: "🇪🇬 Salma（エジプト・女性）" }
+      ]
+    }
   };
 
-  const AZURE_EN_VOICE_OPTIONS = [
-    { id: "en-US-JennyNeural", label: "🇺🇸 Jenny（アメリカ・女性・自然）" },
-    { id: "en-US-GuyNeural", label: "🇺🇸 Guy（アメリカ・男性）" },
-    { id: "en-US-AvaMultilingualNeural", label: "🇺🇸 Ava（アメリカ・滑らか）" },
-    { id: "en-GB-SoniaNeural", label: "🇬🇧 Sonia（イギリス・女性）" },
-    { id: "en-AU-NatashaNeural", label: "🇦🇺 Natasha（オーストラリア・女性）" }
-  ];
+  function getDefaultVoicesMap() {
+    const out = {};
+    Object.keys(AZURE_VOICE_CATALOG).forEach(code => {
+      out[code] = AZURE_VOICE_CATALOG[code].voices[0].id;
+    });
+    return out;
+  }
 
   const azureBlobUrlMem = new Map();
   let azureActiveAudio = null;
 
   function loadAzureCfg() {
+    const defaults = getDefaultVoicesMap();
     try {
       const raw = localStorage.getItem(AZURE_CFG_KEY);
-      if (!raw) return { enabled: true, key: "", region: "japaneast", nonEnglishOnly: false, enVoice: "en-US-JennyNeural" };
+      if (!raw) {
+        return { enabled: true, key: "", region: "japaneast", nonEnglishOnly: false, voices: defaults };
+      }
       const parsed = JSON.parse(raw);
+      const voices = { ...defaults, ...(parsed.voices && typeof parsed.voices === "object" ? parsed.voices : {}) };
+      if (typeof parsed.enVoice === "string" && parsed.enVoice && !(parsed.voices && parsed.voices["en-US"])) {
+        voices["en-US"] = parsed.enVoice;
+      }
       return {
         enabled: parsed.enabled !== false,
         key: typeof parsed.key === "string" ? parsed.key.trim() : "",
         region: typeof parsed.region === "string" && parsed.region.trim() ? parsed.region.trim() : "japaneast",
         nonEnglishOnly: !!parsed.nonEnglishOnly,
-        enVoice: typeof parsed.enVoice === "string" && parsed.enVoice ? parsed.enVoice : "en-US-JennyNeural"
+        voices
       };
     } catch {
-      return { enabled: true, key: "", region: "japaneast", nonEnglishOnly: false, enVoice: "en-US-JennyNeural" };
+      return { enabled: true, key: "", region: "japaneast", nonEnglishOnly: false, voices: defaults };
     }
   }
 
@@ -13082,12 +13193,19 @@
     if (!azureCfg.enabled || !azureCfg.key || !azureCfg.region) return false;
     if (!langCode || langCode === "ja-JP") return false;
     if (azureCfg.nonEnglishOnly && langCode === "en-US") return false;
-    return !!AZURE_VOICE_MAP[langCode];
+    return !!AZURE_VOICE_CATALOG[langCode];
   }
 
   function getAzureVoice(langCode) {
-    if (langCode === "en-US") return azureCfg.enVoice || AZURE_VOICE_MAP["en-US"];
-    return AZURE_VOICE_MAP[langCode] || "en-US-JennyNeural";
+    const cat = AZURE_VOICE_CATALOG[langCode];
+    if (!cat) return "en-US-JennyNeural";
+    return (azureCfg.voices && azureCfg.voices[langCode]) || cat.voices[0].id;
+  }
+
+  function getLocaleFromVoice(voiceName, fallbackLang) {
+    const parts = String(voiceName || "").split("-");
+    if (parts.length >= 2) return `${parts[0]}-${parts[1]}`;
+    return fallbackLang || "en-US";
   }
 
   function escapeXml(str) {
@@ -13196,16 +13314,20 @@
     refreshAzureCacheStats();
   }
 
-  async function fetchOrGetAzureUrl(text, langCode) {
+  async function fetchOrGetAzureUrl(text, langCode, overrideVoice = null) {
     const cleaned = (text || "").trim();
-    if (!cleaned || !isAzureActiveForLang(langCode)) return null;
-    const voice = getAzureVoice(langCode);
+    if (!cleaned) return null;
+    if (!overrideVoice && !isAzureActiveForLang(langCode)) return null;
+    if (!azureCfg.key || !azureCfg.region) return null;
+
+    const voice = overrideVoice || getAzureVoice(langCode);
+    const ssmlLang = getLocaleFromVoice(voice, langCode);
     const cacheKey = `${langCode}::${voice}::${cleaned}`;
 
     const cachedUrl = await getCachedAzureBlobUrl(cacheKey);
     if (cachedUrl) return cachedUrl;
 
-    const ssml = `<speak version="1.0" xml:lang="${escapeXml(langCode)}"><voice name="${escapeXml(voice)}">${escapeXml(cleaned)}</voice></speak>`;
+    const ssml = `<speak version="1.0" xml:lang="${escapeXml(ssmlLang)}"><voice name="${escapeXml(voice)}">${escapeXml(cleaned)}</voice></speak>`;
     const endpoint = `https://${encodeURIComponent(azureCfg.region)}.tts.speech.microsoft.com/cognitiveservices/v1`;
 
     const res = await fetch(endpoint, {
@@ -13239,7 +13361,6 @@
     }
   }
 
-  // 既存の停止処理をフックしてAzure音声も確実に止める
   if (typeof window.stopCustomAudio === "function") {
     const origStopCustomAudio = window.stopCustomAudio;
     window.stopCustomAudio = function() {
@@ -13248,7 +13369,6 @@
     };
   }
 
-  // 一括再生時にもAzureキャッシュ経由を通るようにフック
   if (typeof window.hasCustomAudioForSlot === "function") {
     const origHasCustom = window.hasCustomAudioForSlot;
     window.hasCustomAudioForSlot = function(item, slot) {
@@ -13282,14 +13402,12 @@
     });
   }
 
-  // 既存の playAudioOrTts を拡張（手動音声 ＞ Azureキャッシュ ＞ 標準TTS）
   let azurePlaySeq = 0;
   if (typeof window.playAudioOrTts === "function") {
     const origPlayAudioOrTts = window.playAudioOrTts;
     window.playAudioOrTts = async function(opts = {}) {
       const { item = null, slot = "main", text = "", lang = "en-US", rate = 0.95, onStart = null, onEnd = null } = opts;
 
-      // 手動設定の端末音声またはGitHubパスがある場合は既存ロジックに任せる
       const hasManualLocal = item && item.id && typeof localAudioMeta !== "undefined" && localAudioMeta.has(audioKey(item.id, slot));
       const hasManualUrl = item && typeof getAudioPathForSlot === "function" && getAudioPathForSlot(item, slot).length > 0;
       if (hasManualLocal || hasManualUrl || !isAzureActiveForLang(lang) || !text) {
@@ -13324,7 +13442,6 @@
     };
   }
 
-  // イディオム・相手セリフ・ロング拡張などの speak() もAzure対応に
   if (typeof window.speak === "function") {
     const origSpeak = window.speak;
     window.speak = function(text, langCode) {
@@ -13339,7 +13456,6 @@
     };
   }
 
-  // --- UIの自動注入（ツールバーに「🔊 Azure音声」ボタン＋設定パネルを追加） ---
   function mountAzureUi() {
     const toolRow = document.querySelector(".tool-row");
     const backupAreaEl = document.getElementById("backupArea");
@@ -13354,6 +13470,10 @@
     toggleBtn.textContent = "🔊 Azure音声";
     toolRow.appendChild(toggleBtn);
 
+    const langOptionsHtml = Object.keys(AZURE_VOICE_CATALOG)
+      .map(code => `<option value="${code}">${AZURE_VOICE_CATALOG[code].label}</option>`)
+      .join("");
+
     const panel = document.createElement("div");
     panel.className = "panel-area";
     panel.id = "azureArea";
@@ -13363,7 +13483,7 @@
         <span class="azure-status-pill" id="azureStatusPill">未設定（標準音声）</span>
       </div>
       <div class="hint" style="margin-top:0;">
-        初回再生時だけAzureからネイティブ音声を取得し、端末内（IndexedDB）に保存します。2回目以降は通信ゼロ・無料枠消費ゼロで即再生されます。
+        初回再生時だけAzureからネイティブ音声を取得し、端末内（IndexedDB）に保存します。声やアクセントを変えると自動で新しい音声が保存されます。
       </div>
       <div class="form-grid">
         <div class="field-group" style="margin-bottom:0;">
@@ -13375,12 +13495,24 @@
           <input type="text" id="azureRegionInput" class="text-input" placeholder="例：japaneast" />
         </div>
       </div>
-      <div class="field-group" style="margin-top:10px;">
-        <label for="azureEnVoiceSelect">🇺🇸 英語の音声</label>
-        <select id="azureEnVoiceSelect" class="select-input">
-          ${AZURE_EN_VOICE_OPTIONS.map(v => `<option value="${v.id}">${v.label}</option>`).join("")}
-        </select>
+
+      <div class="azure-voice-box">
+        <div class="azure-voice-box-head">🗣️ 言語ごとの声・アクセント設定（変更すると即反映）</div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="azureVoiceLangSelect">言語</label>
+            <select id="azureVoiceLangSelect" class="select-input">${langOptionsHtml}</select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="azureVoiceSelect">声・アクセント</label>
+            <select id="azureVoiceSelect" class="select-input"></select>
+          </div>
+        </div>
+        <div class="azure-row-actions">
+          <button type="button" class="btn" id="testAzureVoiceBtn">▶️ 選択中の声でテスト再生</button>
+        </div>
       </div>
+
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
         <label class="opt-check">
           <input type="checkbox" id="azureEnabledOpt" /> 🔊 Azure音声を有効にする
@@ -13390,11 +13522,10 @@
         </label>
       </div>
       <div class="azure-row-actions">
-        <button type="button" class="btn btn-primary" id="saveAzureCfgBtn">保存する</button>
-        <button type="button" class="btn" id="testAzureVoiceBtn">▶️ テスト再生</button>
+        <button type="button" class="btn btn-primary" id="saveAzureCfgBtn">キー・基本設定を保存</button>
       </div>
       <div class="local-audio-summary" style="margin-top:12px;">
-        <span id="azureCacheStatsText">💾 Azureキャッシュ: 0件（0 KB）</span>
+        <span id="azureCacheStatsText">💾 Azureキャッシュ: 0件</span>
         <button type="button" class="btn-sm btn-danger-outline" id="clearAzureCacheBtn" disabled>🗑️ キャッシュ全消去</button>
       </div>
     `;
@@ -13402,17 +13533,29 @@
 
     const keyInput = document.getElementById("azureKeyInput");
     const regionInput = document.getElementById("azureRegionInput");
-    const enVoiceSelect = document.getElementById("azureEnVoiceSelect");
+    const voiceLangSelect = document.getElementById("azureVoiceLangSelect");
+    const voiceSelect = document.getElementById("azureVoiceSelect");
     const enabledOpt = document.getElementById("azureEnabledOpt");
     const nonEnOnlyOpt = document.getElementById("azureNonEnOnlyOpt");
     const statusPill = document.getElementById("azureStatusPill");
 
+    function populateVoiceOptionsForLang(langCode) {
+      const cat = AZURE_VOICE_CATALOG[langCode] || AZURE_VOICE_CATALOG["en-US"];
+      voiceSelect.innerHTML = cat.voices
+        .map(v => `<option value="${v.id}">${v.label}</option>`)
+        .join("");
+      const savedVoice = getAzureVoice(langCode);
+      if ([...voiceSelect.options].some(o => o.value === savedVoice)) {
+        voiceSelect.value = savedVoice;
+      }
+    }
+
     function syncAzureForm() {
       keyInput.value = azureCfg.key;
       regionInput.value = azureCfg.region;
-      enVoiceSelect.value = azureCfg.enVoice;
       enabledOpt.checked = azureCfg.enabled;
       nonEnOnlyOpt.checked = azureCfg.nonEnglishOnly;
+      populateVoiceOptionsForLang(voiceLangSelect.value);
       const ready = azureCfg.enabled && !!azureCfg.key && !!azureCfg.region;
       statusPill.textContent = ready
         ? (azureCfg.nonEnglishOnly ? "✅ 有効（英語以外）" : "✅ 有効（全言語）")
@@ -13420,19 +13563,37 @@
       statusPill.classList.toggle("on", ready);
     }
 
+    // 画面で特定の言語を絞り込み中なら、その言語を初期選択する
+    if (typeof currentLang !== "undefined" && currentLang !== "ALL" && AZURE_VOICE_CATALOG[currentLang]) {
+      voiceLangSelect.value = currentLang;
+    }
+
     syncAzureForm();
     refreshAzureCacheStats();
+
+    voiceLangSelect.addEventListener("change", () => {
+      populateVoiceOptionsForLang(voiceLangSelect.value);
+    });
+
+    voiceSelect.addEventListener("change", () => {
+      const langCode = voiceLangSelect.value;
+      azureCfg.voices = { ...(azureCfg.voices || {}), [langCode]: voiceSelect.value };
+      saveAzureCfg(azureCfg);
+    });
 
     toggleBtn.addEventListener("click", () => {
       const willOpen = !panel.classList.contains("open");
       document.querySelectorAll(".panel-area").forEach(p => p.classList.remove("open"));
       if (willOpen) {
+        if (typeof currentLang !== "undefined" && currentLang !== "ALL" && AZURE_VOICE_CATALOG[currentLang]) {
+          voiceLangSelect.value = currentLang;
+          populateVoiceOptionsForLang(currentLang);
+        }
         panel.classList.add("open");
         refreshAzureCacheStats();
       }
     });
 
-    // 既存パネルボタン押下時はAzureパネルを閉じる
     ["toggleImportBtn", "toggleTagManageBtn", "toggleBackupBtn"].forEach(id => {
       const b = document.getElementById(id);
       if (b) b.addEventListener("click", () => panel.classList.remove("open"));
@@ -13440,11 +13601,12 @@
 
     document.getElementById("saveAzureCfgBtn").addEventListener("click", () => {
       azureCfg = {
+        ...azureCfg,
         enabled: enabledOpt.checked,
         key: keyInput.value.trim(),
         region: regionInput.value.trim() || "japaneast",
         nonEnglishOnly: nonEnOnlyOpt.checked,
-        enVoice: enVoiceSelect.value
+        voices: { ...(azureCfg.voices || {}), [voiceLangSelect.value]: voiceSelect.value }
       };
       saveAzureCfg(azureCfg);
       syncAzureForm();
@@ -13452,12 +13614,13 @@
     });
 
     document.getElementById("testAzureVoiceBtn").addEventListener("click", async () => {
+      const testLang = voiceLangSelect.value;
+      const testVoice = voiceSelect.value;
       azureCfg = {
-        enabled: true,
+        ...azureCfg,
         key: keyInput.value.trim(),
         region: regionInput.value.trim() || "japaneast",
-        nonEnglishOnly: false,
-        enVoice: enVoiceSelect.value
+        voices: { ...(azureCfg.voices || {}), [testLang]: testVoice }
       };
       if (!azureCfg.key) {
         alert("先に「キー 1」を入力してください。");
@@ -13466,20 +13629,8 @@
       saveAzureCfg(azureCfg);
       syncAzureForm();
       try {
-        const testLang = (typeof currentLang !== "undefined" && currentLang !== "ALL" && AZURE_VOICE_MAP[currentLang]) ? currentLang : "zh-CN";
-        const samples = {
-          "en-US": "Welcome to our hotel. Please enjoy your stay with us.",
-          "zh-CN": "欢迎光临，祝您入住愉快。",
-          "ko-KR": "호텔에 오신 것을 환영합니다. 편안한 시간 보내세요.",
-          "es-ES": "Bienvenido a nuestro hotel. Que tenga una excelente estancia.",
-          "fr-FR": "Bienvenue dans notre hôtel. Passez un excellent séjour.",
-          "it-IT": "Benvenuto nel nostro hotel. Le auguriamo un piacevole soggiorno.",
-          "ru-RU": "Добро пожаловать в наш отель. Приятного вам отдыха.",
-          "de-DE": "Willkommen in unserem Hotel. Wir wünschen Ihnen einen angenehmen Aufenthalt.",
-          "pt-BR": "Bem-vindo ao nosso hotel. Tenha uma ótima estadia.",
-          "ar-SA": "أهلاً بكم في فندقنا. نتمنى لكم إقامة سعيدة."
-        };
-        const url = await fetchOrGetAzureUrl(samples[testLang] || samples["zh-CN"], testLang);
+        const sampleText = (AZURE_VOICE_CATALOG[testLang] && AZURE_VOICE_CATALOG[testLang].sample) || "Hello.";
+        const url = await fetchOrGetAzureUrl(sampleText, testLang, testVoice);
         if (url) {
           azurePlaySeq++;
           const seq = azurePlaySeq;
@@ -13510,7 +13661,6 @@
     btnEl.disabled = count === 0;
   }
 
-  // --- 各カードに 🐢 0.75x スロー再生ボタンを自動追加 ---
   function injectSlowButtons() {
     const listRoot = document.getElementById("phraseList");
     if (!listRoot) return;
@@ -13564,6 +13714,8 @@
     initAzureAddon();
   }
 })();
+</script>
+
 </script>
 
 </body>
