@@ -12994,53 +12994,75 @@
       grid-template-columns: repeat(2, 1fr);
     }
   }
-  /* ボタン列のはみ出し防止 */
+  /* 1) 重複バッジ（きっかけ・拡張）を非表示にしてカード表面をスッキリ整理 */
+  .item .meta-badges .badge-prompt,
+  .item .meta-badges .badge-ext {
+    display: none !important;
+  }
+  .item .meta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+  .item .meta-badges {
+    gap: 4px;
+  }
+  /* ボタン列を左揃え＆1段にスッキリ収める */
   .quick-audio-btns {
     flex-wrap: wrap !important;
     flex-shrink: 1 !important;
+    width: 100%;
     max-width: 100%;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .quick-audio-btns .btn-mini-speak {
+    margin-left: auto;
   }
   .btn-mini {
-    padding: 4px 8px;
-    font-size: 0.72rem;
+    padding: 4px 7px;
+    font-size: 0.71rem;
     white-space: nowrap;
   }
-  /* プルダウン速度選択 */
-  .btn-mini-speed-select,
+  /* 3) 画面上部の共通プルダウン速度選択 */
+  .btn-global-speed-select,
   .btn-chunk-speed-select {
     font-family: inherit;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
-    background: var(--surface-soft);
+    background: var(--card);
     color: var(--text);
     cursor: pointer;
     line-height: 1.35;
     outline: none;
+    box-shadow: var(--shadow-sm);
   }
-  .btn-mini-speed-select {
-    padding: 3px 6px;
-    font-size: 0.72rem;
+  .btn-global-speed-select {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    flex-shrink: 0;
   }
   .btn-chunk-speed-select {
     padding: 2px 7px;
     font-size: 0.72rem;
+    background: var(--surface-soft);
+    box-shadow: none;
   }
-  .btn-mini-speed-select.spd-slow,
+  .btn-global-speed-select.spd-slow,
   .btn-chunk-speed-select.spd-slow {
     color: var(--teal);
     border-color: var(--teal-border);
     background: var(--teal-light);
   }
-  .btn-mini-speed-select.spd-crawl,
+  .btn-global-speed-select.spd-crawl,
   .btn-chunk-speed-select.spd-crawl {
     color: var(--purple);
     border-color: var(--purple-border);
     background: var(--purple-light);
   }
-  .btn-mini-speed-select.spd-fast,
+  .btn-global-speed-select.spd-fast,
   .btn-chunk-speed-select.spd-fast {
     color: var(--amber-text);
     border-color: var(--amber-border);
@@ -13273,7 +13295,7 @@
     currentSpeedVal = newVal;
     localStorage.setItem(SPEED_RATE_KEY, newVal);
     const opt = getCurrentSpeedOpt();
-    document.querySelectorAll(".btn-mini-speed-select, .btn-chunk-speed-select").forEach(sel => {
+    document.querySelectorAll(".btn-global-speed-select, .btn-chunk-speed-select").forEach(sel => {
       sel.value = newVal;
       applySpeedClass(sel, opt);
     });
@@ -14033,7 +14055,18 @@
   }
 
   // --- UIの自動注入（ツールバーに「🔊 Azure音声」ボタン＋設定パネルを追加） ---
+  function mountGlobalSpeedControl() {
+    const controlsBar = document.querySelector(".controls-compact");
+    const statusSeg = controlsBar && controlsBar.querySelector(".status-segment");
+    if (!controlsBar || !statusSeg || document.getElementById("globalSpeedSelect")) return;
+    const sel = createSpeedSelectEl("btn-global-speed-select");
+    sel.id = "globalSpeedSelect";
+    sel.title = "全カードの再生速度を選択";
+    controlsBar.insertBefore(sel, statusSeg.nextSibling);
+  }
+
   function mountAzureUi() {
+    mountGlobalSpeedControl();
     const toolRow = document.querySelector(".tool-row");
     const backupAreaEl = document.getElementById("backupArea");
     if (!toolRow || !backupAreaEl || document.getElementById("toggleAzureBtn")) return;
@@ -14272,9 +14305,7 @@
           quickBar.insertBefore(chunkBtn, speakBtn);
         }
 
-        if (!quickBar.querySelector(".btn-mini-speed-select")) {
-          quickBar.insertBefore(createSpeedSelectEl("btn-mini-speed-select"), speakBtn);
-        }
+
       }
 
       cardEl.querySelectorAll("mark.idiom-hl").forEach(markEl => {
