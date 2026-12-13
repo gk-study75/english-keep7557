@@ -12979,5 +12979,592 @@
       if (!isExamMode) render();
     });
   </script>
+  <!-- =========================================================
+     🔊 Azure AI Speech (F0) + IndexedDBキャッシュ + 🐢0.75x 追加モジュール
+     ※ </body> の直前にそのまま貼り付けてください
+     ========================================================= -->
+<style>
+  .tool-row.azure-4col {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 440px) {
+    .tool-row.azure-4col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .btn-mini-slow {
+    color: var(--teal);
+    border-color: var(--teal-border);
+    background: var(--teal-light);
+    font-weight: 800;
+  }
+  .btn-mini-slow:hover { filter: brightness(0.95); }
+  .azure-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: var(--surface-soft);
+    color: var(--sub);
+    border: 1px solid var(--border);
+  }
+  .azure-status-pill.on {
+    background: var(--green-light);
+    color: var(--green);
+    border-color: var(--green-border);
+  }
+  .azure-row-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 8px;
+  }
+</style>
+
+<script>
+(() => {
+  const AZURE_CFG_KEY = "keep_recall_azure_tts_cfg_v1";
+  const AZURE_DB_NAME = "keep_recall_azure_tts_cache_v1";
+  const AZURE_STORE = "tts_blobs";
+
+  const AZURE_VOICE_MAP = {
+    "en-US": "en-US-JennyNeural",
+    "zh-CN": "zh-CN-XiaoxiaoNeural",
+    "ko-KR": "ko-KR-SunHiNeural",
+    "es-ES": "es-ES-ElviraNeural",
+    "fr-FR": "fr-FR-DeniseNeural",
+    "it-IT": "it-IT-ElsaNeural",
+    "ru-RU": "ru-RU-SvetlanaNeural",
+    "de-DE": "de-DE-KatjaNeural",
+    "pt-BR": "pt-BR-FranciscaNeural",
+    "ar-SA": "ar-SA-ZariyahNeural"
+  };
+
+  const AZURE_EN_VOICE_OPTIONS = [
+    { id: "en-US-JennyNeural", label: "🇺🇸 Jenny（アメリカ・女性・自然）" },
+    { id: "en-US-GuyNeural", label: "🇺🇸 Guy（アメリカ・男性）" },
+    { id: "en-US-AvaMultilingualNeural", label: "🇺🇸 Ava（アメリカ・滑らか）" },
+    { id: "en-GB-SoniaNeural", label: "🇬🇧 Sonia（イギリス・女性）" },
+    { id: "en-AU-NatashaNeural", label: "🇦🇺 Natasha（オーストラリア・女性）" }
+  ];
+
+  const azureBlobUrlMem = new Map();
+  let azureActiveAudio = null;
+
+  function loadAzureCfg() {
+    try {
+      const raw = localStorage.getItem(AZURE_CFG_KEY);
+      if (!raw) return { enabled: true, key: "", region: "japaneast", nonEnglishOnly: false, enVoice: "en-US-JennyNeural" };
+      const parsed = JSON.parse(raw);
+      return {
+        enabled: parsed.enabled !== false,
+        key: typeof parsed.key === "string" ? parsed.key.trim() : "",
+        region: typeof parsed.region === "string" && parsed.region.trim() ? parsed.region.trim() : "japaneast",
+        nonEnglishOnly: !!parsed.nonEnglishOnly,
+        enVoice: typeof parsed.enVoice === "string" && parsed.enVoice ? parsed.enVoice : "en-US-JennyNeural"
+      };
+    } catch {
+      return { enabled: true, key: "", region: "japaneast", nonEnglishOnly: false, enVoice: "en-US-JennyNeural" };
+    }
+  }
+
+  function saveAzureCfg(cfg) {
+    localStorage.setItem(AZURE_CFG_KEY, JSON.stringify(cfg));
+  }
+
+  let azureCfg = loadAzureCfg();
+
+  function isAzureActiveForLang(langCode) {
+    if (!azureCfg.enabled || !azureCfg.key || !azureCfg.region) return false;
+    if (!langCode || langCode === "ja-JP") return false;
+    if (azureCfg.nonEnglishOnly && langCode === "en-US") return false;
+    return !!AZURE_VOICE_MAP[langCode];
+  }
+
+  function getAzureVoice(langCode) {
+    if (langCode === "en-US") return azureCfg.enVoice || AZURE_VOICE_MAP["en-US"];
+    return AZURE_VOICE_MAP[langCode] || "en-US-JennyNeural";
+  }
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function openAzureCacheDb() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+      const req = indexedDB.open(AZURE_DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(AZURE_STORE)) {
+          db.createObjectStore(AZURE_STORE, { keyPath: "key" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function getCachedAzureBlobUrl(cacheKey) {
+    if (azureBlobUrlMem.has(cacheKey)) return azureBlobUrlMem.get(cacheKey);
+    try {
+      const db = await openAzureCacheDb();
+      const rec = await new Promise((resolve, reject) => {
+        const tx = db.transaction(AZURE_STORE, "readonly");
+        const req = tx.objectStore(AZURE_STORE).get(cacheKey);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+      if (!rec || !rec.blob) return null;
+      const url = URL.createObjectURL(rec.blob);
+      azureBlobUrlMem.set(cacheKey, url);
+      return url;
+    } catch {
+      return null;
+    }
+  }
+
+  async function saveCachedAzureBlob(cacheKey, blob, lang, voice) {
+    const url = URL.createObjectURL(blob);
+    azureBlobUrlMem.set(cacheKey, url);
+    try {
+      const db = await openAzureCacheDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(AZURE_STORE, "readwrite");
+        tx.objectStore(AZURE_STORE).put({
+          key: cacheKey,
+          blob,
+          lang,
+          voice,
+          size: blob.size || 0,
+          createdAt: Date.now()
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+    refreshAzureCacheStats();
+    return url;
+  }
+
+  async function getAzureCacheStats() {
+    try {
+      const db = await openAzureCacheDb();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(AZURE_STORE, "readonly");
+        const req = tx.objectStore(AZURE_STORE).openCursor();
+        let count = 0;
+        let bytes = 0;
+        req.onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (cursor) {
+            count++;
+            bytes += cursor.value.size || (cursor.value.blob ? cursor.value.blob.size : 0);
+            cursor.continue();
+          } else {
+            resolve({ count, bytes });
+          }
+        };
+        req.onerror = () => reject(req.error);
+      });
+    } catch {
+      return { count: 0, bytes: 0 };
+    }
+  }
+
+  async function clearAzureCache() {
+    azureBlobUrlMem.forEach(u => { try { URL.revokeObjectURL(u); } catch {} });
+    azureBlobUrlMem.clear();
+    try {
+      const db = await openAzureCacheDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(AZURE_STORE, "readwrite");
+        tx.objectStore(AZURE_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+    refreshAzureCacheStats();
+  }
+
+  async function fetchOrGetAzureUrl(text, langCode) {
+    const cleaned = (text || "").trim();
+    if (!cleaned || !isAzureActiveForLang(langCode)) return null;
+    const voice = getAzureVoice(langCode);
+    const cacheKey = `${langCode}::${voice}::${cleaned}`;
+
+    const cachedUrl = await getCachedAzureBlobUrl(cacheKey);
+    if (cachedUrl) return cachedUrl;
+
+    const ssml = `<speak version="1.0" xml:lang="${escapeXml(langCode)}"><voice name="${escapeXml(voice)}">${escapeXml(cleaned)}</voice></speak>`;
+    const endpoint = `https://${encodeURIComponent(azureCfg.region)}.tts.speech.microsoft.com/cognitiveservices/v1`;
+
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Ocp-Apim-Subscription-Key": azureCfg.key,
+        "Content-Type": "application/ssml+xml",
+        "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3",
+        "User-Agent": "KeepRecallStudio"
+      },
+      body: ssml
+    });
+
+    if (!res.ok) {
+      throw new Error(`Azure TTS HTTP ${res.status}`);
+    }
+    const buf = await res.arrayBuffer();
+    const blob = new Blob([buf], { type: "audio/mpeg" });
+    return await saveCachedAzureBlob(cacheKey, blob, langCode, voice);
+  }
+
+  function stopAzureAudioOnly() {
+    if (azureActiveAudio) {
+      try {
+        azureActiveAudio.onended = null;
+        azureActiveAudio.onerror = null;
+        azureActiveAudio.pause();
+        azureActiveAudio.currentTime = 0;
+      } catch {}
+      azureActiveAudio = null;
+    }
+  }
+
+  // 既存の停止処理をフックしてAzure音声も確実に止める
+  if (typeof window.stopCustomAudio === "function") {
+    const origStopCustomAudio = window.stopCustomAudio;
+    window.stopCustomAudio = function() {
+      stopAzureAudioOnly();
+      return origStopCustomAudio.apply(this, arguments);
+    };
+  }
+
+  // 一括再生時にもAzureキャッシュ経由を通るようにフック
+  if (typeof window.hasCustomAudioForSlot === "function") {
+    const origHasCustom = window.hasCustomAudioForSlot;
+    window.hasCustomAudioForSlot = function(item, slot) {
+      if (item && isAzureActiveForLang(item.lang)) return true;
+      return origHasCustom.apply(this, arguments);
+    };
+  }
+
+  function playUrlPromise(url, rate, tokenCheck) {
+    return new Promise((resolve) => {
+      if (!tokenCheck()) return resolve("canceled");
+      stopAzureAudioOnly();
+      const audio = new Audio(url);
+      audio.preload = "auto";
+      audio.playbackRate = rate || 1.0;
+      azureActiveAudio = audio;
+
+      let done = false;
+      const finish = (st) => {
+        if (done) return;
+        done = true;
+        audio.onended = null;
+        audio.onerror = null;
+        if (azureActiveAudio === audio) azureActiveAudio = null;
+        resolve(st);
+      };
+      audio.onended = () => finish("ended");
+      audio.onerror = () => finish("error");
+      const p = audio.play();
+      if (p && typeof p.then === "function") p.catch(() => finish("error"));
+    });
+  }
+
+  // 既存の playAudioOrTts を拡張（手動音声 ＞ Azureキャッシュ ＞ 標準TTS）
+  let azurePlaySeq = 0;
+  if (typeof window.playAudioOrTts === "function") {
+    const origPlayAudioOrTts = window.playAudioOrTts;
+    window.playAudioOrTts = async function(opts = {}) {
+      const { item = null, slot = "main", text = "", lang = "en-US", rate = 0.95, onStart = null, onEnd = null } = opts;
+
+      // 手動設定の端末音声またはGitHubパスがある場合は既存ロジックに任せる
+      const hasManualLocal = item && item.id && typeof localAudioMeta !== "undefined" && localAudioMeta.has(audioKey(item.id, slot));
+      const hasManualUrl = item && typeof getAudioPathForSlot === "function" && getAudioPathForSlot(item, slot).length > 0;
+      if (hasManualLocal || hasManualUrl || !isAzureActiveForLang(lang) || !text) {
+        return origPlayAudioOrTts.apply(this, arguments);
+      }
+
+      if (typeof stopCustomAudio === "function") stopCustomAudio();
+      if (typeof stopCompareAudio === "function") stopCompareAudio();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const mySeq = ++azurePlaySeq;
+      const isCurrent = () => mySeq === azurePlaySeq;
+
+      try {
+        if (onStart) onStart();
+        const url = await fetchOrGetAzureUrl(text, lang);
+        if (!isCurrent()) return;
+        if (url) {
+          const st = await playUrlPromise(url, rate, isCurrent);
+          if (st === "ended") {
+            if (isCurrent() && onEnd) onEnd();
+            return;
+          }
+          if (st === "canceled" || !isCurrent()) return;
+        }
+      } catch (err) {
+        console.warn("Azure TTS fallback:", err);
+      }
+
+      if (!isCurrent()) return;
+      return origPlayAudioOrTts.apply(this, arguments);
+    };
+  }
+
+  // イディオム・相手セリフ・ロング拡張などの speak() もAzure対応に
+  if (typeof window.speak === "function") {
+    const origSpeak = window.speak;
+    window.speak = function(text, langCode) {
+      if (isAzureActiveForLang(langCode) && text) {
+        if (typeof autoPlayState !== "undefined" && autoPlayState.active && typeof stopAutoPlay === "function") {
+          stopAutoPlay(false);
+        }
+        window.playAudioOrTts({ text, lang: langCode, rate: 0.95 });
+        return;
+      }
+      return origSpeak.apply(this, arguments);
+    };
+  }
+
+  // --- UIの自動注入（ツールバーに「🔊 Azure音声」ボタン＋設定パネルを追加） ---
+  function mountAzureUi() {
+    const toolRow = document.querySelector(".tool-row");
+    const backupAreaEl = document.getElementById("backupArea");
+    if (!toolRow || !backupAreaEl || document.getElementById("toggleAzureBtn")) return;
+
+    toolRow.classList.add("azure-4col");
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "toggle-link";
+    toggleBtn.id = "toggleAzureBtn";
+    toggleBtn.textContent = "🔊 Azure音声";
+    toolRow.appendChild(toggleBtn);
+
+    const panel = document.createElement("div");
+    panel.className = "panel-area";
+    panel.id = "azureArea";
+    panel.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <span style="font-size:0.82rem; font-weight:800;">🔊 Azure AI Speech（F0）＋ 自動キャッシュ</span>
+        <span class="azure-status-pill" id="azureStatusPill">未設定（標準音声）</span>
+      </div>
+      <div class="hint" style="margin-top:0;">
+        初回再生時だけAzureからネイティブ音声を取得し、端末内（IndexedDB）に保存します。2回目以降は通信ゼロ・無料枠消費ゼロで即再生されます。
+      </div>
+      <div class="form-grid">
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="azureKeyInput">キー 1（この端末のブラウザのみ保存）</label>
+          <input type="password" id="azureKeyInput" class="text-input" placeholder="Azure Portalのキー1を貼り付け" autocomplete="off" />
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="azureRegionInput">リージョン（場所）</label>
+          <input type="text" id="azureRegionInput" class="text-input" placeholder="例：japaneast" />
+        </div>
+      </div>
+      <div class="field-group" style="margin-top:10px;">
+        <label for="azureEnVoiceSelect">🇺🇸 英語の音声</label>
+        <select id="azureEnVoiceSelect" class="select-input">
+          ${AZURE_EN_VOICE_OPTIONS.map(v => `<option value="${v.id}">${v.label}</option>`).join("")}
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <label class="opt-check">
+          <input type="checkbox" id="azureEnabledOpt" /> 🔊 Azure音声を有効にする
+        </label>
+        <label class="opt-check">
+          <input type="checkbox" id="azureNonEnOnlyOpt" /> 🌐 英語以外だけAzureを使う
+        </label>
+      </div>
+      <div class="azure-row-actions">
+        <button type="button" class="btn btn-primary" id="saveAzureCfgBtn">保存する</button>
+        <button type="button" class="btn" id="testAzureVoiceBtn">▶️ テスト再生</button>
+      </div>
+      <div class="local-audio-summary" style="margin-top:12px;">
+        <span id="azureCacheStatsText">💾 Azureキャッシュ: 0件（0 KB）</span>
+        <button type="button" class="btn-sm btn-danger-outline" id="clearAzureCacheBtn" disabled>🗑️ キャッシュ全消去</button>
+      </div>
+    `;
+    backupAreaEl.parentNode.insertBefore(panel, backupAreaEl.nextSibling);
+
+    const keyInput = document.getElementById("azureKeyInput");
+    const regionInput = document.getElementById("azureRegionInput");
+    const enVoiceSelect = document.getElementById("azureEnVoiceSelect");
+    const enabledOpt = document.getElementById("azureEnabledOpt");
+    const nonEnOnlyOpt = document.getElementById("azureNonEnOnlyOpt");
+    const statusPill = document.getElementById("azureStatusPill");
+
+    function syncAzureForm() {
+      keyInput.value = azureCfg.key;
+      regionInput.value = azureCfg.region;
+      enVoiceSelect.value = azureCfg.enVoice;
+      enabledOpt.checked = azureCfg.enabled;
+      nonEnOnlyOpt.checked = azureCfg.nonEnglishOnly;
+      const ready = azureCfg.enabled && !!azureCfg.key && !!azureCfg.region;
+      statusPill.textContent = ready
+        ? (azureCfg.nonEnglishOnly ? "✅ 有効（英語以外）" : "✅ 有効（全言語）")
+        : "未設定／OFF（標準音声）";
+      statusPill.classList.toggle("on", ready);
+    }
+
+    syncAzureForm();
+    refreshAzureCacheStats();
+
+    toggleBtn.addEventListener("click", () => {
+      const willOpen = !panel.classList.contains("open");
+      document.querySelectorAll(".panel-area").forEach(p => p.classList.remove("open"));
+      if (willOpen) {
+        panel.classList.add("open");
+        refreshAzureCacheStats();
+      }
+    });
+
+    // 既存パネルボタン押下時はAzureパネルを閉じる
+    ["toggleImportBtn", "toggleTagManageBtn", "toggleBackupBtn"].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.addEventListener("click", () => panel.classList.remove("open"));
+    });
+
+    document.getElementById("saveAzureCfgBtn").addEventListener("click", () => {
+      azureCfg = {
+        enabled: enabledOpt.checked,
+        key: keyInput.value.trim(),
+        region: regionInput.value.trim() || "japaneast",
+        nonEnglishOnly: nonEnOnlyOpt.checked,
+        enVoice: enVoiceSelect.value
+      };
+      saveAzureCfg(azureCfg);
+      syncAzureForm();
+      alert("Azure音声設定をこの端末に保存しました！");
+    });
+
+    document.getElementById("testAzureVoiceBtn").addEventListener("click", async () => {
+      azureCfg = {
+        enabled: true,
+        key: keyInput.value.trim(),
+        region: regionInput.value.trim() || "japaneast",
+        nonEnglishOnly: false,
+        enVoice: enVoiceSelect.value
+      };
+      if (!azureCfg.key) {
+        alert("先に「キー 1」を入力してください。");
+        return;
+      }
+      saveAzureCfg(azureCfg);
+      syncAzureForm();
+      try {
+        const testLang = (typeof currentLang !== "undefined" && currentLang !== "ALL" && AZURE_VOICE_MAP[currentLang]) ? currentLang : "zh-CN";
+        const samples = {
+          "en-US": "Welcome to our hotel. Please enjoy your stay with us.",
+          "zh-CN": "欢迎光临，祝您入住愉快。",
+          "ko-KR": "호텔에 오신 것을 환영합니다. 편안한 시간 보내세요.",
+          "es-ES": "Bienvenido a nuestro hotel. Que tenga una excelente estancia.",
+          "fr-FR": "Bienvenue dans notre hôtel. Passez un excellent séjour.",
+          "it-IT": "Benvenuto nel nostro hotel. Le auguriamo un piacevole soggiorno.",
+          "ru-RU": "Добро пожаловать в наш отель. Приятного вам отдыха.",
+          "de-DE": "Willkommen in unserem Hotel. Wir wünschen Ihnen einen angenehmen Aufenthalt.",
+          "pt-BR": "Bem-vindo ao nosso hotel. Tenha uma ótima estadia.",
+          "ar-SA": "أهلاً بكم في فندقنا. نتمنى لكم إقامة سعيدة."
+        };
+        const url = await fetchOrGetAzureUrl(samples[testLang] || samples["zh-CN"], testLang);
+        if (url) {
+          azurePlaySeq++;
+          const seq = azurePlaySeq;
+          await playUrlPromise(url, 0.95, () => seq === azurePlaySeq);
+        }
+      } catch (err) {
+        alert("テスト再生に失敗しました。\nキー1・リージョン（例: japaneast）・ネット接続を確認してください。\n詳細: " + (err && err.message ? err.message : err));
+      }
+    });
+
+    document.getElementById("clearAzureCacheBtn").addEventListener("click", async () => {
+      if (!confirm("端末内に保存されたAzure音声キャッシュをすべて削除しますか？（再生時に再取得されます）")) return;
+      await clearAzureCache();
+    });
+  }
+
+  async function refreshAzureCacheStats() {
+    const textEl = document.getElementById("azureCacheStatsText");
+    const btnEl = document.getElementById("clearAzureCacheBtn");
+    if (!textEl || !btnEl) return;
+    const { count, bytes } = await getAzureCacheStats();
+    const sizeStr = bytes >= 1048576
+      ? `${(bytes / 1048576).toFixed(1)} MB`
+      : `${Math.max(0, Math.round(bytes / 1024))} KB`;
+    textEl.textContent = count > 0
+      ? `💾 Azureキャッシュ: ${count}件（約 ${sizeStr}）`
+      : "💾 Azureキャッシュ: 0件";
+    btnEl.disabled = count === 0;
+  }
+
+  // --- 各カードに 🐢 0.75x スロー再生ボタンを自動追加 ---
+  function injectSlowButtons() {
+    const listRoot = document.getElementById("phraseList");
+    if (!listRoot) return;
+    listRoot.querySelectorAll(".item[data-id]").forEach(cardEl => {
+      const quickBar = cardEl.querySelector(".quick-audio-btns");
+      const speakBtn = quickBar && quickBar.querySelector(".btn-mini-speak");
+      if (!quickBar || !speakBtn || quickBar.querySelector(".btn-mini-slow")) return;
+
+      const slowBtn = document.createElement("button");
+      slowBtn.type = "button";
+      slowBtn.className = "btn-mini btn-mini-slow";
+      slowBtn.title = "0.75倍速でゆっくり再生";
+      slowBtn.textContent = "🐢";
+      slowBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (typeof listeningItemId !== "undefined" && listeningItemId && typeof stopRecognition === "function") {
+          stopRecognition();
+        }
+        if (typeof autoPlayState !== "undefined" && autoPlayState.active && typeof stopAutoPlay === "function") {
+          stopAutoPlay(false);
+        }
+        const id = cardEl.dataset.id;
+        const item = (typeof items !== "undefined" && Array.isArray(items)) ? items.find(x => x.id === id) : null;
+        if (!item) return;
+        const resolved = typeof resolveItemSlots === "function" ? resolveItemSlots(item) : item;
+        window.playAudioOrTts({
+          item,
+          slot: "main",
+          text: resolved.en,
+          lang: item.lang || "en-US",
+          rate: 0.75
+        });
+      });
+      quickBar.insertBefore(slowBtn, speakBtn);
+    });
+  }
+
+  function initAzureAddon() {
+    mountAzureUi();
+    injectSlowButtons();
+    const listRoot = document.getElementById("phraseList");
+    if (listRoot && typeof MutationObserver !== "undefined") {
+      const obs = new MutationObserver(() => injectSlowButtons());
+      obs.observe(listRoot, { childList: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAzureAddon);
+  } else {
+    initAzureAddon();
+  }
+})();
+</script>
+
 </body>
 </html>
