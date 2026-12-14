@@ -13137,14 +13137,31 @@
     flex-wrap: wrap;
     gap: 6px;
   }
+  .chunk-item-wrap {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-elevated);
+    overflow: hidden;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .chunk-item-wrap.cleared {
+    border-color: var(--green-border);
+    box-shadow: 0 0 0 1px var(--green-border);
+  }
+  .chunk-item-wrap.listening-wrap {
+    border-color: var(--red);
+    box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25);
+  }
   .chunk-chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 6px 10px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-elevated);
+    padding: 6px 9px;
+    border: none;
+    background: transparent;
     color: var(--text);
     font-size: 0.84rem;
     font-weight: 700;
@@ -13156,15 +13173,12 @@
     transition: all 0.14s ease;
   }
   .chunk-chip:hover {
-    border-color: var(--indigo);
     background: var(--indigo-light);
   }
-  .chunk-chip:active { transform: scale(0.97); }
+  .chunk-chip:active { transform: scale(0.98); }
   .chunk-chip.playing {
     background: linear-gradient(135deg, #4f46e5, #7c3aed);
     color: #fff;
-    border-color: transparent;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30);
   }
   .chunk-idx {
     display: inline-flex;
@@ -13180,9 +13194,35 @@
     font-weight: 800;
     flex-shrink: 0;
   }
+  .chunk-item-wrap.cleared .chunk-idx {
+    background: var(--green-light);
+    color: var(--green);
+  }
   .chunk-chip.playing .chunk-idx {
     background: rgba(255, 255, 255, 0.24);
     color: #fff;
+  }
+  .btn-chunk-mic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border: none;
+    border-left: 1px solid var(--border);
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.14s ease;
+  }
+  .btn-chunk-mic:hover { filter: brightness(0.94); }
+  .btn-chunk-mic:active { transform: scale(0.94); }
+  .btn-chunk-mic.listening {
+    background: var(--red);
+    color: #fff;
+    animation: micPulse 1.1s infinite;
   }
   .chunk-idiom-section {
     margin-top: 9px;
@@ -13195,26 +13235,105 @@
     color: var(--amber-text);
     margin-bottom: 5px;
   }
+  .chunk-idiom-wrap {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    border-radius: 999px;
+    border: 1px solid var(--amber-border);
+    background: var(--amber-bg);
+    overflow: hidden;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .chunk-idiom-wrap.cleared {
+    border-color: var(--green-border);
+    box-shadow: 0 0 0 1px var(--green-border);
+  }
+  .chunk-idiom-wrap.listening-wrap {
+    border-color: var(--red);
+    box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25);
+  }
   .chunk-idiom-chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     padding: 5px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--amber-border);
-    background: var(--amber-bg);
+    border: none;
+    background: transparent;
     color: var(--amber-text);
     font-size: 0.8rem;
     font-weight: 800;
     cursor: pointer;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
     transition: all 0.14s ease;
   }
   .chunk-idiom-chip:hover { filter: brightness(0.95); }
-  .chunk-idiom-chip:active { transform: scale(0.96); }
+  .chunk-idiom-chip:active { transform: scale(0.97); }
   .chunk-idiom-chip.playing {
     background: #f59e0b;
     color: #fff;
-    border-color: transparent;
+  }
+  .btn-chunk-idiom-mic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border: none;
+    border-left: 1px solid var(--amber-border);
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.14s ease;
+  }
+  .btn-chunk-idiom-mic:hover { filter: brightness(0.94); }
+  .btn-chunk-idiom-mic.listening {
+    background: var(--red);
+    color: #fff;
+    animation: micPulse 1.1s infinite;
+  }
+  .chunk-pron-result {
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    line-height: 1.48;
+  }
+  .chunk-pron-result.listening-box {
+    border-left: 4px solid var(--red);
+    background: var(--red-light);
+    color: var(--red);
+    font-weight: 700;
+  }
+  .chunk-pron-result.high { border-left: 4px solid var(--green); }
+  .chunk-pron-result.mid  { border-left: 4px solid var(--orange); }
+  .chunk-pron-result.low  { border-left: 4px solid var(--red); }
+  .chunk-pron-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .chunk-pron-score {
+    font-weight: 800;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .chunk-pron-result.high .chunk-pron-score { color: var(--green); }
+  .chunk-pron-result.mid  .chunk-pron-score { color: var(--orange); }
+  .chunk-pron-result.low  .chunk-pron-score { color: var(--red); }
+  .chunk-pron-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
   }
   .azure-status-pill {
     display: inline-flex;
@@ -13816,6 +13935,29 @@
         const restored = restore(part);
         if (restored.length <= 10) {
           finalChunks.push(restored);
+        } else if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+          try {
+            const seg = new Intl.Segmenter(langCode || "zh-CN", { granularity: "word" });
+            const words = Array.from(seg.segment(restored), s => s.segment).filter(Boolean);
+            const targetLen = restored.length <= 14 ? Math.ceil(restored.length / 2) : 7;
+            let buf = "";
+            words.forEach((w, idx) => {
+              const remainLen = words.slice(idx).join("").length;
+              if (buf.length >= targetLen - 1 && remainLen >= 2) {
+                finalChunks.push(buf.trim());
+                buf = w;
+              } else {
+                buf += w;
+              }
+            });
+            if (buf.trim()) finalChunks.push(buf.trim());
+            return;
+          } catch {}
+          const targetLen = restored.length <= 14 ? Math.ceil(restored.length / 2) : 7;
+          for (let i = 0; i < restored.length; i += targetLen) {
+            const slice = restored.slice(i, i + targetLen).trim();
+            if (slice) finalChunks.push(slice);
+          }
         } else {
           const targetLen = restored.length <= 14 ? Math.ceil(restored.length / 2) : 7;
           for (let i = 0; i < restored.length; i += targetLen) {
@@ -13855,8 +13997,171 @@
     return finalChunks.filter(Boolean);
   }
 
+  // ==========================================================
+  // 🎤 チャンク／イディオム単位の発音判定ロジック
+  // ==========================================================
+  const chunkPron = {
+    rec: null,
+    itemId: null,
+    key: null,
+    targetText: "",
+    label: "",
+    results: new Map(),   // itemId -> { key, label, targetText, score, level, heard, tokensHtml, error }
+    cleared: new Set()    // "${itemId}::${key}"
+  };
+
+  function rerenderChunkPanelByItemId(itemId) {
+    if (!itemId) return;
+    const cardEl = document.querySelector(`#phraseList .item[data-id="${itemId}"]`);
+    const item = (typeof items !== "undefined" && Array.isArray(items)) ? items.find(x => x.id === itemId) : null;
+    if (cardEl && item && openChunkIds.has(itemId)) {
+      renderChunkPanelIntoCard(cardEl, item);
+    }
+  }
+
+  function stopChunkPronCheck(shouldRerender = false) {
+    const prevItemId = chunkPron.itemId;
+    if (chunkPron.rec) {
+      try {
+        chunkPron.rec.onresult = null;
+        chunkPron.rec.onerror = null;
+        chunkPron.rec.onend = null;
+        chunkPron.rec.abort();
+      } catch {}
+      chunkPron.rec = null;
+    }
+    chunkPron.itemId = null;
+    chunkPron.key = null;
+    chunkPron.targetText = "";
+    chunkPron.label = "";
+    if (shouldRerender && prevItemId) {
+      rerenderChunkPanelByItemId(prevItemId);
+    }
+  }
+
+  if (typeof window.stopRecognition === "function") {
+    const origStopRec = window.stopRecognition;
+    window.stopRecognition = function() {
+      stopChunkPronCheck(true);
+      return origStopRec.apply(this, arguments);
+    };
+  }
+
+  function toggleChunkPronCheck(cardEl, item, key, label, targetText) {
+    const RecAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    if (!RecAPI) {
+      alert("お使いのブラウザは音声認識（発音判定）に対応していません。AndroidのChromeでお試しください。");
+      return;
+    }
+
+    if (chunkPron.itemId === item.id && chunkPron.key === key) {
+      stopChunkPronCheck(true);
+      return;
+    }
+
+    stopChunkSeq();
+    stopChunkPronCheck(true);
+    if (typeof window.stopRecognition === "function") window.stopRecognition();
+    if (typeof stopCustomAudio === "function") stopCustomAudio();
+    if (typeof stopCompareAudio === "function") stopCompareAudio();
+    if (typeof stopVoiceRecording === "function") stopVoiceRecording(true);
+    if (typeof autoPlayState !== "undefined" && autoPlayState.active && typeof stopAutoPlay === "function") {
+      stopAutoPlay(false);
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    const rec = new RecAPI();
+    rec.lang = item.lang || "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+
+    chunkPron.rec = rec;
+    chunkPron.itemId = item.id;
+    chunkPron.key = key;
+    chunkPron.targetText = targetText;
+    chunkPron.label = label;
+    chunkPron.results.delete(item.id);
+    renderChunkPanelIntoCard(cardEl, item);
+
+    let gotResult = false;
+
+    rec.onresult = (event) => {
+      gotResult = true;
+      const resultList = event.results[0];
+      let bestEval = null;
+      let bestHeard = "";
+      for (let i = 0; i < resultList.length; i++) {
+        const transcript = resultList[i].transcript || "";
+        const ev = typeof evaluatePronunciation === "function"
+          ? evaluatePronunciation(targetText, transcript, item.lang)
+          : { score: 0, tokensHtml: escapeHtml(targetText), level: "low" };
+        if (!bestEval || ev.score > bestEval.score) {
+          bestEval = ev;
+          bestHeard = transcript;
+        }
+      }
+      if (bestEval) {
+        chunkPron.results.set(item.id, {
+          key,
+          label,
+          targetText,
+          score: bestEval.score,
+          level: bestEval.level,
+          heard: bestHeard,
+          tokensHtml: bestEval.tokensHtml
+        });
+        if (bestEval.score >= 80) {
+          chunkPron.cleared.add(`${item.id}::${key}`);
+        }
+      }
+    };
+
+    rec.onerror = (event) => {
+      let msg = "音声を認識できませんでした。もう一度お試しください。";
+      if (event.error === "not-allowed") {
+        msg = "マイクの使用が許可されていません。ブラウザの設定でマイクを許可してください。";
+      } else if (event.error === "no-speech") {
+        msg = "声が聞き取れませんでした。マイクに向かってはっきり話してみてください。";
+      } else if (event.error === "network") {
+        msg = "音声認識の通信エラーが発生しました。ネット接続を確認してください。";
+      }
+      chunkPron.results.set(item.id, { key, label, targetText, error: msg });
+    };
+
+    rec.onend = () => {
+      if (chunkPron.rec === rec) {
+        chunkPron.rec = null;
+        chunkPron.itemId = null;
+        chunkPron.key = null;
+        if (!gotResult && !chunkPron.results.has(item.id)) {
+          chunkPron.results.set(item.id, {
+            key,
+            label,
+            targetText,
+            error: "音声が認識されませんでした。もう一度お試しください。"
+          });
+        }
+        rerenderChunkPanelByItemId(item.id);
+      }
+    };
+
+    try {
+      rec.start();
+    } catch {
+      stopChunkPronCheck(false);
+      chunkPron.results.set(item.id, {
+        key,
+        label,
+        targetText,
+        error: "マイクの起動に失敗しました。少し待ってから再度押してください。"
+      });
+      renderChunkPanelIntoCard(cardEl, item);
+    }
+  }
+
   function playChunkPhrase(text, langCode, chipEl) {
     stopChunkSeq();
+    stopChunkPronCheck(true);
     if (typeof listeningItemId !== "undefined" && listeningItemId && typeof stopRecognition === "function") {
       stopRecognition();
     }
@@ -13887,6 +14192,7 @@
     }
 
     stopChunkSeq();
+    stopChunkPronCheck(true);
     if (typeof listeningItemId !== "undefined" && listeningItemId && typeof stopRecognition === "function") {
       stopRecognition();
     }
@@ -13946,6 +14252,7 @@
       ? analyzeItemIdioms(resolved)
       : { ranges: [], list: [] };
     const chunks = splitIntoChunks(resolved.en, item.lang, idiomInfo.ranges);
+    const langInfo = typeof getLangInfo === "function" ? getLangInfo(item.lang) : {};
 
     const panel = document.createElement("div");
     panel.className = "chunk-panel";
@@ -13954,16 +14261,24 @@
     const isSeqRunning = chunkSeq.active && chunkSeq.itemId === item.id;
     const esc = typeof escapeHtml === "function" ? escapeHtml : (s => s);
 
-    const chunkBtnsHtml = chunks.map((ch, idx) => `
-      <button type="button" class="chunk-chip" data-chunk-idx="${idx}">
-        <span class="chunk-idx">${idx + 1}</span>
-        <span>${esc(ch)}</span>
-      </button>
-    `).join("");
+    const chunkBtnsHtml = chunks.map((ch, idx) => {
+      const key = `c_${idx}`;
+      const isCleared = chunkPron.cleared.has(`${item.id}::${key}`);
+      const isListening = chunkPron.itemId === item.id && chunkPron.key === key;
+      return `
+        <div class="chunk-item-wrap ${isCleared ? "cleared" : ""} ${isListening ? "listening-wrap" : ""}">
+          <button type="button" class="chunk-chip" data-chunk-idx="${idx}" title="タップして再生">
+            <span class="chunk-idx">${isCleared ? "✓" : idx + 1}</span>
+            <span>${esc(ch)}</span>
+          </button>
+          <button type="button" class="btn-chunk-mic ${isListening ? "listening" : ""}" data-chunk-mic-idx="${idx}" title="このチャンクを発音判定">${isListening ? "⏹️" : "🎤"}</button>
+        </div>
+      `;
+    }).join("");
 
+    const idiomChips = [];
     let idiomHtml = "";
     if (idiomInfo.list && idiomInfo.list.length > 0) {
-      const idiomChips = [];
       idiomInfo.list.forEach(entry => {
         if (Array.isArray(entry.alts) && entry.alts.length >= 2) {
           entry.alts.forEach(alt => {
@@ -13979,12 +14294,62 @@
       if (idiomChips.length > 0) {
         idiomHtml = `
           <div class="chunk-idiom-section">
-            <div class="chunk-idiom-label">💡 イディオム単位で聞く</div>
+            <div class="chunk-idiom-label">💡 イディオム単位で再生・🎤発音判定</div>
             <div class="chunk-chips">
-              ${idiomChips.map((ic, i) => `
-                <button type="button" class="chunk-idiom-chip" data-idiom-idx="${i}">🔊 ${esc(ic.label)}</button>
-              `).join("")}
+              ${idiomChips.map((ic, i) => {
+                const key = `i_${i}`;
+                const isCleared = chunkPron.cleared.has(`${item.id}::${key}`);
+                const isListening = chunkPron.itemId === item.id && chunkPron.key === key;
+                return `
+                  <div class="chunk-idiom-wrap ${isCleared ? "cleared" : ""} ${isListening ? "listening-wrap" : ""}">
+                    <button type="button" class="chunk-idiom-chip" data-idiom-idx="${i}" title="タップして再生">${isCleared ? "✅" : "🔊"} ${esc(ic.label)}</button>
+                    <button type="button" class="btn-chunk-idiom-mic ${isListening ? "listening" : ""}" data-idiom-mic-idx="${i}" title="このイディオムを発音判定">${isListening ? "⏹️" : "🎤"}</button>
+                  </div>
+                `;
+              }).join("")}
             </div>
+          </div>
+        `;
+      }
+    }
+
+    // チャンク／イディオム専用の発音判定結果ボックス
+    let pronBoxHtml = "";
+    if (chunkPron.itemId === item.id) {
+      pronBoxHtml = `
+        <div class="chunk-pron-result listening-box">
+          🎙️ 「${esc(chunkPron.targetText)}」を聞いています...（${esc(langInfo.label || "対象言語")}で発音）
+        </div>
+      `;
+    } else if (chunkPron.results.has(item.id)) {
+      const res = chunkPron.results.get(item.id);
+      if (res.error) {
+        pronBoxHtml = `
+          <div class="chunk-pron-result low">
+            <div class="chunk-pron-head">
+              <span class="chunk-pron-score">⚠️ ${esc(res.label)}</span>
+              <div class="chunk-pron-actions">
+                <button type="button" class="btn-chunk-ctrl btn-chunk-pron-retry">🎤 再挑戦</button>
+                <button type="button" class="btn-chunk-ctrl btn-chunk-pron-clear">✕</button>
+              </div>
+            </div>
+            <div>${esc(res.error)}</div>
+          </div>
+        `;
+      } else {
+        const badge = res.level === "high" ? "🎉 クリア！" : res.level === "mid" ? "👍 あと少し！" : "💪 もう一度！";
+        pronBoxHtml = `
+          <div class="chunk-pron-result ${res.level}">
+            <div class="chunk-pron-head">
+              <span class="chunk-pron-score">${badge} ${res.score}%（${esc(res.label)}）</span>
+              <div class="chunk-pron-actions">
+                <button type="button" class="btn-chunk-ctrl btn-chunk-pron-speak" title="お手本を聞く">🔊</button>
+                <button type="button" class="btn-chunk-ctrl btn-chunk-pron-retry" title="もう一度判定">🎤 再挑戦</button>
+                <button type="button" class="btn-chunk-ctrl btn-chunk-pron-clear" title="結果を閉じる">✕</button>
+              </div>
+            </div>
+            <div class="pron-diff ${langInfo.rtl ? "rtl" : ""}">${res.tokensHtml}</div>
+            <div class="pron-heard">認識結果: ${esc(res.heard || "(なし)")}</div>
           </div>
         `;
       }
@@ -13992,7 +14357,7 @@
 
     panel.innerHTML = `
       <div class="chunk-panel-head">
-        <span class="chunk-panel-title">✂️ チャンク単位で聞く（タップで再生）</span>
+        <span class="chunk-panel-title">✂️ チャンク単位（文字で再生／🎤で判定）</span>
         <div class="chunk-panel-ctrls">
           ${chunks.length >= 2 ? `<button type="button" class="btn-chunk-ctrl btn-chunk-seq ${isSeqRunning ? "active" : ""}">${isSeqRunning ? "⏹️ 停止" : "▶️ 順に再生"}</button>` : ""}
           <button type="button" class="btn-chunk-ctrl btn-chunk-close" title="閉じる">✕</button>
@@ -14000,6 +14365,7 @@
       </div>
       <div class="chunk-chips">${chunkBtnsHtml}</div>
       ${idiomHtml}
+      ${pronBoxHtml}
     `;
 
     const ctrls = panel.querySelector(".chunk-panel-ctrls");
@@ -14013,21 +14379,46 @@
       });
     });
 
-    if (idiomInfo.list && idiomInfo.list.length > 0) {
-      const idiomTargets = [];
-      idiomInfo.list.forEach(entry => {
-        if (Array.isArray(entry.alts) && entry.alts.length >= 2) {
-          entry.alts.forEach(alt => idiomTargets.push(alt));
-        } else {
-          const phrase = entry.matchedText || (entry.base || "").replace(/\s*\.\.\.\s*/g, " ");
-          if (phrase.trim()) idiomTargets.push(phrase.trim());
-        }
+    panel.querySelectorAll(".btn-chunk-mic").forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        toggleChunkPronCheck(cardEl, item, `c_${idx}`, `チャンク${idx + 1}`, chunks[idx]);
       });
+    });
+
+    if (idiomChips.length > 0) {
       panel.querySelectorAll(".chunk-idiom-chip").forEach((btn, idx) => {
         btn.addEventListener("click", () => {
-          playChunkPhrase(idiomTargets[idx], item.lang, btn);
+          playChunkPhrase(idiomChips[idx].speak, item.lang, btn);
         });
       });
+      panel.querySelectorAll(".btn-chunk-idiom-mic").forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          toggleChunkPronCheck(cardEl, item, `i_${idx}`, `イディオム`, idiomChips[idx].speak);
+        });
+      });
+    }
+
+    const resData = chunkPron.results.get(item.id);
+    if (resData) {
+      const retryBtn = panel.querySelector(".btn-chunk-pron-retry");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          toggleChunkPronCheck(cardEl, item, resData.key, resData.label, resData.targetText);
+        });
+      }
+      const speakResBtn = panel.querySelector(".btn-chunk-pron-speak");
+      if (speakResBtn) {
+        speakResBtn.addEventListener("click", () => {
+          playChunkPhrase(resData.targetText, item.lang, null);
+        });
+      }
+      const clearResBtn = panel.querySelector(".btn-chunk-pron-clear");
+      if (clearResBtn) {
+        clearResBtn.addEventListener("click", () => {
+          chunkPron.results.delete(item.id);
+          renderChunkPanelIntoCard(cardEl, item);
+        });
+      }
     }
 
     const seqBtn = panel.querySelector(".btn-chunk-seq");
@@ -14041,6 +14432,7 @@
     if (closeBtn) {
       closeBtn.addEventListener("click", () => {
         if (chunkSeq.active && chunkSeq.itemId === item.id) stopChunkSeq();
+        if (chunkPron.itemId === item.id) stopChunkPronCheck(false);
         openChunkIds.delete(item.id);
         panel.remove();
         const miniBtn = cardEl.querySelector(".btn-mini-chunk");
