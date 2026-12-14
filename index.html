@@ -7314,11 +7314,14 @@
 
     function evaluatePronunciation(targetText, spokenText, langCode) {
       const langInfo = getLangInfo(langCode);
-      const isCharLevel = !!langInfo.charLevel;
+      const isCharLevel = !!langInfo.charLevel || langCode === "ko-KR";
 
       if (isCharLevel) {
+        const normChar = (ch) => ch.toLowerCase().normalize("NFKC");
         const targetChars = Array.from(targetText).filter(ch => /[\p{L}\p{N}]/u.test(ch));
-        const spokenChars = Array.from(spokenText).filter(ch => /[\p{L}\p{N}]/u.test(ch));
+        const spokenChars = Array.from(spokenText)
+          .filter(ch => /[\p{L}\p{N}]/u.test(ch))
+          .map(normChar);
         if (targetChars.length === 0) {
           return { score: 0, tokensHtml: escapeHtml(targetText), level: "low" };
         }
@@ -7326,7 +7329,7 @@
         let matched = 0;
         const htmlParts = Array.from(targetText).map(ch => {
           if (!/[\p{L}\p{N}]/u.test(ch)) return escapeHtml(ch);
-          const idx = spokenPool.indexOf(ch);
+          const idx = spokenPool.indexOf(normChar(ch));
           if (idx !== -1) {
             spokenPool.splice(idx, 1);
             matched++;
