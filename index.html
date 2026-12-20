@@ -717,15 +717,61 @@
       margin-bottom: 6px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      scroll-behavior: smooth;
     }
     .chip-bar::-webkit-scrollbar { display: none; }
     .chip-bar:empty { display: none; }
 
+    .tag-bar-shell {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .tag-bar-shell.hidden { display: none; }
+    .tag-bar-shell .chip-bar {
+      flex: 1;
+      min-width: 0;
+      margin-bottom: 0;
+      padding: 2px 14px 4px 2px;
+      -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+    }
+
+    .btn-tag-picker-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--blue-border);
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+    }
+    .btn-tag-picker-open:hover { filter: brightness(0.96); }
+    .btn-tag-picker-open:active { transform: scale(0.95); }
+    .btn-tag-picker-open.filtered {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
     .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--sub);
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -741,11 +787,26 @@
     }
     .chip:active { transform: scale(0.96); }
 
+    .chip-count {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--sub);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+    }
+
     .chip.lang-active {
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
       color: #fff;
       border-color: transparent;
       box-shadow: 0 4px 12px rgba(99, 102, 241, 0.30);
+    }
+    .chip.lang-active .chip-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
     }
 
     .chip.tag-active {
@@ -753,6 +814,215 @@
       color: var(--blue);
       border-color: var(--blue-border);
       box-shadow: 0 2px 8px rgba(79, 70, 229, 0.14);
+    }
+    .chip.tag-active .chip-count {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* 🏷️ ボトムシート型クイックタグピッカー */
+    .tag-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .tag-sheet-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+    .tag-sheet {
+      width: 100%;
+      max-width: 700px;
+      max-height: 78vh;
+      background: var(--card-solid);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 10px);
+      animation: sheetSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(36px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .tag-sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 9px auto 4px;
+      flex-shrink: 0;
+    }
+    .tag-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tag-sheet-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag-sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--sub);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tag-sheet-close:active { transform: scale(0.92); }
+    .tag-sheet-search-wrap {
+      padding: 10px 14px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tag-sheet-search {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    .tag-sheet-search:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: var(--surface-elevated);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+    .tag-sheet-list {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tag-sheet-item {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 10px 13px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .tag-sheet-item:hover {
+      border-color: var(--blue-border);
+      background: var(--surface-hover);
+    }
+    .tag-sheet-item:active { transform: scale(0.985); }
+    .tag-sheet-item.active {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      box-shadow: 0 0 0 1px var(--blue-border);
+    }
+    .tag-sheet-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tag-sheet-item-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag-sheet-item.active .tag-sheet-item-name {
+      color: var(--blue);
+    }
+    .tag-sheet-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .tag-sheet-pill-total {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--sub);
+    }
+    .tag-sheet-pill-review {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--red-light);
+      color: var(--red);
+    }
+    .tag-sheet-pill-done {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green);
+    }
+    .tag-sheet-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag-sheet-bar-bg {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .tag-sheet-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #10b981);
+    }
+    .tag-sheet-bar-pct {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--sub);
+      font-variant-numeric: tabular-nums;
+      min-width: 30px;
+      text-align: right;
     }
 
     /* コンパクト統合コントロールバー */
@@ -4050,8 +4320,11 @@
       <!-- 言語フィルターバー（2言語以上あるときのみ表示） -->
       <div class="chip-bar" id="langFilterBar"></div>
 
-      <!-- タグフィルターバー -->
-      <div class="chip-bar" id="tagFilterBar"></div>
+      <!-- タグフィルターバー（左端ピッカー＋横スワイプ） -->
+      <div class="tag-bar-shell hidden" id="tagBarShell">
+        <button type="button" class="btn-tag-picker-open" id="openTagSheetBtn" title="タグを一覧から選ぶ">🏷️ タグ一覧 ▾</button>
+        <div class="chip-bar" id="tagFilterBar"></div>
+      </div>
 
       <!-- コンパクト統合コントロールバー -->
       <div class="controls-compact">
@@ -4420,6 +4693,21 @@
 
       <!-- 画面下部固定アクションバー（反射ノック） -->
       <div id="reflexBottomDock" class="fixed-bottom-dock" aria-label="反射ノック操作バー"></div>
+    </div>
+  </div>
+
+  <!-- 🏷️ ボトムシート型クイックタグピッカー -->
+  <div class="tag-sheet-backdrop" id="tagSheetBackdrop" role="dialog" aria-modal="true" aria-label="タグを選択">
+    <div class="tag-sheet" id="tagSheetPanel">
+      <div class="tag-sheet-handle" aria-hidden="true"></div>
+      <div class="tag-sheet-head">
+        <span class="tag-sheet-title" id="tagSheetTitle">🏷️ タグを選択</span>
+        <button type="button" class="tag-sheet-close" id="closeTagSheetBtn" aria-label="閉じる">✕</button>
+      </div>
+      <div class="tag-sheet-search-wrap" id="tagSheetSearchWrap">
+        <input type="search" class="tag-sheet-search" id="tagSheetSearchInput" placeholder="🔍 タグ名で絞り込み..." autocomplete="off" />
+      </div>
+      <div class="tag-sheet-list" id="tagSheetList"></div>
     </div>
   </div>
 
@@ -7930,6 +8218,14 @@
       return t === currentTag;
     }
 
+    function centerChipInBar(barEl, chipEl) {
+      if (!barEl || !chipEl) return;
+      requestAnimationFrame(() => {
+        const targetLeft = chipEl.offsetLeft - (barEl.clientWidth - chipEl.offsetWidth) / 2;
+        barEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      });
+    }
+
     function renderLangControls() {
       const usedLangCodes = [...new Set(items.map(i => i.lang))];
       const orderedLangs = LANGUAGES.filter(l => usedLangCodes.includes(l.code));
@@ -7945,10 +8241,16 @@
         return;
       }
 
-      const addChip = (label, value) => {
+      const langCounts = new Map();
+      items.forEach(i => langCounts.set(i.lang, (langCounts.get(i.lang) || 0) + 1));
+
+      let activeBtn = null;
+      const addChip = (label, value, count) => {
         const btn = document.createElement("button");
-        btn.className = `chip ${currentLang === value ? "lang-active" : ""}`;
-        btn.textContent = label;
+        btn.type = "button";
+        const isActive = currentLang === value;
+        btn.className = `chip ${isActive ? "lang-active" : ""}`;
+        btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="chip-count">${count}</span>`;
         btn.addEventListener("click", () => {
           currentLang = value;
           practiceLevelManual = false;
@@ -7956,15 +8258,136 @@
           render();
         });
         langFilterBarEl.appendChild(btn);
+        if (isActive) activeBtn = btn;
       };
 
-      addChip("🌐 全言語", "ALL");
-      orderedLangs.forEach(l => addChip(`${l.flag} ${l.label}`, l.code));
+      addChip("🌐 全言語", "ALL", items.length);
+      orderedLangs.forEach(l => addChip(`${l.flag} ${l.label}`, l.code, langCounts.get(l.code) || 0));
+      if (activeBtn) centerChipInBar(langFilterBarEl, activeBtn);
     }
 
+    let lastTagSheetEntries = [];
+    const tagBarShellEl = document.getElementById("tagBarShell");
+    const openTagSheetBtnEl = document.getElementById("openTagSheetBtn");
+    const tagSheetBackdropEl = document.getElementById("tagSheetBackdrop");
+    const tagSheetPanelEl = document.getElementById("tagSheetPanel");
+    const tagSheetTitleEl = document.getElementById("tagSheetTitle");
+    const closeTagSheetBtnEl = document.getElementById("closeTagSheetBtn");
+    const tagSheetSearchWrapEl = document.getElementById("tagSheetSearchWrap");
+    const tagSheetSearchInputEl = document.getElementById("tagSheetSearchInput");
+    const tagSheetListEl = document.getElementById("tagSheetList");
+
+    function closeTagSheet() {
+      if (!tagSheetBackdropEl) return;
+      tagSheetBackdropEl.classList.remove("open");
+    }
+
+    function renderTagSheetItems(queryText = "") {
+      if (!tagSheetListEl) return;
+      const q = (queryText || "").trim().toLowerCase();
+      const filtered = q
+        ? lastTagSheetEntries.filter(e => e.searchText.includes(q))
+        : lastTagSheetEntries;
+
+      tagSheetListEl.innerHTML = "";
+      if (filtered.length === 0) {
+        tagSheetListEl.innerHTML = `<div class="empty" style="padding:20px;">一致するタグがありません</div>`;
+        return;
+      }
+
+      filtered.forEach(entry => {
+        const isActive = currentTag === entry.value;
+        const pct = entry.total > 0 ? Math.round((entry.mastered / entry.total) * 100) : 0;
+        const reviewCount = entry.total - entry.mastered;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tag-sheet-item ${isActive ? "active" : ""}`;
+        const statusPill = reviewCount === 0 && entry.total > 0
+          ? `<span class="tag-sheet-pill-done">✨ 完了</span>`
+          : (reviewCount > 0 ? `<span class="tag-sheet-pill-review">未 ${reviewCount}</span>` : "");
+        btn.innerHTML = `
+          <div class="tag-sheet-item-top">
+            <span class="tag-sheet-item-name">${isActive ? "✓ " : ""}${escapeHtml(entry.label)}</span>
+            <span class="tag-sheet-item-meta">
+              ${statusPill}
+              <span class="tag-sheet-pill-total">${entry.total}件</span>
+            </span>
+          </div>
+          <div class="tag-sheet-bar-row">
+            <div class="tag-sheet-bar-bg"><div class="tag-sheet-bar-fill" style="width:${pct}%"></div></div>
+            <span class="tag-sheet-bar-pct">${pct}%</span>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          currentTag = entry.value;
+          closeTagSheet();
+          render();
+        });
+        tagSheetListEl.appendChild(btn);
+      });
+    }
+
+    function openTagSheet() {
+      if (!tagSheetBackdropEl) return;
+      const langLabel = currentLang === "ALL"
+        ? "全言語"
+        : `${getLangInfo(currentLang).flag} ${getLangInfo(currentLang).label}`;
+      if (tagSheetTitleEl) {
+        tagSheetTitleEl.textContent = `🏷️ タグを選択（${langLabel}）`;
+      }
+      if (tagSheetSearchWrapEl) {
+        tagSheetSearchWrapEl.style.display = lastTagSheetEntries.length >= 6 ? "flex" : "none";
+      }
+      if (tagSheetSearchInputEl) {
+        tagSheetSearchInputEl.value = "";
+      }
+      renderTagSheetItems("");
+      tagSheetBackdropEl.classList.add("open");
+    }
+
+    if (openTagSheetBtnEl) {
+      openTagSheetBtnEl.addEventListener("click", openTagSheet);
+    }
+    if (closeTagSheetBtnEl) {
+      closeTagSheetBtnEl.addEventListener("click", closeTagSheet);
+    }
+    if (tagSheetBackdropEl) {
+      tagSheetBackdropEl.addEventListener("click", (e) => {
+        if (e.target === tagSheetBackdropEl) closeTagSheet();
+      });
+    }
+    if (tagSheetSearchInputEl) {
+      tagSheetSearchInputEl.addEventListener("input", () => {
+        renderTagSheetItems(tagSheetSearchInputEl.value);
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && tagSheetBackdropEl && tagSheetBackdropEl.classList.contains("open")) {
+        closeTagSheet();
+      }
+    });
+
     function renderTagControls(langScopedItems) {
-      const scopedTags = [...new Set(langScopedItems.map(i => (i.tag || "").trim()).filter(Boolean))];
-      const hasUntagged = langScopedItems.some(i => !(i.tag || "").trim());
+      const tagStats = new Map();
+      let untaggedTotal = 0;
+      let untaggedMastered = 0;
+
+      langScopedItems.forEach(i => {
+        const t = (i.tag || "").trim();
+        const isMastered = i.status === "mastered";
+        if (t) {
+          const st = tagStats.get(t) || { total: 0, mastered: 0 };
+          st.total++;
+          if (isMastered) st.mastered++;
+          tagStats.set(t, st);
+        } else {
+          untaggedTotal++;
+          if (isMastered) untaggedMastered++;
+        }
+      });
+
+      const scopedTags = Array.from(tagStats.keys());
+      const hasUntagged = untaggedTotal > 0;
 
       if (currentTag !== "ALL" && currentTag !== "__UNTAGGED__" && !scopedTags.includes(currentTag)) {
         currentTag = "ALL";
@@ -7974,21 +8397,67 @@
       }
 
       tagFilterBarEl.innerHTML = "";
+      lastTagSheetEntries = [];
+
       if (scopedTags.length > 0) {
-        const addChip = (label, value) => {
+        if (tagBarShellEl) tagBarShellEl.classList.remove("hidden");
+        const totalMastered = langScopedItems.filter(i => i.status === "mastered").length;
+
+        lastTagSheetEntries.push({
+          label: "🌐 全タグ",
+          value: "ALL",
+          total: langScopedItems.length,
+          mastered: totalMastered,
+          searchText: "全タグ all"
+        });
+        scopedTags.forEach(tag => {
+          const st = tagStats.get(tag);
+          lastTagSheetEntries.push({
+            label: `# ${tag}`,
+            value: tag,
+            total: st.total,
+            mastered: st.mastered,
+            searchText: tag.toLowerCase()
+          });
+        });
+        if (hasUntagged) {
+          lastTagSheetEntries.push({
+            label: "タグなし",
+            value: "__UNTAGGED__",
+            total: untaggedTotal,
+            mastered: untaggedMastered,
+            searchText: "タグなし untagged"
+          });
+        }
+
+        if (openTagSheetBtnEl) {
+          const tagCount = scopedTags.length + (hasUntagged ? 1 : 0);
+          openTagSheetBtnEl.textContent = `🏷️ 一覧(${tagCount}) ▾`;
+          openTagSheetBtnEl.classList.toggle("filtered", currentTag !== "ALL");
+        }
+
+        let activeChipBtn = null;
+        const addChip = (label, value, count) => {
           const btn = document.createElement("button");
-          btn.className = `chip ${currentTag === value ? "tag-active" : ""}`;
-          btn.textContent = label;
+          btn.type = "button";
+          const isActive = currentTag === value;
+          btn.className = `chip ${isActive ? "tag-active" : ""}`;
+          btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="chip-count">${count}</span>`;
           btn.addEventListener("click", () => {
             currentTag = value;
             render();
           });
           tagFilterBarEl.appendChild(btn);
+          if (isActive) activeChipBtn = btn;
         };
 
-        addChip("全タグ", "ALL");
-        scopedTags.forEach(tag => addChip(`# ${tag}`, tag));
-        if (hasUntagged) addChip("タグなし", "__UNTAGGED__");
+        addChip("全タグ", "ALL", langScopedItems.length);
+        scopedTags.forEach(tag => addChip(`# ${tag}`, tag, tagStats.get(tag).total));
+        if (hasUntagged) addChip("タグなし", "__UNTAGGED__", untaggedTotal);
+
+        if (activeChipBtn) centerChipInBar(tagFilterBarEl, activeChipBtn);
+      } else {
+        if (tagBarShellEl) tagBarShellEl.classList.add("hidden");
       }
 
       const allTags = [...new Set(items.map(i => (i.tag || "").trim()).filter(Boolean))];
