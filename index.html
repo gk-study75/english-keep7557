@@ -1719,6 +1719,11 @@
       background: var(--teal-light);
       color: var(--teal);
     }
+    .exam-level-pill.veryeasy {
+      border-color: var(--green-border);
+      background: var(--green-light);
+      color: var(--green);
+    }
 
     /* 選択練習（通し練習）モード用スタイル */
     .btn.practice-mode-active {
@@ -2654,6 +2659,18 @@
       border-color: transparent;
     }
 
+    .btn-mini-veryeasy {
+      color: var(--green);
+      border-color: var(--green-border);
+      background: var(--green-light);
+    }
+    .btn-mini-veryeasy:hover { filter: brightness(0.95); }
+    .btn-mini-veryeasy.active {
+      background: var(--green);
+      color: #fff;
+      border-color: transparent;
+    }
+
     .btn-mini-mic {
       color: var(--red);
       border-color: var(--red-border);
@@ -2830,6 +2847,38 @@
 
     .preview-polite {
       color: var(--indigo);
+      font-size: 0.76rem;
+      margin-left: 4px;
+    }
+
+    /* 🐣 ベリーイージー（超シンプル・最小限）ボックス */
+    .paraphrase-box.veryeasy-box {
+      background: var(--green-light);
+      border-color: var(--green-border);
+      border-left-color: var(--green);
+    }
+    .paraphrase-box.veryeasy-box .paraphrase-title { color: var(--green); }
+    .paraphrase-box.veryeasy-box .paraphrase-level-tag {
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .paraphrase-box.veryeasy-box .btn-para-mini {
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .paraphrase-box.veryeasy-box .paraphrase-text { color: var(--text); }
+    .paraphrase-box.veryeasy-box .paraphrase-note { color: var(--green); }
+    .paraphrase-box.veryeasy-box .paraphrase-edit-input { border-color: var(--green-border); }
+
+    .btn-veryeasy-btn {
+      color: var(--green);
+      border-color: var(--green-border);
+      background: var(--green-light);
+    }
+    .btn-veryeasy-btn:hover { filter: brightness(0.95); }
+
+    .preview-veryeasy {
+      color: var(--green);
       font-size: 0.76rem;
       margin-left: 4px;
     }
@@ -4407,8 +4456,9 @@
         <div class="practice-level-row">
           <span class="practice-level-label">表現レベル:</span>
           <div class="practice-level-seg" role="group" aria-label="通し練習の表現レベル">
-            <button type="button" class="practice-level-btn active" data-level="polite">✨ 丁寧（標準）</button>
+            <button type="button" class="practice-level-btn" data-level="veryeasy" id="practiceLevelVeryEasyBtn">🐣 超簡単</button>
             <button type="button" class="practice-level-btn" data-level="simple">🌱 易しい</button>
+            <button type="button" class="practice-level-btn active" data-level="polite">✨ 丁寧（標準）</button>
           </div>
         </div>
         <div class="select-practice-run-box">
@@ -4797,7 +4847,7 @@
               <ul class="preview-list" id="previewList"></ul>
             </div>
             <div class="hint">
-              ※「/ きっかけ: 相手のセリフ」「/ 拡張: ロング拡張表現」「/ 言い換え: 易しい表現」「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 音声: audio/en_01.mp3」に対応。数字等は <code>{2泊|3泊}</code> で連動ランダム変動します。
+              ※「/ 超簡単: ベリーイージー」「/ 超簡単読み: カタカナ」「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 言い換え: 易しい表現」「/ 拡張: ロング拡張」「/ きっかけ: 相手のセリフ」「/ 音声: audio/en_01.mp3」に対応。数字等は <code>{2泊|3泊}</code> で連動ランダム変動します。
             </div>
             <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
           </div>
@@ -4821,6 +4871,14 @@
               <input type="text" id="singleSimpleInput" class="text-input" placeholder="例：Sorry for telling you this suddenly at check-in." />
             </div>
             <div id="singlePoliteFields" style="display:none;">
+              <div class="field-group">
+                <label for="singleVeryEasyInput">🐣 ベリーイージー（超シンプル・最小限）※空欄OK</label>
+                <input type="text" id="singleVeryEasyInput" class="text-input" placeholder="例：Выезд — 10 утра." />
+              </div>
+              <div class="field-group">
+                <label for="singleVeryEasyKanaInput">🗣️ ベリーイージーのカタカナ読み ※空欄OK</label>
+                <input type="text" id="singleVeryEasyKanaInput" class="text-input" placeholder="例：ヴィーイズト、ヂェーシチ ウトラー。" />
+              </div>
               <div class="field-group">
                 <label for="singlePoliteInput">⬆️ 本格・丁寧表現（プロ水準）※空欄OK</label>
                 <input type="text" id="singlePoliteInput" class="text-input" placeholder="例：Выезд из номера до 10 утра." />
@@ -5851,6 +5909,15 @@
 
       splitSlashAlternatives(resolvedItem.en).forEach(p => add(p, "別解OK"));
 
+      if (resolvedItem.lang !== "en-US" && typeof resolvedItem.veryEasyEn === "string" && resolvedItem.veryEasyEn.trim()) {
+        const veSplits = splitSlashAlternatives(resolvedItem.veryEasyEn);
+        if (veSplits.length >= 2) {
+          veSplits.forEach(p => add(p, "超簡単OK"));
+        } else {
+          add(resolvedItem.veryEasyEn, "超簡単OK");
+        }
+      }
+
       const para = getParaphraseDisplayInfo(resolvedItem);
       if (para && para.text) {
         splitSlashAlternatives(para.text).forEach(p => add(p, para.mode === "polite" ? "丁寧OK" : "言い換えOK"));
@@ -6056,6 +6123,8 @@
     const editingIdiomIds = new Set();
     const openParaphraseIds = new Set();
     const editingParaphraseIds = new Set();
+    const openVeryEasyIds = new Set();
+    const editingVeryEasyIds = new Set();
     const openExtendedIds = new Set();
     const editingExtendedIds = new Set();
     const openEditDrawerIds = new Set();
@@ -6168,6 +6237,8 @@
     const singleEnLabelEl = document.getElementById("singleEnLabel");
     const singleSimpleFieldEl = document.getElementById("singleSimpleField");
     const singlePoliteFieldsEl = document.getElementById("singlePoliteFields");
+    const singleVeryEasyInput = document.getElementById("singleVeryEasyInput");
+    const singleVeryEasyKanaInput = document.getElementById("singleVeryEasyKanaInput");
     const singlePoliteInput = document.getElementById("singlePoliteInput");
     const singlePoliteKanaInput = document.getElementById("singlePoliteKanaInput");
     const singleIdiomInput = document.getElementById("singleIdiomInput");
@@ -6358,6 +6429,8 @@
           bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
           idioms: sanitizeIdioms(i.idioms),
           simpleEn: sanitizeText(i.simpleEn) || undefined,
+          veryEasyEn: sanitizeText(i.veryEasyEn) || undefined,
+          veryEasyKana: sanitizeText(i.veryEasyKana) || undefined,
           kana: sanitizeText(i.kana) || undefined,
           politeEn: sanitizeText(i.politeEn) || undefined,
           politeKana: sanitizeText(i.politeKana) || undefined,
@@ -6396,6 +6469,8 @@
         editingIdiomIds.delete(id);
         openParaphraseIds.delete(id);
         editingParaphraseIds.delete(id);
+        openVeryEasyIds.delete(id);
+        editingVeryEasyIds.delete(id);
         openExtendedIds.delete(id);
         editingExtendedIds.delete(id);
         openEditDrawerIds.delete(id);
@@ -6435,6 +6510,8 @@
         textHasSlots(item.jp) ||
         textHasSlots(item.en) ||
         textHasSlots(item.simpleEn) ||
+        textHasSlots(item.veryEasyEn) ||
+        textHasSlots(item.veryEasyKana) ||
         textHasSlots(item.politeEn) ||
         textHasSlots(item.kana) ||
         textHasSlots(item.politeKana) ||
@@ -6477,6 +6554,8 @@
         jp: applySlotsToText(item.jp, item.id),
         en: applySlotsToText(item.en, item.id),
         simpleEn: typeof item.simpleEn === "string" ? applySlotsToText(item.simpleEn, item.id) : item.simpleEn,
+        veryEasyEn: typeof item.veryEasyEn === "string" ? applySlotsToText(item.veryEasyEn, item.id) : item.veryEasyEn,
+        veryEasyKana: typeof item.veryEasyKana === "string" ? applySlotsToText(item.veryEasyKana, item.id) : item.veryEasyKana,
         politeEn: typeof item.politeEn === "string" ? applySlotsToText(item.politeEn, item.id) : item.politeEn,
         kana: typeof item.kana === "string" ? applySlotsToText(item.kana, item.id) : item.kana,
         politeKana: typeof item.politeKana === "string" ? applySlotsToText(item.politeKana, item.id) : item.politeKana,
@@ -7283,12 +7362,12 @@
           isOriginalEn: false
         };
       }
-      const effectiveLevel = (levelPref === "polite" || levelPref === "simple")
+      const effectiveLevel = (levelPref === "veryeasy" || levelPref === "polite" || levelPref === "simple")
         ? levelPref
         : getDefaultLevelForLang(item.lang);
 
       if (isEnglish) {
-        if (effectiveLevel === "simple") {
+        if (effectiveLevel === "simple" || effectiveLevel === "veryeasy") {
           const para = getParaphraseDisplayInfo(item);
           return {
             text: (para.text && para.text.trim()) ? para.text.trim() : item.en,
@@ -7308,7 +7387,18 @@
         };
       }
 
-      // 英語以外（ロシア語など）
+      // 英語以外（中国語・韓国語・スペイン語・フランス語・イタリア語・ロシア語など）
+      const hasVeryEasy = typeof item.veryEasyEn === "string" && item.veryEasyEn.trim().length > 0;
+      if (effectiveLevel === "veryeasy" && hasVeryEasy) {
+        return {
+          text: item.veryEasyEn.trim(),
+          kana: (typeof item.veryEasyKana === "string" && item.veryEasyKana.trim())
+            ? item.veryEasyKana.trim()
+            : (item.kana || ""),
+          level: "veryeasy",
+          isOriginalEn: false
+        };
+      }
       const hasPolite = typeof item.politeEn === "string" && item.politeEn.trim().length > 0;
       if (effectiveLevel === "polite" && hasPolite) {
         return {
@@ -7336,6 +7426,13 @@
     }
 
     function updatePracticeLevelButtons() {
+      const veBtn = document.getElementById("practiceLevelVeryEasyBtn");
+      if (veBtn) {
+        veBtn.style.display = currentLang === "en-US" ? "none" : "";
+      }
+      if (currentLang === "en-US" && practiceLevelPref === "veryeasy") {
+        practiceLevelPref = "simple";
+      }
       document.querySelectorAll(".practice-level-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.level === practiceLevelPref);
       });
@@ -7490,15 +7587,18 @@
       const shufTag = autoPlayState.shuffle ? "🔀 " : "";
       autoPlayStatusTextEl.textContent = `${icon} ${shufTag}${prefix}${autoPlayState.index + 1} / ${autoPlayState.queue.length}（${langInfo.flag} ${langInfo.label}）`;
 
+      const hasVeryEasyInQueue = autoPlayState.queue.some(item => item.lang !== "en-US" && typeof item.veryEasyEn === "string" && item.veryEasyEn.trim().length > 0);
       const hasExtendedInQueue = autoPlayState.queue.some(item => typeof item.extendedEn === "string" && item.extendedEn.trim().length > 0);
-      const hasSwitchable = hasExtendedInQueue || autoPlayState.queue.some(item =>
+      const hasSwitchable = hasVeryEasyInQueue || hasExtendedInQueue || autoPlayState.queue.some(item =>
         item.lang === "en-US" || (typeof item.politeEn === "string" && item.politeEn.trim().length > 0)
       );
       autoPlayLevelBtnEl.style.display = hasSwitchable ? "inline-block" : "none";
-      autoPlayLevelBtnEl.textContent = autoPlayState.level === "extended"
-        ? "🚀 ロング"
-        : (autoPlayState.level === "polite" ? "✨ 丁寧" : "🌱 易しい");
-      autoPlayLevelBtnEl.classList.toggle("active", autoPlayState.level === "polite" || autoPlayState.level === "extended");
+      autoPlayLevelBtnEl.textContent = autoPlayState.level === "veryeasy"
+        ? "🐣 超簡単"
+        : (autoPlayState.level === "extended"
+          ? "🚀 ロング"
+          : (autoPlayState.level === "polite" ? "✨ 丁寧" : "🌱 易しい"));
+      autoPlayLevelBtnEl.classList.toggle("active", autoPlayState.level === "polite" || autoPlayState.level === "extended" || autoPlayState.level === "veryeasy");
 
       if (isReflexKnock && cur.prompt) {
         autoPlayNowJpEl.textContent = `💬 相手: ${cur.prompt}`;
@@ -8423,6 +8523,8 @@
             const left = parts[0].trim();
             const second = parts[1].trim();
             let simpleEn;
+            let veryEasyEn;
+            let veryEasyKana;
             let kana;
             let politeEn;
             let politeKana;
@@ -8450,6 +8552,10 @@
                   simpleAudioUrl = normalizeAudioPath(ext.replace(/^(?:🎵\s*|🔄\s*)?(?:言い換え音声|簡単音声|易しい音声|simple_?audio|easy_?audio)\s*[:：=]\s*/i, ""));
                 } else if (/^(?:🎵\s*)?(?:音声|基本音声|音声パス|audio|audio_?url|mp3|voice)\s*[:：=]\s*/i.test(ext)) {
                   audioUrl = normalizeAudioPath(ext.replace(/^(?:🎵\s*)?(?:音声|基本音声|音声パス|audio|audio_?url|mp3|voice)\s*[:：=]\s*/i, ""));
+                } else if (/^(?:🐣\s*|🗣️\s*)?(?:超簡単読み|ベリーイージー読み|超易しい読み|very_?easy_?kana|ve_?kana)\s*[:：=]\s*/i.test(ext)) {
+                  veryEasyKana = ext.replace(/^(?:🐣\s*|🗣️\s*)?(?:超簡単読み|ベリーイージー読み|超易しい読み|very_?easy_?kana|ve_?kana)\s*[:：=]\s*/i, "").trim();
+                } else if (/^(?:🐣\s*)?(?:超簡単|ベリーイージー|超易しい|very_?easy|veryeasy|ve)\s*[:：=]\s*/i.test(ext)) {
+                  veryEasyEn = ext.replace(/^(?:🐣\s*)?(?:超簡単|ベリーイージー|超易しい|very_?easy|veryeasy|ve)\s*[:：=]\s*/i, "").trim();
                 } else if (/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i.test(ext)) {
                   simpleEn = ext.replace(/^(?:simple|easy|paraphrase|言い換え|簡単)\s*[:：=]\s*/i, "").trim();
                 } else if (/^(?:🗣️\s*|⬆️\s*)?(?:本格読み|丁寧読み|上級読み|本格発音|丁寧発音|polite_?kana|formal_?kana)\s*[:：=]\s*/i.test(ext)) {
@@ -8470,8 +8576,8 @@
             if (left && second) {
               parsedPairs.push(
                 isSwap
-                  ? { jp: second, en: left, idioms, simpleEn, extendedEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
-                  : { jp: left, en: second, idioms, simpleEn, extendedEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
+                  ? { jp: second, en: left, idioms, simpleEn, veryEasyEn, veryEasyKana, extendedEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
+                  : { jp: left, en: second, idioms, simpleEn, veryEasyEn, veryEasyKana, extendedEn, kana, politeEn, politeKana, prompt: promptText, promptJp: promptJpText, audioUrl, politeAudioUrl, simpleAudioUrl }
               );
             }
           }
@@ -8523,10 +8629,11 @@
       const sample = uniqueNew.slice(0, 3);
       previewListEl.innerHTML = sample.map(p => {
         const kanaPreview = p.kana ? `<div class="preview-kana">🗣️ ${escapeHtml(p.kana)}</div>` : "";
+        const veryEasyPreview = p.veryEasyEn ? `<div class="preview-veryeasy">🐣 超簡単: ${escapeHtml(p.veryEasyEn)}</div>` : "";
         const politePreview = p.politeEn ? `<div class="preview-polite">⬆️ 丁寧: ${escapeHtml(p.politeEn)}</div>` : "";
         const audioTags = [p.audioUrl, p.politeAudioUrl, p.simpleAudioUrl].filter(Boolean);
         const audioPreview = audioTags.length ? `<div class="preview-audio">🎵 ${escapeHtml(audioTags.join(" / "))}</div>` : "";
-        return `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span>${kanaPreview}${politePreview}${audioPreview}</li>`;
+        return `<li>${escapeHtml(p.jp)} → <span class="preview-en">${escapeHtml(p.en)}</span>${kanaPreview}${veryEasyPreview}${politePreview}${audioPreview}</li>`;
       }).join("") + (uniqueNew.length > 3 ? `<li>…ほか ${uniqueNew.length - 3}件</li>` : "");
     }
 
@@ -8991,6 +9098,66 @@
       `;
     }
 
+    function renderVeryEasyBoxHtml(item) {
+      if (item.lang === "en-US" || !openVeryEasyIds.has(item.id)) return "";
+      const langInfo = getLangInfo(item.lang);
+      const isEditing = editingVeryEasyIds.has(item.id);
+      const currentVal = (typeof item.veryEasyEn === "string" && item.veryEasyEn.trim()) ? item.veryEasyEn.trim() : "";
+      const currentKana = (typeof item.veryEasyKana === "string" && item.veryEasyKana.trim()) ? item.veryEasyKana.trim() : "";
+
+      if (isEditing) {
+        return `
+          <div class="paraphrase-box veryeasy-box">
+            <div class="paraphrase-header">
+              <span class="paraphrase-title">🐣 ベリーイージーを編集 <span class="paraphrase-level-tag">超シンプル</span></span>
+            </div>
+            <div class="paraphrase-editor">
+              <input type="text" class="paraphrase-edit-input ve-in-text" placeholder="単語・超短文の超シンプル表現を入力（空欄で削除）" value="${escapeHtml(currentVal)}" />
+              <input type="text" class="paraphrase-edit-input ve-in-kana" placeholder="🗣️ ベリーイージーのカタカナ発音ガイド（空欄OK）" value="${escapeHtml(currentKana)}" />
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-sm btn-primary btn-ve-save" style="color:#fff;">保存</button>
+                <button type="button" class="btn-sm btn-ve-cancel">閉じる</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!currentVal) {
+        return `
+          <div class="paraphrase-box veryeasy-box">
+            <div class="paraphrase-header">
+              <span class="paraphrase-title">🐣 ベリーイージー <span class="paraphrase-level-tag">超シンプル</span></span>
+              <div class="paraphrase-actions">
+                <button type="button" class="btn-para-mini btn-ve-edit">✏️ 登録</button>
+                <button type="button" class="btn-para-mini btn-ve-close">✕</button>
+              </div>
+            </div>
+            <div class="paraphrase-note">まだベリーイージー表現が未登録です。「✏️ 登録」から追加できます。</div>
+          </div>
+        `;
+      }
+
+      const veKanaHtml = (showKanaOptEl.checked && currentKana)
+        ? `<div class="kana-guide-line"><span class="kana-guide-icon">🗣️</span>${escapeHtml(currentKana)}</div>`
+        : "";
+
+      return `
+        <div class="paraphrase-box veryeasy-box">
+          <div class="paraphrase-header">
+            <span class="paraphrase-title">🐣 ベリーイージー <span class="paraphrase-level-tag">超シンプル</span></span>
+            <div class="paraphrase-actions">
+              <button type="button" class="btn-para-mini btn-ve-speak" title="ベリーイージーを発音">🔊</button>
+              <button type="button" class="btn-para-mini btn-ve-edit" title="編集">✏️</button>
+              <button type="button" class="btn-para-mini btn-ve-close" title="閉じる">✕</button>
+            </div>
+          </div>
+          <div class="paraphrase-text ${langInfo.rtl ? "rtl" : ""}">${escapeHtml(currentVal)}</div>
+          ${veKanaHtml}
+        </div>
+      `;
+    }
+
     function renderParaphraseBoxHtml(item) {
       if (!openParaphraseIds.has(item.id)) return "";
 
@@ -9417,6 +9584,8 @@
         const isEditDrawerOpen = openEditDrawerIds.has(item.id);
         const micMiniLabel = isListening ? "⏹️ 停止" : "🎤 判定";
         const isEnglish = item.lang === "en-US";
+        const hasVeryEasyText = !isEnglish && typeof item.veryEasyEn === "string" && item.veryEasyEn.trim().length > 0;
+        const isVeryEasyOpen = openVeryEasyIds.has(item.id);
         const hasPoliteText = !isEnglish && (
           (typeof item.politeEn === "string" && item.politeEn.trim().length > 0) ||
           (typeof item.simpleEn === "string" && item.simpleEn.trim().length > 0)
@@ -9566,6 +9735,7 @@
               <button type="button" class="btn-sm btn-audio-edit-btn ${hasAnyAudio ? "has-audio" : ""}">🎵 音声</button>
               <button type="button" class="btn-sm btn-text-edit-btn">✏️ 本文・🎲変数</button>
               <button type="button" class="btn-sm btn-kana-btn">🗣️ 読み</button>
+              ${!isEnglish ? `<button type="button" class="btn-sm btn-veryeasy-btn">🐣 超簡単</button>` : ""}
               ${!isEnglish ? `<button type="button" class="btn-sm btn-polite-btn">⬆️ 丁寧表現</button>` : ""}
               <button type="button" class="btn-sm btn-idiom-btn">💡 イディオム</button>
               <button type="button" class="btn-sm btn-tag-edit">🏷️ タグ</button>
@@ -9598,12 +9768,14 @@
                   ${resolved._hasSlots ? `<button type="button" class="btn-mini btn-mini-slot" title="変数スロットの条件をランダム変更">🎲</button>` : ""}
                   ${isJpFront && !item.revealed ? `<button type="button" class="btn-mini btn-mini-hint ${hintLevel > 0 ? "active" : ""}" title="虫食い・頭文字ヒントを段階表示">🧩</button>` : ""}
                   ${hasExtendedText ? `<button type="button" class="btn-mini btn-mini-ext ${openExtendedIds.has(item.id) ? "active" : ""}" title="とっさのひと言＋接続詞のロング拡張を表示">🚀 拡張</button>` : ""}
+                  ${hasVeryEasyText ? `<button type="button" class="btn-mini btn-mini-veryeasy ${isVeryEasyOpen ? "active" : ""}" title="さらにシンプルで易しいベリーイージー表現を表示">🐣 超簡単</button>` : ""}
                   ${showParaMiniBtn ? `<button type="button" class="btn-mini ${paraMiniBtnClass} ${isParaOpen ? "active" : ""}" title="${paraMiniBtnTitle}">${paraMiniBtnLabel}</button>` : ""}
                   <button type="button" class="btn-mini btn-mini-speak" title="音声を聞く">🔊</button>
                   <button type="button" class="btn-mini btn-mini-mic ${isListening ? "listening" : ""}" title="発音判定">${micMiniLabel}</button>
                 </div>
               </div>
               ${cardHintBoxHtml}
+              ${renderVeryEasyBoxHtml(resolved)}
               ${renderExtendedBoxHtml(resolved)}
               ${renderParaphraseBoxHtml(resolved)}
               ${renderPronPanelHtml(item, langInfo)}
@@ -9727,6 +9899,68 @@
           if (extCancelBtn) {
             extCancelBtn.addEventListener("click", () => {
               editingExtendedIds.delete(item.id);
+              render();
+            });
+          }
+        }
+
+        const miniVeBtn = div.querySelector(".btn-mini-veryeasy");
+        if (miniVeBtn) {
+          miniVeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (openVeryEasyIds.has(item.id)) {
+              openVeryEasyIds.delete(item.id);
+              editingVeryEasyIds.delete(item.id);
+            } else {
+              openVeryEasyIds.add(item.id);
+            }
+            render();
+          });
+        }
+
+        const veBoxEl = div.querySelector(".veryeasy-box");
+        if (veBoxEl) {
+          veBoxEl.addEventListener("click", (e) => e.stopPropagation());
+          const veSpeakBtn = veBoxEl.querySelector(".btn-ve-speak");
+          if (veSpeakBtn) {
+            veSpeakBtn.addEventListener("click", () => {
+              if (listeningItemId) stopRecognition();
+              if (resolved.veryEasyEn) speak(resolved.veryEasyEn, item.lang);
+            });
+          }
+          const veEditBtn = veBoxEl.querySelector(".btn-ve-edit");
+          if (veEditBtn) {
+            veEditBtn.addEventListener("click", () => {
+              editingVeryEasyIds.add(item.id);
+              render();
+            });
+          }
+          const veCloseBtn = veBoxEl.querySelector(".btn-ve-close");
+          if (veCloseBtn) {
+            veCloseBtn.addEventListener("click", () => {
+              openVeryEasyIds.delete(item.id);
+              editingVeryEasyIds.delete(item.id);
+              render();
+            });
+          }
+          const veSaveBtn = veBoxEl.querySelector(".btn-ve-save");
+          if (veSaveBtn) {
+            veSaveBtn.addEventListener("click", () => {
+              const val = sanitizeText(veBoxEl.querySelector(".ve-in-text").value);
+              const kanaVal = sanitizeText(veBoxEl.querySelector(".ve-in-kana").value);
+              if (val) item.veryEasyEn = val;
+              else delete item.veryEasyEn;
+              if (kanaVal) item.veryEasyKana = kanaVal;
+              else delete item.veryEasyKana;
+              editingVeryEasyIds.delete(item.id);
+              saveItems();
+              render();
+            });
+          }
+          const veCancelBtn = veBoxEl.querySelector(".btn-ve-cancel");
+          if (veCancelBtn) {
+            veCancelBtn.addEventListener("click", () => {
+              editingVeryEasyIds.delete(item.id);
               render();
             });
           }
@@ -10171,6 +10405,15 @@
             saveItems();
             render();
           });
+
+          const drawerVeBtn = drawerEl.querySelector(".btn-veryeasy-btn");
+          if (drawerVeBtn) {
+            drawerVeBtn.addEventListener("click", () => {
+              openVeryEasyIds.add(item.id);
+              editingVeryEasyIds.add(item.id);
+              render();
+            });
+          }
 
           const drawerPoliteBtn = drawerEl.querySelector(".btn-polite-btn");
           if (drawerPoliteBtn) {
@@ -10995,8 +11238,8 @@
             ${tagBadge}
             ${statusBadge}
             ${prevRecBadge}
-            ${(item.lang === "en-US" || (paraInfo.mode === "polite" && paraInfo.text))
-              ? `<button type="button" class="exam-level-pill ${targetForExam.level === "simple" ? "simple" : ""}" id="examToggleLevelBtn" title="タップで表現レベルを切替">${targetForExam.level === "polite" ? "✨ 丁寧・標準" : "🌱 易しい"}</button>`
+            ${(item.lang === "en-US" || (paraInfo.mode === "polite" && paraInfo.text) || (item.lang !== "en-US" && item.veryEasyEn))
+              ? `<button type="button" class="exam-level-pill ${targetForExam.level === "veryeasy" ? "veryeasy" : (targetForExam.level === "simple" ? "simple" : "")}" id="examToggleLevelBtn" title="タップで表現レベルを切替">${targetForExam.level === "veryeasy" ? "🐣 超簡単" : (targetForExam.level === "polite" ? "✨ 丁寧・標準" : "🌱 易しい")}</button>`
               : ""}
           </div>
           <div class="exam-q-prompt-label">次の日本語を「${langInfo.label}」で発音してください</div>
@@ -11188,7 +11431,16 @@
         const examToggleLevelBtn = document.getElementById("examToggleLevelBtn");
         if (examToggleLevelBtn) {
           examToggleLevelBtn.addEventListener("click", () => {
-            examState.level = examState.level === "polite" ? "simple" : "polite";
+            if (item.lang === "en-US") {
+              examState.level = examState.level === "polite" ? "simple" : "polite";
+            } else {
+              const avail = [];
+              if (item.veryEasyEn && item.veryEasyEn.trim()) avail.push("veryeasy");
+              avail.push("simple");
+              if (item.politeEn && item.politeEn.trim()) avail.push("polite");
+              const curIdx = avail.indexOf(targetForExam.level);
+              examState.level = avail[(curIdx + 1) % avail.length];
+            }
             examState.currentAttempt = null;
             renderExamView();
           });
@@ -11721,7 +11973,8 @@
     // 通し練習の表現レベル切替ボタン
     document.querySelectorAll(".practice-level-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        practiceLevelPref = btn.dataset.level === "simple" ? "simple" : "polite";
+        const lv = btn.dataset.level;
+        practiceLevelPref = (lv === "veryeasy" || lv === "simple" || lv === "polite") ? lv : "polite";
         practiceLevelManual = true;
         render();
       });
@@ -11819,8 +12072,12 @@
 
     autoPlayLevelBtnEl.addEventListener("click", () => {
       if (!autoPlayState.active || !autoPlayState.queue.length) return;
+      const hasVE = autoPlayState.queue.some(i => i.lang !== "en-US" && typeof i.veryEasyEn === "string" && i.veryEasyEn.trim().length > 0);
       const hasExt = autoPlayState.queue.some(i => typeof i.extendedEn === "string" && i.extendedEn.trim().length > 0);
-      const levels = hasExt ? ["polite", "extended", "simple"] : ["polite", "simple"];
+      const levels = [];
+      if (hasVE) levels.push("veryeasy");
+      levels.push("simple", "polite");
+      if (hasExt) levels.push("extended");
       const curIdx = levels.indexOf(autoPlayState.level);
       autoPlayState.level = levels[(curIdx + 1) % levels.length];
       enqueueSeamlessPlayback(autoPlayState.index);
@@ -12021,6 +12278,12 @@
         if (uniqueNew[i].simpleEn) {
           newObj.simpleEn = uniqueNew[i].simpleEn;
         }
+        if (uniqueNew[i].veryEasyEn) {
+          newObj.veryEasyEn = uniqueNew[i].veryEasyEn;
+        }
+        if (uniqueNew[i].veryEasyKana) {
+          newObj.veryEasyKana = uniqueNew[i].veryEasyKana;
+        }
         if (uniqueNew[i].kana) {
           newObj.kana = uniqueNew[i].kana;
         }
@@ -12066,6 +12329,8 @@
       const en = sanitizeText(singleEnInput.value);
       const kana = sanitizeText(singleKanaInput.value);
       const simpleEn = sanitizeText(singleSimpleInput.value);
+      const veryEasyEn = singleVeryEasyInput ? sanitizeText(singleVeryEasyInput.value) : "";
+      const veryEasyKana = singleVeryEasyKanaInput ? sanitizeText(singleVeryEasyKanaInput.value) : "";
       const politeEn = sanitizeText(singlePoliteInput.value);
       const politeKana = sanitizeText(singlePoliteKanaInput.value);
       const extendedVal = singleExtendedInput ? sanitizeText(singleExtendedInput.value) : "";
@@ -12107,6 +12372,12 @@
       if (kana) {
         newObj.kana = kana;
       }
+      if (veryEasyEn) {
+        newObj.veryEasyEn = veryEasyEn;
+      }
+      if (veryEasyKana) {
+        newObj.veryEasyKana = veryEasyKana;
+      }
       if (politeEn) {
         newObj.politeEn = politeEn;
       }
@@ -12137,6 +12408,8 @@
       singleEnInput.value = "";
       singleKanaInput.value = "";
       singleSimpleInput.value = "";
+      if (singleVeryEasyInput) singleVeryEasyInput.value = "";
+      if (singleVeryEasyKanaInput) singleVeryEasyKanaInput.value = "";
       singlePoliteInput.value = "";
       singlePoliteKanaInput.value = "";
       singleIdiomInput.value = "";
@@ -12199,6 +12472,8 @@
               bestScore: typeof i.bestScore === "number" ? i.bestScore : null,
               idioms: sanitizeIdioms(i.idioms),
               simpleEn: sanitizeText(i.simpleEn) || undefined,
+          veryEasyEn: sanitizeText(i.veryEasyEn) || undefined,
+          veryEasyKana: sanitizeText(i.veryEasyKana) || undefined,
           kana: sanitizeText(i.kana) || undefined,
           politeEn: sanitizeText(i.politeEn) || undefined,
           politeKana: sanitizeText(i.politeKana) || undefined,
@@ -12236,6 +12511,8 @@
                 if (!existing.politeAudioUrl && inc.politeAudioUrl) { existing.politeAudioUrl = inc.politeAudioUrl; changed = true; }
                 if (!existing.simpleAudioUrl && inc.simpleAudioUrl) { existing.simpleAudioUrl = inc.simpleAudioUrl; changed = true; }
                 if (!existing.simpleEn && inc.simpleEn) { existing.simpleEn = inc.simpleEn; changed = true; }
+                if (!existing.veryEasyEn && inc.veryEasyEn) { existing.veryEasyEn = inc.veryEasyEn; changed = true; }
+                if (!existing.veryEasyKana && inc.veryEasyKana) { existing.veryEasyKana = inc.veryEasyKana; changed = true; }
                 if ((!existing.idioms || existing.idioms.length === 0) && inc.idioms && inc.idioms.length > 0) { existing.idioms = inc.idioms; changed = true; }
                 if (changed) enrichedCount++;
               } else {
