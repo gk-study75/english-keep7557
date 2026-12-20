@@ -1912,8 +1912,205 @@
       opacity: 0.65;
       cursor: default;
     }
+    #studyView {
+      padding-bottom: 84px;
+    }
     #studyView.has-practice-dock {
-      padding-bottom: 92px;
+      padding-bottom: 96px;
+    }
+    #studyView.has-practice-dock .bottom-nav-dock {
+      display: none !important;
+    }
+
+    /* 📱 画面最下部 固定ナビゲーションバー */
+    .bottom-nav-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.14);
+    }
+    [data-theme="dark"] .bottom-nav-dock {
+      background: rgba(15, 23, 42, 0.94);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.52);
+    }
+    .bottom-nav-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .bottom-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sub);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .bottom-nav-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .bottom-nav-btn:active {
+      transform: scale(0.94);
+    }
+    .bottom-nav-btn.active {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue-border);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.16);
+    }
+    .bottom-nav-icon {
+      font-size: 1.12rem;
+      line-height: 1.1;
+    }
+    .bottom-nav-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    /* 🗂️ ボトムシート型ツール＆設定モーダル */
+    .tool-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: rgba(15, 23, 42, 0.50);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .tool-sheet-backdrop.open {
+      display: flex;
+    }
+    .tool-sheet {
+      width: 100%;
+      max-width: 700px;
+      max-height: 86vh;
+      background: var(--card-solid);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.30);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+      animation: sheetSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tool-sheet-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 15px 20px;
+    }
+    .tool-sheet-body .panel-area {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* ⚙️ 設定パネル内セクション */
+    .settings-group {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .settings-group:last-child {
+      margin-bottom: 0;
+    }
+    .settings-group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+    .settings-row:first-of-type {
+      padding-top: 2px;
+    }
+    .settings-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .settings-row-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .settings-row-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--sub);
+    }
+    .settings-inline-select {
+      width: auto;
+      min-width: 112px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .settings-toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .settings-toggle-wrap input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue);
+      margin: 0;
+      cursor: pointer;
+    }
+    #azureSettingsMount .panel-area {
+      display: block !important;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
     }
 
     .practice-tag-bulk-box {
@@ -4154,169 +4351,6 @@
         </div>
       </div>
 
-      <!-- 登録 ＆ タグ管理 ＆ バックアップ管理 -->
-      <div class="card">
-        <div class="tool-row">
-          <button class="toggle-link" id="toggleImportBtn">＋ 追加</button>
-          <button class="toggle-link" id="toggleTagManageBtn">🏷️ タグ管理</button>
-          <button class="toggle-link" id="toggleBackupBtn">💾 バックアップ</button>
-        </div>
-
-        <!-- 登録パネル -->
-        <div class="panel-area" id="importArea">
-          <div class="mode-switch">
-            <button type="button" class="mode-btn active" data-mode="bulk">📋 コピペ一括登録</button>
-            <button type="button" class="mode-btn" data-mode="single">✏️ 1件クイック追加</button>
-          </div>
-
-          <div class="form-grid">
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="bulkLangSelect">言語</label>
-              <select id="bulkLangSelect" class="select-input"></select>
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="bulkTagInput">タグ（ジャンル）※空欄OK</label>
-              <input type="text" id="bulkTagInput" class="text-input" placeholder="例：接客、宿泊税、英検" />
-            </div>
-          </div>
-          <div class="tag-suggestions" id="tagSuggestions"></div>
-
-          <!-- 一括登録 -->
-          <div id="bulkModeArea">
-            <div class="bulk-toolbar">
-              <button type="button" class="btn-paste" id="pasteClipboardBtn">📋 貼り付け</button>
-              <label class="opt-check">
-                <input type="checkbox" id="twoLineMode" /> 2行セット（日→改行→外）
-              </label>
-              <label class="opt-check">
-                <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
-              </label>
-            </div>
-            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例（英語以外）：&#10;チェックアウトは10時です。 / Выезд до 10 утра. / 読み: ヴィーイズト ダ ヂシチー ウトラー。 / 本格: Выезд из номера до 10 утра. / 本格読み: ヴィーイズト イズ ノーミラ ダ ヂシチー ウトラー。"></textarea>
-            <div class="preview-box" id="previewBox">
-              <div class="preview-summary" id="previewSummary"></div>
-              <ul class="preview-list" id="previewList"></ul>
-            </div>
-            <div class="hint">
-              ※「/ きっかけ: 相手のセリフ」「/ 拡張: ロング拡張表現」「/ 言い換え: 易しい表現」「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 音声: audio/en_01.mp3」に対応。数字等は <code>{2泊|3泊}</code> で連動ランダム変動します。
-            </div>
-            <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
-          </div>
-
-          <!-- 1件クイック追加 -->
-          <div id="singleModeArea" style="display:none;">
-            <div class="field-group">
-              <label for="singleJpInput">日本語</label>
-              <input type="text" id="singleJpInput" class="text-input" placeholder="例：チェックイン時に突然のご案内となり恐縮です。" />
-            </div>
-            <div class="field-group">
-              <label for="singleEnInput" id="singleEnLabel">外国語（英検2級〜準1級レベル）</label>
-              <input type="text" id="singleEnInput" class="text-input" placeholder="例：Apologies for springing this on you at check-in." />
-            </div>
-            <div class="field-group">
-              <label for="singleKanaInput">🗣️ カタカナ発音ガイド ※他言語に便利・空欄OK</label>
-              <input type="text" id="singleKanaInput" class="text-input" placeholder="例：ダブロー パジャーラヴァチ！" />
-            </div>
-            <div class="field-group" id="singleSimpleField">
-              <label for="singleSimpleInput">🔄 やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
-              <input type="text" id="singleSimpleInput" class="text-input" placeholder="例：Sorry for telling you this suddenly at check-in." />
-            </div>
-            <div id="singlePoliteFields" style="display:none;">
-              <div class="field-group">
-                <label for="singlePoliteInput">⬆️ 本格・丁寧表現（プロ水準）※空欄OK</label>
-                <input type="text" id="singlePoliteInput" class="text-input" placeholder="例：Выезд из номера до 10 утра." />
-              </div>
-              <div class="field-group">
-                <label for="singlePoliteKanaInput">🗣️ 本格表現のカタカナ読み ※空欄OK</label>
-                <input type="text" id="singlePoliteKanaInput" class="text-input" placeholder="例：ヴィーイズト イズ ノーミラ ダ ヂシチー ウトラー。" />
-              </div>
-            </div>
-            <div class="field-group">
-              <label for="singleIdiomInput">ピックアップ慣用表現・意味 ※空欄なら自動検出</label>
-              <input type="text" id="singleIdiomInput" class="text-input" placeholder="例：spring ... on: 〜に突然伝える" />
-            </div>
-            <div class="form-grid" style="margin-bottom:8px;">
-              <div class="field-group" style="margin-bottom:0;">
-                <label for="singlePromptInput">💬 相手のセリフ（きっかけ）※反射ノック用・空欄OK</label>
-                <input type="text" id="singlePromptInput" class="text-input" placeholder="例：Sorry, I can't find my passport..." />
-              </div>
-              <div class="field-group" style="margin-bottom:0;">
-                <label for="singlePromptJpInput">💬 相手のセリフ訳 ※空欄OK</label>
-                <input type="text" id="singlePromptJpInput" class="text-input" placeholder="例：すみません、パスポートが見つからなくて…" />
-              </div>
-            </div>
-            <div class="field-group">
-              <label for="singleExtendedInput">🚀 ロング拡張（とっさのひと言＋接続詞で2〜3文）※空欄OK</label>
-              <input type="text" id="singleExtendedInput" class="text-input" placeholder="例：Sure thing—let me check right away. In the meantime, ..." />
-            </div>
-            <div class="form-grid" style="margin-bottom:8px;">
-              <div class="field-group" style="margin-bottom:0;">
-                <label for="singleAudioInput">🎵 オリジナル音声パス ※空欄OK</label>
-                <input type="text" id="singleAudioInput" class="text-input" placeholder="例：audio/en_01.mp3" />
-              </div>
-              <div class="field-group" style="margin-bottom:0;">
-                <label for="singleAltAudioInput" id="singleAltAudioLabel">🎵 言い換え音声パス ※空欄OK</label>
-                <input type="text" id="singleAltAudioInput" class="text-input" placeholder="例：audio/en_01_simple.mp3" />
-              </div>
-            </div>
-            <button class="btn btn-primary" id="addSingleBtn">1件追加する</button>
-          </div>
-        </div>
-
-        <!-- 🏷️ タグ管理（一括変更・削除）パネル -->
-        <div class="panel-area" id="tagManageArea">
-          <div class="hint" style="margin-top:0;">
-            同じタグに紐づくフレーズの<strong>タグ名を一括変更・統合</strong>したり、そのタグのフレーズ自体を<strong>まとめて削除</strong>できます。
-          </div>
-          <div class="form-grid">
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="bulkRenameLangSelect">対象言語</label>
-              <select id="bulkRenameLangSelect" class="select-input"></select>
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="bulkRenameFromSelect">対象のタグ</label>
-              <select id="bulkRenameFromSelect" class="select-input"></select>
-            </div>
-          </div>
-          <div class="rename-summary-box" id="bulkRenameSummary">
-            <span>この条件に一致するフレーズ</span>
-            <span id="bulkRenameCountText">0件</span>
-          </div>
-          <div class="field-group">
-            <label for="bulkRenameToInput">変更後のタグ名（既存タグ名で統合・空欄でタグ一括解除）</label>
-            <input type="text" id="bulkRenameToInput" class="text-input" placeholder="新しいタグ名を入力" />
-          </div>
-          <div class="tag-suggestions" id="bulkRenameSuggestions"></div>
-          <div class="tag-manage-actions">
-            <button type="button" class="btn btn-primary" id="executeBulkRenameBtn">🏷️ タグ名をまとめて変更</button>
-          </div>
-
-          <div class="tag-danger-divider">
-            <div class="tag-danger-note">
-              ⚠️ 下のボタンは、上の「対象言語 × 対象のタグ」に紐づく<strong>フレーズ本体をすべて削除</strong>します（元に戻せません）。
-            </div>
-            <button type="button" class="btn btn-danger-outline" id="executeBulkDeleteByTagBtn">🗑️ このタグのフレーズをまとめて削除</button>
-          </div>
-        </div>
-
-        <!-- バックアップ管理パネル -->
-        <div class="panel-area" id="backupArea">
-          <div class="hint">
-            登録したフレーズ・言語・タグ・慣用表現・パラフレーズ・学習状況・並び順をファイル（JSON）として保存・復元できます。
-          </div>
-          <div class="backup-actions">
-            <button class="btn btn-primary" id="exportBtn">📥 バックアップを保存</button>
-            <button class="btn" id="importFileBtn">📤 上書き復元</button>
-            <button class="btn" id="mergeFileBtn" title="今のリストを残したまま新しいフレーズやきっかけを追加">➕ 既存を残してJSON追加</button>
-            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
-          </div>
-          <div class="local-audio-summary">
-            <span id="localAudioCountText">📱 端末内保存音声（IndexedDB）: 0件</span>
-            <button type="button" class="btn-sm btn-danger-outline" id="clearAllLocalAudioBtn" disabled>🗑️ 端末音声を全消去</button>
-          </div>
-        </div>
-      </div>
-
       <!-- 言語フィルターバー（2言語以上あるときのみ表示） -->
       <div class="chip-bar" id="langFilterBar"></div>
 
@@ -4453,6 +4487,28 @@
           <button type="button" class="practice-dock-start-btn" id="practiceDockStartBtn" disabled>🎤 通し練習スタート（0件）</button>
         </div>
       </div>
+
+      <!-- 📱 最下部 固定ナビゲーションバー -->
+      <nav class="bottom-nav-dock" id="bottomNavDock" aria-label="メインツールバー">
+        <div class="bottom-nav-inner">
+          <button type="button" class="bottom-nav-btn" id="toggleImportBtn">
+            <span class="bottom-nav-icon">＋</span>
+            <span class="bottom-nav-label">追加</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" id="toggleTagManageBtn">
+            <span class="bottom-nav-icon">🏷️</span>
+            <span class="bottom-nav-label">タグ管理</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" id="toggleBackupBtn">
+            <span class="bottom-nav-icon">💾</span>
+            <span class="bottom-nav-label">バックアップ</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" id="toggleSettingsBtn">
+            <span class="bottom-nav-icon">⚙️</span>
+            <span class="bottom-nav-label">設定</span>
+          </button>
+        </div>
+      </nav>
     </div>
 
     <!-- =========================
@@ -4693,6 +4749,274 @@
 
       <!-- 画面下部固定アクションバー（反射ノック） -->
       <div id="reflexBottomDock" class="fixed-bottom-dock" aria-label="反射ノック操作バー"></div>
+    </div>
+  </div>
+
+  <!-- 🗂️ ボトムシート型ツール＆設定モーダル -->
+  <div class="tool-sheet-backdrop" id="toolSheetBackdrop" role="dialog" aria-modal="true" aria-label="ツールパネル">
+    <div class="tool-sheet" id="toolSheetPanel">
+      <div class="tag-sheet-handle" aria-hidden="true"></div>
+      <div class="tag-sheet-head">
+        <span class="tag-sheet-title" id="toolSheetTitle">ツール</span>
+        <button type="button" class="tag-sheet-close" id="closeToolSheetBtn" aria-label="閉じる">✕</button>
+      </div>
+      <div class="tool-sheet-body" id="toolSheetBody">
+        <!-- 登録パネル -->
+        <div class="panel-area" id="importArea">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" data-mode="bulk">📋 コピペ一括登録</button>
+            <button type="button" class="mode-btn" data-mode="single">✏️ 1件クイック追加</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkLangSelect">言語</label>
+              <select id="bulkLangSelect" class="select-input"></select>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkTagInput">タグ（ジャンル）※空欄OK</label>
+              <input type="text" id="bulkTagInput" class="text-input" placeholder="例：接客、宿泊税、英検" />
+            </div>
+          </div>
+          <div class="tag-suggestions" id="tagSuggestions"></div>
+
+          <!-- 一括登録 -->
+          <div id="bulkModeArea">
+            <div class="bulk-toolbar">
+              <button type="button" class="btn-paste" id="pasteClipboardBtn">📋 貼り付け</button>
+              <label class="opt-check">
+                <input type="checkbox" id="twoLineMode" /> 2行セット（日→改行→外）
+              </label>
+              <label class="opt-check">
+                <input type="checkbox" id="swapOrderMode" /> 日⇔外を入替
+              </label>
+            </div>
+            <textarea id="bulkInput" placeholder="KeepやAIの出力をそのまま貼り付けられます。&#10;例（英語以外）：&#10;チェックアウトは10時です。 / Выезд до 10 утра. / 読み: ヴィーイズト ダ ヂシチー ウトラー。 / 本格: Выезд из номера до 10 утра. / 本格読み: ヴィーイズト イズ ノーミラ ダ ヂシチー ウトラー。"></textarea>
+            <div class="preview-box" id="previewBox">
+              <div class="preview-summary" id="previewSummary"></div>
+              <ul class="preview-list" id="previewList"></ul>
+            </div>
+            <div class="hint">
+              ※「/ きっかけ: 相手のセリフ」「/ 拡張: ロング拡張表現」「/ 言い換え: 易しい表現」「/ 読み: カタカナ」「/ 本格: 丁寧表現」「/ 音声: audio/en_01.mp3」に対応。数字等は <code>{2泊|3泊}</code> で連動ランダム変動します。
+            </div>
+            <button class="btn btn-primary" id="addBulkBtn">リストに追加</button>
+          </div>
+
+          <!-- 1件クイック追加 -->
+          <div id="singleModeArea" style="display:none;">
+            <div class="field-group">
+              <label for="singleJpInput">日本語</label>
+              <input type="text" id="singleJpInput" class="text-input" placeholder="例：チェックイン時に突然のご案内となり恐縮です。" />
+            </div>
+            <div class="field-group">
+              <label for="singleEnInput" id="singleEnLabel">外国語（英検2級〜準1級レベル）</label>
+              <input type="text" id="singleEnInput" class="text-input" placeholder="例：Apologies for springing this on you at check-in." />
+            </div>
+            <div class="field-group">
+              <label for="singleKanaInput">🗣️ カタカナ発音ガイド ※他言語に便利・空欄OK</label>
+              <input type="text" id="singleKanaInput" class="text-input" placeholder="例：ダブロー パジャーラヴァチ！" />
+            </div>
+            <div class="field-group" id="singleSimpleField">
+              <label for="singleSimpleInput">🔄 やさしい言い換え（英検3級〜準2級）※空欄ならボタンを押した時に自動変換</label>
+              <input type="text" id="singleSimpleInput" class="text-input" placeholder="例：Sorry for telling you this suddenly at check-in." />
+            </div>
+            <div id="singlePoliteFields" style="display:none;">
+              <div class="field-group">
+                <label for="singlePoliteInput">⬆️ 本格・丁寧表現（プロ水準）※空欄OK</label>
+                <input type="text" id="singlePoliteInput" class="text-input" placeholder="例：Выезд из номера до 10 утра." />
+              </div>
+              <div class="field-group">
+                <label for="singlePoliteKanaInput">🗣️ 本格表現のカタカナ読み ※空欄OK</label>
+                <input type="text" id="singlePoliteKanaInput" class="text-input" placeholder="例：ヴィーイズト イズ ノーミラ ダ ヂシチー ウトラー。" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="singleIdiomInput">ピックアップ慣用表現・意味 ※空欄なら自動検出</label>
+              <input type="text" id="singleIdiomInput" class="text-input" placeholder="例：spring ... on: 〜に突然伝える" />
+            </div>
+            <div class="form-grid" style="margin-bottom:8px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="singlePromptInput">💬 相手のセリフ（きっかけ）※反射ノック用・空欄OK</label>
+                <input type="text" id="singlePromptInput" class="text-input" placeholder="例：Sorry, I can't find my passport..." />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="singlePromptJpInput">💬 相手のセリフ訳 ※空欄OK</label>
+                <input type="text" id="singlePromptJpInput" class="text-input" placeholder="例：すみません、パスポートが見つからなくて…" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="singleExtendedInput">🚀 ロング拡張（とっさのひと言＋接続詞で2〜3文）※空欄OK</label>
+              <input type="text" id="singleExtendedInput" class="text-input" placeholder="例：Sure thing—let me check right away. In the meantime, ..." />
+            </div>
+            <div class="form-grid" style="margin-bottom:8px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="singleAudioInput">🎵 オリジナル音声パス ※空欄OK</label>
+                <input type="text" id="singleAudioInput" class="text-input" placeholder="例：audio/en_01.mp3" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="singleAltAudioInput" id="singleAltAudioLabel">🎵 言い換え音声パス ※空欄OK</label>
+                <input type="text" id="singleAltAudioInput" class="text-input" placeholder="例：audio/en_01_simple.mp3" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="addSingleBtn">1件追加する</button>
+          </div>
+        </div>
+
+        <!-- 🏷️ タグ管理（一括変更・削除）パネル -->
+        <div class="panel-area" id="tagManageArea">
+          <div class="hint" style="margin-top:0;">
+            同じタグに紐づくフレーズの<strong>タグ名を一括変更・統合</strong>したり、そのタグのフレーズ自体を<strong>まとめて削除</strong>できます。
+          </div>
+          <div class="form-grid">
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkRenameLangSelect">対象言語</label>
+              <select id="bulkRenameLangSelect" class="select-input"></select>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="bulkRenameFromSelect">対象のタグ</label>
+              <select id="bulkRenameFromSelect" class="select-input"></select>
+            </div>
+          </div>
+          <div class="rename-summary-box" id="bulkRenameSummary">
+            <span>この条件に一致するフレーズ</span>
+            <span id="bulkRenameCountText">0件</span>
+          </div>
+          <div class="field-group">
+            <label for="bulkRenameToInput">変更後のタグ名（既存タグ名で統合・空欄でタグ一括解除）</label>
+            <input type="text" id="bulkRenameToInput" class="text-input" placeholder="新しいタグ名を入力" />
+          </div>
+          <div class="tag-suggestions" id="bulkRenameSuggestions"></div>
+          <div class="tag-manage-actions">
+            <button type="button" class="btn btn-primary" id="executeBulkRenameBtn">🏷️ タグ名をまとめて変更</button>
+          </div>
+
+          <div class="tag-danger-divider">
+            <div class="tag-danger-note">
+              ⚠️ 下のボタンは、上の「対象言語 × 対象のタグ」に紐づく<strong>フレーズ本体をすべて削除</strong>します（元に戻せません）。
+            </div>
+            <button type="button" class="btn btn-danger-outline" id="executeBulkDeleteByTagBtn">🗑️ このタグのフレーズをまとめて削除</button>
+          </div>
+        </div>
+
+        <!-- バックアップ管理パネル -->
+        <div class="panel-area" id="backupArea">
+          <div class="hint">
+            登録したフレーズ・言語・タグ・慣用表現・パラフレーズ・学習状況・並び順をファイル（JSON）として保存・復元できます。
+          </div>
+          <div class="backup-actions">
+            <button class="btn btn-primary" id="exportBtn">📥 バックアップを保存</button>
+            <button class="btn" id="importFileBtn">📤 上書き復元</button>
+            <button class="btn" id="mergeFileBtn" title="今のリストを残したまま新しいフレーズやきっかけを追加">➕ 既存を残してJSON追加</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+          </div>
+          <div class="local-audio-summary">
+            <span id="localAudioCountText">📱 端末内保存音声（IndexedDB）: 0件</span>
+            <button type="button" class="btn-sm btn-danger-outline" id="clearAllLocalAudioBtn" disabled>🗑️ 端末音声を全消去</button>
+          </div>
+        </div>
+
+        <!-- ⚙️ 総合設定パネル（音声・再生・表示・Azure音声を内包） -->
+        <div class="panel-area" id="settingsArea">
+          <div class="settings-group">
+            <div class="settings-group-title">🔊 音声・再生設定</div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>再生速度（全体）</span>
+                <span class="settings-row-sub">全カード・チャンク再生の基準速度</span>
+              </div>
+              <select id="settingsSpeedSelect" class="settings-inline-select" aria-label="全体再生速度">
+                <option value="1.15">🚀 1.15x</option>
+                <option value="1.0">⚡ 1.0x</option>
+                <option value="0.85">🐢 0.85x</option>
+                <option value="0.75">🐢 0.75x</option>
+                <option value="0.6">🐌 0.6x</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>🔔 採点・カウントダウン効果音</span>
+                <span class="settings-row-sub">試験モード・反射ノックのビープ音</span>
+              </div>
+              <label class="settings-toggle-wrap">
+                <input type="checkbox" id="settingsSoundOpt" checked /> 有効
+              </label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>🎧 瞬間発話のポーズ時間</span>
+                <span class="settings-row-sub">日本語のあとに声に出す待ち時間</span>
+              </div>
+              <select id="settingsHandsFreeSecSelect" class="settings-inline-select" aria-label="瞬間発話ポーズ秒数">
+                <option value="2">⏱️ 2秒</option>
+                <option value="3">⏱️ 3秒</option>
+                <option value="4" selected>⏱️ 4秒</option>
+                <option value="5">⏱️ 5秒</option>
+                <option value="7">⏱️ 7秒</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>⏱️ 秒速リコール（自動録音）</span>
+                <span class="settings-row-sub">試験・通し練習で出題後に自動で録音開始</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label class="settings-toggle-wrap">
+                  <input type="checkbox" id="settingsSpeedRecallOpt" /> ON
+                </label>
+                <select id="settingsSpeedRecallSecSelect" class="settings-inline-select" style="min-width:74px;" aria-label="秒速リコール秒数">
+                  <option value="2">2秒</option>
+                  <option value="3" selected>3秒</option>
+                  <option value="5">5秒</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-title">🗣️ Azure AI Speech 音声設定</div>
+            <div id="azureSettingsMount"></div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-title">🎨 表示・学習スタイル</div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>カードの初期表面</span>
+                <span class="settings-row-sub">日本語スタート／外国語スタート</span>
+              </div>
+              <select id="settingsDefaultSideSelect" class="settings-inline-select" aria-label="カード初期表面">
+                <option value="jp">🇯🇵 日本語</option>
+                <option value="en">🌐 外国語</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>🗣️ カタカナ発音ガイド</span>
+                <span class="settings-row-sub">他言語カードにカタカナ読みを表示</span>
+              </div>
+              <label class="settings-toggle-wrap">
+                <input type="checkbox" id="settingsShowKanaOpt" checked /> 表示
+              </label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>💡 慣用表現ハイライト</span>
+                <span class="settings-row-sub">文中のイディオム・句動詞を強調表示</span>
+              </div>
+              <label class="settings-toggle-wrap">
+                <input type="checkbox" id="settingsHighlightIdiomsOpt" checked /> 表示
+              </label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>🌙 外観テーマ</span>
+                <span class="settings-row-sub">ライトモード／ダークモードを切替</span>
+              </div>
+              <button type="button" class="btn" id="settingsThemeToggleBtn">🌙 テーマ切替</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -11084,28 +11408,189 @@
       render();
     });
 
-    // パネル開閉（3パネル排他制御）
-    document.getElementById("toggleImportBtn").addEventListener("click", () => {
-      importArea.classList.toggle("open");
-      tagManageArea.classList.remove("open");
-      backupArea.classList.remove("open");
+    // 🗂️ 最下部固定ナビバー ＆ ボトムシート型パネル制御
+    const settingsArea = document.getElementById("settingsArea");
+    const toolSheetBackdropEl = document.getElementById("toolSheetBackdrop");
+    const toolSheetTitleEl = document.getElementById("toolSheetTitle");
+    const closeToolSheetBtnEl = document.getElementById("closeToolSheetBtn");
+    const bottomNavButtons = [
+      { id: "toggleImportBtn", area: importArea, title: "＋ フレーズを追加" },
+      { id: "toggleTagManageBtn", area: tagManageArea, title: "🏷️ タグ管理（変更・削除）" },
+      { id: "toggleBackupBtn", area: backupArea, title: "💾 バックアップ・復元" },
+      { id: "toggleSettingsBtn", area: settingsArea, title: "⚙️ 各種設定（音声・表示）" }
+    ];
+
+    function closeToolSheet() {
+      if (toolSheetBackdropEl) toolSheetBackdropEl.classList.remove("open");
+      bottomNavButtons.forEach(({ id, area }) => {
+        if (area) area.classList.remove("open");
+        const b = document.getElementById(id);
+        if (b) b.classList.remove("active");
+      });
+    }
+
+    function syncSettingsSheetControls() {
+      const sSpeed = document.getElementById("settingsSpeedSelect");
+      const gSpeed = document.getElementById("globalSpeedSelect");
+      if (sSpeed && gSpeed) sSpeed.value = gSpeed.value;
+
+      const sSound = document.getElementById("settingsSoundOpt");
+      const exSound = document.getElementById("examSoundOpt");
+      if (sSound && exSound) sSound.checked = exSound.checked;
+
+      const sHf = document.getElementById("settingsHandsFreeSecSelect");
+      if (sHf) sHf.value = String(autoPlayState.pauseSec || 4);
+
+      const sSrOpt = document.getElementById("settingsSpeedRecallOpt");
+      const sSrSec = document.getElementById("settingsSpeedRecallSecSelect");
+      if (sSrOpt) sSrOpt.checked = !!speedRecallPref.enabled;
+      if (sSrSec) sSrSec.value = String(speedRecallPref.sec || 3);
+
+      const sSide = document.getElementById("settingsDefaultSideSelect");
+      if (sSide) sSide.value = defaultSide;
+
+      const sKana = document.getElementById("settingsShowKanaOpt");
+      if (sKana) sKana.checked = showKanaOptEl.checked;
+
+      const sIdiom = document.getElementById("settingsHighlightIdiomsOpt");
+      if (sIdiom) sIdiom.checked = highlightIdiomsOptEl.checked;
+
+      const sThemeBtn = document.getElementById("settingsThemeToggleBtn");
+      if (sThemeBtn) {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        sThemeBtn.textContent = isDark ? "☀️ ライトにする" : "🌙 ダークにする";
+      }
+    }
+
+    function openToolSheet(targetId) {
+      const entry = bottomNavButtons.find(x => x.id === targetId);
+      if (!entry || !entry.area || !toolSheetBackdropEl) return;
+
+      const alreadyOpen = toolSheetBackdropEl.classList.contains("open") && entry.area.classList.contains("open");
+      if (alreadyOpen) {
+        closeToolSheet();
+        return;
+      }
+
+      bottomNavButtons.forEach(({ id, area }) => {
+        if (area) area.classList.toggle("open", id === targetId);
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle("active", id === targetId);
+      });
+
+      if (toolSheetTitleEl) toolSheetTitleEl.textContent = entry.title;
+      toolSheetBackdropEl.classList.add("open");
+      const bodyEl = document.getElementById("toolSheetBody");
+      if (bodyEl) bodyEl.scrollTop = 0;
+
+      if (targetId === "toggleTagManageBtn") {
+        populateBulkRenameControls(true);
+      } else if (targetId === "toggleSettingsBtn") {
+        syncSettingsSheetControls();
+        if (typeof window.__refreshAzureSettingsInSheet === "function") {
+          window.__refreshAzureSettingsInSheet();
+        }
+      }
+    }
+
+    bottomNavButtons.forEach(({ id }) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", () => openToolSheet(id));
     });
 
-    document.getElementById("toggleTagManageBtn").addEventListener("click", () => {
-      const willOpen = !tagManageArea.classList.contains("open");
-      tagManageArea.classList.toggle("open");
-      importArea.classList.remove("open");
-      backupArea.classList.remove("open");
-      if (willOpen) {
-        populateBulkRenameControls(true);
+    if (closeToolSheetBtnEl) {
+      closeToolSheetBtnEl.addEventListener("click", closeToolSheet);
+    }
+    if (toolSheetBackdropEl) {
+      toolSheetBackdropEl.addEventListener("click", (e) => {
+        if (e.target === toolSheetBackdropEl) closeToolSheet();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toolSheetBackdropEl && toolSheetBackdropEl.classList.contains("open")) {
+        closeToolSheet();
       }
     });
 
-    document.getElementById("toggleBackupBtn").addEventListener("click", () => {
-      backupArea.classList.toggle("open");
-      importArea.classList.remove("open");
-      tagManageArea.classList.remove("open");
-    });
+    // ⚙️ 設定パネル内の各コントロール連動イベント
+    const settingsSpeedSelectEl = document.getElementById("settingsSpeedSelect");
+    if (settingsSpeedSelectEl) {
+      settingsSpeedSelectEl.addEventListener("change", () => {
+        const gSpeed = document.getElementById("globalSpeedSelect");
+        if (gSpeed) {
+          gSpeed.value = settingsSpeedSelectEl.value;
+          gSpeed.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    }
+
+    const settingsSoundOptEl = document.getElementById("settingsSoundOpt");
+    if (settingsSoundOptEl) {
+      settingsSoundOptEl.addEventListener("change", () => {
+        const exSound = document.getElementById("examSoundOpt");
+        const rfSound = document.getElementById("reflexSoundOpt");
+        if (exSound) exSound.checked = settingsSoundOptEl.checked;
+        if (rfSound) rfSound.checked = settingsSoundOptEl.checked;
+      });
+    }
+
+    const settingsHandsFreeSecSelectEl = document.getElementById("settingsHandsFreeSecSelect");
+    if (settingsHandsFreeSecSelectEl) {
+      settingsHandsFreeSecSelectEl.addEventListener("change", () => {
+        autoPlayState.pauseSec = parseInt(settingsHandsFreeSecSelectEl.value, 10) || 4;
+        updateAutoPlayBanner();
+      });
+    }
+
+    const settingsSpeedRecallOptEl = document.getElementById("settingsSpeedRecallOpt");
+    if (settingsSpeedRecallOptEl) {
+      settingsSpeedRecallOptEl.addEventListener("change", () => {
+        speedRecallPref.enabled = settingsSpeedRecallOptEl.checked;
+        saveSpeedRecallPref();
+      });
+    }
+
+    const settingsSpeedRecallSecSelectEl = document.getElementById("settingsSpeedRecallSecSelect");
+    if (settingsSpeedRecallSecSelectEl) {
+      settingsSpeedRecallSecSelectEl.addEventListener("change", () => {
+        speedRecallPref.sec = parseInt(settingsSpeedRecallSecSelectEl.value, 10) || 3;
+        saveSpeedRecallPref();
+      });
+    }
+
+    const settingsDefaultSideSelectEl = document.getElementById("settingsDefaultSideSelect");
+    if (settingsDefaultSideSelectEl) {
+      settingsDefaultSideSelectEl.addEventListener("change", () => {
+        defaultSide = settingsDefaultSideSelectEl.value === "en" ? "en" : "jp";
+        saveDefaultSide(defaultSide);
+        render();
+      });
+    }
+
+    const settingsShowKanaOptEl = document.getElementById("settingsShowKanaOpt");
+    if (settingsShowKanaOptEl) {
+      settingsShowKanaOptEl.addEventListener("change", () => {
+        showKanaOptEl.checked = settingsShowKanaOptEl.checked;
+        saveShowKana(showKanaOptEl.checked);
+        render();
+      });
+    }
+
+    const settingsHighlightIdiomsOptEl = document.getElementById("settingsHighlightIdiomsOpt");
+    if (settingsHighlightIdiomsOptEl) {
+      settingsHighlightIdiomsOptEl.addEventListener("change", () => {
+        highlightIdiomsOptEl.checked = settingsHighlightIdiomsOptEl.checked;
+        render();
+      });
+    }
+
+    const settingsThemeToggleBtnEl = document.getElementById("settingsThemeToggleBtn");
+    if (settingsThemeToggleBtnEl) {
+      settingsThemeToggleBtnEl.addEventListener("click", () => {
+        toggleTheme();
+        syncSettingsSheetControls();
+      });
+    }
 
     // タグ一括変更・一括削除イベント
     bulkRenameLangSelectEl.addEventListener("change", () => {
@@ -13890,6 +14375,8 @@
       sel.value = newVal;
       applySpeedClass(sel, opt);
     });
+    const sSpeed = document.getElementById("settingsSpeedSelect");
+    if (sSpeed) sSpeed.value = newVal;
   }
 
   function createSpeedSelectEl(className) {
@@ -14931,18 +15418,8 @@
 
   function mountAzureUi() {
     mountGlobalSpeedControl();
-    const toolRow = document.querySelector(".tool-row");
-    const backupAreaEl = document.getElementById("backupArea");
-    if (!toolRow || !backupAreaEl || document.getElementById("toggleAzureBtn")) return;
-
-    toolRow.classList.add("azure-4col");
-
-    const toggleBtn = document.createElement("button");
-    toggleBtn.type = "button";
-    toggleBtn.className = "toggle-link";
-    toggleBtn.id = "toggleAzureBtn";
-    toggleBtn.textContent = "🔊 Azure音声";
-    toolRow.appendChild(toggleBtn);
+    const azureMount = document.getElementById("azureSettingsMount");
+    if (!azureMount || document.getElementById("azureArea")) return;
 
     const langOptionsHtml = Object.keys(AZURE_VOICE_CATALOG)
       .map(code => `<option value="${code}">${AZURE_VOICE_CATALOG[code].label}</option>`)
@@ -15003,7 +15480,8 @@
         <button type="button" class="btn-sm btn-danger-outline" id="clearAzureCacheBtn" disabled>🗑️ キャッシュ全消去</button>
       </div>
     `;
-    backupAreaEl.parentNode.insertBefore(panel, backupAreaEl.nextSibling);
+    panel.classList.add("open");
+    azureMount.appendChild(panel);
 
     const keyInput = document.getElementById("azureKeyInput");
     const regionInput = document.getElementById("azureRegionInput");
@@ -15054,23 +15532,14 @@
       saveAzureCfg(azureCfg);
     });
 
-    toggleBtn.addEventListener("click", () => {
-      const willOpen = !panel.classList.contains("open");
-      document.querySelectorAll(".panel-area").forEach(p => p.classList.remove("open"));
-      if (willOpen) {
-        if (typeof currentLang !== "undefined" && currentLang !== "ALL" && AZURE_VOICE_CATALOG[currentLang]) {
-          voiceLangSelect.value = currentLang;
-          populateVoiceOptionsForLang(currentLang);
-        }
-        panel.classList.add("open");
-        refreshAzureCacheStats();
+    window.__refreshAzureSettingsInSheet = () => {
+      if (typeof currentLang !== "undefined" && currentLang !== "ALL" && AZURE_VOICE_CATALOG[currentLang]) {
+        voiceLangSelect.value = currentLang;
+        populateVoiceOptionsForLang(currentLang);
       }
-    });
-
-    ["toggleImportBtn", "toggleTagManageBtn", "toggleBackupBtn"].forEach(id => {
-      const b = document.getElementById(id);
-      if (b) b.addEventListener("click", () => panel.classList.remove("open"));
-    });
+      syncAzureForm();
+      refreshAzureCacheStats();
+    };
 
     document.getElementById("saveAzureCfgBtn").addEventListener("click", () => {
       azureCfg = {
