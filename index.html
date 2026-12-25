@@ -9971,7 +9971,7 @@
           miniParaBtn.addEventListener("click", toggleParaphrase);
         }
 
-        const paraBoxEl = div.querySelector(".paraphrase-box");
+        const paraBoxEl = div.querySelector(".paraphrase-box:not(.veryeasy-box)");
         if (paraBoxEl) {
           paraBoxEl.addEventListener("click", (e) => e.stopPropagation());
 
