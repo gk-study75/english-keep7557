@@ -4894,6 +4894,205 @@
       line-height: 1.48;
     }
 
+    .shd-score-en-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--en-color);
+      line-height: 1.48;
+      word-break: break-word;
+    }
+    .shd-score-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+    .shd-line-overlap-btn {
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 1px solid var(--teal-border);
+      background: var(--teal-light);
+      color: var(--teal);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .shd-line-overlap-btn:hover {
+      background: var(--teal);
+      color: #fff;
+      border-color: transparent;
+    }
+    .shd-line-overlap-btn:active { transform: scale(0.94); }
+
+    /* 🎙️ 重ねて録音専用テレプロンプター・オーバーレイ */
+    .shd-prompter-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: rgba(11, 17, 32, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .shd-prompter-backdrop.open {
+      display: flex;
+      animation: fadeSlideDown 0.16s ease;
+    }
+    .shd-prompter-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card-solid);
+      border: 2px solid var(--teal);
+      border-radius: 22px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .shd-prompter-card.is-recording {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.25), 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+    .shd-prompter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .shd-prompter-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+    .shd-prompter-status.rec {
+      background: var(--red);
+      color: #fff;
+      border-color: transparent;
+      animation: micPulse 1.1s infinite;
+    }
+    .shd-prompter-countdown {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #f59e0b;
+      line-height: 1.1;
+      min-height: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .shd-prompter-en {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--en-color);
+      line-height: 1.58;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 15px 15px;
+      word-break: break-word;
+      transition: filter 0.16s ease;
+    }
+    .shd-prompter-en.blurred {
+      filter: blur(7px);
+      user-select: none;
+    }
+    .shd-prompter-note {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--purple-light);
+      border-left: 3px solid var(--purple);
+      color: var(--kana-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.48;
+    }
+    .shd-prompter-jp {
+      font-size: 0.84rem;
+      color: var(--sub);
+      font-weight: 600;
+      line-height: 1.45;
+      padding: 0 2px;
+    }
+    .shd-prompter-prog-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .shd-prompter-prog-bg {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .shd-prompter-prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0d9488, #4f46e5, #f97316);
+      transition: width 0.05s linear;
+    }
+    .shd-prompter-prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sub);
+      font-variant-numeric: tabular-nums;
+    }
+    .shd-prompter-actions {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-top: 2px;
+    }
+    .shd-prompter-stop-btn {
+      flex: 1.5;
+      min-height: 48px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(225, 29, 72, 0.34);
+    }
+    .shd-prompter-stop-btn:active { transform: scale(0.97); }
+    .shd-prompter-cancel-btn {
+      flex: 0.7;
+      min-height: 48px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+
 
   </style>
 </head>
@@ -5464,6 +5663,7 @@
           <button type="button" class="btn-sm" id="shdBlurToggleBtn">🙈 英文ぼかし: OFF</button>
           <button type="button" class="btn-sm active" id="shdJpToggleBtn">🇯🇵 和訳</button>
           <button type="button" class="btn-sm active" id="shdNoteToggleBtn">🇬🇧 発音メモ</button>
+          <button type="button" class="btn-sm active" id="shdCountdownToggleBtn" title="重ねて録音の前に3・2・1のカウントダウンを入れる">⏱️ 3秒前カウント: ON</button>
         </div>
       </div>
 
@@ -5519,11 +5719,46 @@
           </div>
           <span>※声の高さの違いは自動補正済み</span>
         </div>
+        <div class="shd-score-en-box" id="shdScoreEnBox" style="display:none;"></div>
         <div class="shd-advice" id="shdScoreAdvice">解析中...</div>
+        <div class="shd-score-actions">
+          <button type="button" class="btn-overlap-rec" id="shdRetryOverlapBtn" style="flex:1; padding:8px 12px;">🔁 もう1回重ねて録音</button>
+          <button type="button" class="btn-mix-play" id="shdScoreMixBtn" style="padding:8px 12px;">🎚️ 同時重ねで確認</button>
+        </div>
       </div>
 
       <!-- スクリプト行リスト -->
       <div class="shd-lines" id="shdLinesContainer"></div>
+
+      <!-- 🎙️ 重ねて録音専用テレプロンプター（英文を大きく表示して読み上げ） -->
+      <div class="shd-prompter-backdrop" id="shdPrompterBackdrop" role="dialog" aria-modal="true" aria-label="重ねて録音プロンプター">
+        <div class="shd-prompter-card" id="shdPrompterCard">
+          <div class="shd-prompter-head">
+            <span class="shd-prompter-status" id="shdPrompterStatus">🎧 準備中...</span>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span class="badge-sm badge-card-num" id="shdPrompterMeta">#1 / 1.0x</span>
+              <button type="button" class="btn-sm" id="shdPrompterBlurBtn" title="英文の表示／ぼかしを切替">👁️ 英文表示</button>
+            </div>
+          </div>
+          <div class="shd-prompter-countdown" id="shdPrompterCountdown" style="display:none;">3</div>
+          <div class="shd-prompter-en" id="shdPrompterEn"></div>
+          <div class="shd-prompter-note" id="shdPrompterNote" style="display:none;"></div>
+          <div class="shd-prompter-jp" id="shdPrompterJp" style="display:none;"></div>
+          <div class="shd-prompter-prog-wrap">
+            <div class="shd-prompter-prog-bg">
+              <div class="shd-prompter-prog-fill" id="shdPrompterProgFill"></div>
+            </div>
+            <div class="shd-prompter-prog-meta">
+              <span id="shdPrompterElapsed">0.0s</span>
+              <span id="shdPrompterTotalDur">0.0s</span>
+            </div>
+          </div>
+          <div class="shd-prompter-actions">
+            <button type="button" class="shd-prompter-cancel-btn" id="shdPrompterCancelBtn">✕ キャンセル</button>
+            <button type="button" class="shd-prompter-stop-btn" id="shdPrompterStopBtn">⏹️ 停止して採点</button>
+          </div>
+        </div>
+      </div>
 
       <!-- Syncモード専用 画面下部フローティングTAPドック -->
       <div class="shd-sync-dock" id="shdSyncDock">
@@ -16860,6 +17095,25 @@
   const metricTempoSubEl = document.getElementById("shdMetricTempoSub");
   const compareCanvasEl = document.getElementById("shdCompareCanvas");
   const scoreAdviceEl = document.getElementById("shdScoreAdvice");
+  const scoreEnBoxEl = document.getElementById("shdScoreEnBox");
+  const retryOverlapBtn = document.getElementById("shdRetryOverlapBtn");
+  const scoreMixBtn = document.getElementById("shdScoreMixBtn");
+  const countdownToggleBtn = document.getElementById("shdCountdownToggleBtn");
+
+  const prompterBackdropEl = document.getElementById("shdPrompterBackdrop");
+  const prompterCardEl = document.getElementById("shdPrompterCard");
+  const prompterStatusEl = document.getElementById("shdPrompterStatus");
+  const prompterMetaEl = document.getElementById("shdPrompterMeta");
+  const prompterBlurBtn = document.getElementById("shdPrompterBlurBtn");
+  const prompterCountdownEl = document.getElementById("shdPrompterCountdown");
+  const prompterEnEl = document.getElementById("shdPrompterEn");
+  const prompterNoteEl = document.getElementById("shdPrompterNote");
+  const prompterJpEl = document.getElementById("shdPrompterJp");
+  const prompterProgFillEl = document.getElementById("shdPrompterProgFill");
+  const prompterElapsedEl = document.getElementById("shdPrompterElapsed");
+  const prompterTotalDurEl = document.getElementById("shdPrompterTotalDur");
+  const prompterCancelBtn = document.getElementById("shdPrompterCancelBtn");
+  const prompterStopBtn = document.getElementById("shdPrompterStopBtn");
   const playMineBtn = document.getElementById("shdPlayMineBtn");
   const compareBtn = document.getElementById("shdCompareBtn");
   const clearRecBtn = document.getElementById("shdClearRecBtn");
@@ -16906,6 +17160,13 @@
   let shdDecodedTrackId = null;
   let shdDecodedAudioBuffer = null;
   let shdLastAnalysis = null;
+  let shdCountdownEnabled = true;
+  let shdPrompterBlur = false;
+  let shdCountdownTimers = [];
+  let shdPrompterRaf = null;
+  let shdPrompterRange = null;
+  let shdPrompterRecActive = false;
+  let shdPrompterRecStartedAt = 0;
 
   // --- Helpers ---
   function loadTracks() {
@@ -17072,6 +17333,8 @@
     }
     shdRecorder = null;
     clearOverlapTimer();
+    clearCountdownTimers();
+    closePrompter();
     resetRecordButtonsUi();
   }
 
@@ -17165,7 +17428,10 @@
             ${speakerHtml}
             <span class="shd-time-badge ${hasStart ? "synced" : ""}">⏱️ ${timeLabel}</span>
           </div>
-          ${!syncMode && blurEn ? `<button type="button" class="btn-sm" data-act="peek" style="padding:2px 7px; font-size:0.7rem;">👁️</button>` : ""}
+          <div style="display:flex; gap:4px; align-items:center;">
+            ${!syncMode && blurEn ? `<button type="button" class="btn-sm" data-act="peek" style="padding:2px 7px; font-size:0.7rem;">👁️</button>` : ""}
+            ${!syncMode ? `<button type="button" class="shd-line-overlap-btn" data-act="overlap-line" title="この英文を見ながら重ねて録音＆採点">🎧 重ね録音</button>` : ""}
+          </div>
         </div>
         <div class="shd-line-en">${escHtml(line.en)}</div>
         ${jpHtml}
@@ -17180,6 +17446,15 @@
           const act = actBtn.dataset.act;
           if (act === "peek") {
             div.classList.toggle("unblur-once");
+            return;
+          }
+          if (act === "overlap-line") {
+            activeLineIdx = idx;
+            abA = null;
+            abB = null;
+            updateABButtons();
+            renderLines();
+            beginStudioRecording("overlap");
             return;
           }
           if (act === "stamp-here") {
@@ -17831,6 +18106,16 @@
 
     scoreCardEl.classList.add("show");
     scoreTargetLabelEl.textContent = `${range.label}${rateUsed !== 1 ? ` @${rateUsed}x` : ""}`;
+    if (scoreEnBoxEl) {
+      const trCur = getCurrentTrack();
+      const lnCur = trCur && trCur.lines[activeLineIdx];
+      if (lnCur && lnCur.en) {
+        scoreEnBoxEl.textContent = lnCur.en;
+        scoreEnBoxEl.style.display = "block";
+      } else {
+        scoreEnBoxEl.style.display = "none";
+      }
+    }
     scoreAdviceEl.textContent = "🔍 抑揚（ピッチ）とタイミングを解析中...";
 
     try {
@@ -17881,12 +18166,143 @@
     }
   }
 
-  // --- Recording & Comparison ---
+  // --- Recording, Teleprompter & Comparison ---
   function clearOverlapTimer() {
     if (shdOverlapStopTimer) {
       clearTimeout(shdOverlapStopTimer);
       shdOverlapStopTimer = null;
     }
+  }
+
+  function clearCountdownTimers() {
+    shdCountdownTimers.forEach(id => clearTimeout(id));
+    shdCountdownTimers = [];
+  }
+
+  function playSoftTick(isGo) {
+    try {
+      const ctx = getShdAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(isGo ? 880 : 540, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(isGo ? 0.11 : 0.055, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + (isGo ? 0.12 : 0.07));
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + (isGo ? 0.13 : 0.08));
+    } catch {}
+  }
+
+  function renderPrompterContentForLine(idx) {
+    const tr = getCurrentTrack();
+    if (!tr || !tr.lines.length) return;
+    const safeIdx = Math.max(0, Math.min(idx, tr.lines.length - 1));
+    const ln = tr.lines[safeIdx];
+    if (!ln) return;
+    if (prompterEnEl) {
+      prompterEnEl.textContent = ln.en || "";
+      prompterEnEl.classList.toggle("blurred", shdPrompterBlur);
+    }
+    if (prompterNoteEl) {
+      if (showNote && ln.note) {
+        prompterNoteEl.textContent = `🇬🇧 ${ln.note}`;
+        prompterNoteEl.style.display = "block";
+      } else {
+        prompterNoteEl.style.display = "none";
+      }
+    }
+    if (prompterJpEl) {
+      if (showJp && ln.jp) {
+        prompterJpEl.textContent = ln.jp;
+        prompterJpEl.style.display = "block";
+      } else {
+        prompterJpEl.style.display = "none";
+      }
+    }
+    if (prompterMetaEl) {
+      prompterMetaEl.textContent = `#${safeIdx + 1} / ${playbackRate}x`;
+    }
+  }
+
+  function openPrompter(mode, range) {
+    if (!prompterBackdropEl) return;
+    shdPrompterRange = range;
+    shdPrompterRecActive = false;
+    // 重ねて録音時はデフォルトで英文くっきり表示（オーバーラッピングしやすく）
+    shdPrompterBlur = (mode === "single") ? blurEn : false;
+    if (prompterBlurBtn) {
+      prompterBlurBtn.textContent = shdPrompterBlur ? "🙈 英文隠す中" : "👁️ 英文表示中";
+      prompterBlurBtn.classList.toggle("active", !shdPrompterBlur);
+    }
+    renderPrompterContentForLine(activeLineIdx);
+    if (prompterCardEl) prompterCardEl.classList.remove("is-recording");
+    if (prompterStatusEl) {
+      prompterStatusEl.className = "shd-prompter-status";
+      prompterStatusEl.textContent = mode === "overlap" ? "🎧 重ねて録音：まもなく開始..." : "🔴 単体録音：まもなく開始...";
+    }
+    if (prompterProgFillEl) prompterProgFillEl.style.width = "0%";
+    const totalSec = range ? Math.max(0.5, (range.end - range.start) / (playbackRate || 1.0)) : 0;
+    if (prompterElapsedEl) prompterElapsedEl.textContent = "0.0s";
+    if (prompterTotalDurEl) prompterTotalDurEl.textContent = totalSec > 0 ? `${totalSec.toFixed(1)}s` : "手動停止";
+    prompterBackdropEl.classList.add("open");
+  }
+
+  function closePrompter() {
+    clearCountdownTimers();
+    shdPrompterRecActive = false;
+    if (shdPrompterRaf) {
+      cancelAnimationFrame(shdPrompterRaf);
+      shdPrompterRaf = null;
+    }
+    if (prompterCountdownEl) prompterCountdownEl.style.display = "none";
+    if (prompterCardEl) prompterCardEl.classList.remove("is-recording");
+    if (prompterBackdropEl) prompterBackdropEl.classList.remove("open");
+  }
+
+  function tickPrompterProgress() {
+    if (!prompterBackdropEl || !prompterBackdropEl.classList.contains("open") || !shdPrompterRecActive) {
+      shdPrompterRaf = null;
+      return;
+    }
+    const tr = getCurrentTrack();
+    if (shdRecMode === "overlap" && shdPrompterRange && currentAudioUrl) {
+      const span = Math.max(0.1, shdPrompterRange.end - shdPrompterRange.start);
+      const cur = audioEl.currentTime || shdPrompterRange.start;
+      const pct = Math.max(0, Math.min(100, ((cur - shdPrompterRange.start) / span) * 100));
+      if (prompterProgFillEl) prompterProgFillEl.style.width = `${pct.toFixed(1)}%`;
+      const elapsedReal = Math.max(0, (cur - shdPrompterRange.start) / (shdRecRate || 1.0));
+      if (prompterElapsedEl) prompterElapsedEl.textContent = `${elapsedReal.toFixed(1)}s`;
+
+      // 複数行にまたがる再生中は現在時刻の行の英文へ自動切替
+      if (tr) {
+        for (let i = 0; i < tr.lines.length; i++) {
+          const ln = tr.lines[i];
+          if (typeof ln.start !== "number") continue;
+          const nextS = (tr.lines[i + 1] && typeof tr.lines[i + 1].start === "number") ? tr.lines[i + 1].start : Infinity;
+          const endT = typeof ln.end === "number" ? ln.end : nextS;
+          if (cur >= ln.start - 0.05 && cur < endT) {
+            if (prompterEnEl && prompterEnEl.textContent !== ln.en) {
+              renderPrompterContentForLine(i);
+            }
+            break;
+          }
+        }
+      }
+    } else {
+      const elapsed = (Date.now() - shdPrompterRecStartedAt) / 1000;
+      if (prompterElapsedEl) prompterElapsedEl.textContent = `${elapsed.toFixed(1)}s`;
+      if (shdPrompterRange) {
+        const targetDur = Math.max(0.5, shdPrompterRange.end - shdPrompterRange.start);
+        const pct = Math.max(0, Math.min(100, (elapsed / targetDur) * 100));
+        if (prompterProgFillEl) prompterProgFillEl.style.width = `${pct.toFixed(1)}%`;
+      }
+    }
+    shdPrompterRaf = requestAnimationFrame(tickPrompterProgress);
   }
 
   function resetRecordButtonsUi() {
@@ -17917,6 +18333,7 @@
 
     stopStudioAudio();
     clearOverlapTimer();
+    clearCountdownTimers();
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -17926,7 +18343,6 @@
       shdRecChunks = [];
       shdRecMode = mode;
       shdRecRate = playbackRate || 1.0;
-      shdRecStartAt = Date.now();
 
       mr.ondataavailable = (e) => {
         if (e.data && e.data.size > 0) shdRecChunks.push(e.data);
@@ -17934,6 +18350,7 @@
 
       mr.onstop = () => {
         clearOverlapTimer();
+        closePrompter();
         if (shdRecStream) {
           try { shdRecStream.getTracks().forEach(t => t.stop()); } catch {}
           shdRecStream = null;
@@ -17959,28 +18376,72 @@
         }
       };
 
-      mr.start();
+      openPrompter(mode, range);
 
-      if (mode === "overlap") {
-        if (overlapRecBtn) {
-          overlapRecBtn.classList.add("recording");
-          overlapRecBtn.textContent = "⏹️ 録音停止";
+      const startActualCapture = () => {
+        if (!shdRecorder || shdRecorder !== mr) return;
+        shdRecStartAt = Date.now();
+        shdPrompterRecStartedAt = shdRecStartAt;
+        shdPrompterRecActive = true;
+        if (prompterCountdownEl) prompterCountdownEl.style.display = "none";
+        if (prompterCardEl) prompterCardEl.classList.add("is-recording");
+        if (prompterStatusEl) {
+          prompterStatusEl.className = "shd-prompter-status rec";
+          prompterStatusEl.textContent = mode === "overlap"
+            ? "🔴 録音中！元音源に重ねて読み上げ"
+            : "🔴 録音中！読み上げたら停止をタップ";
         }
-        audioEl.currentTime = range.start;
-        applyAudioPitchPreservation();
-        audioEl.play().catch(() => {});
-        const playDurMs = Math.max(1200, ((range.end - range.start) / (playbackRate || 1.0)) * 1000 + 450);
-        shdOverlapStopTimer = setTimeout(() => {
-          try { audioEl.pause(); } catch {}
-          if (shdRecorder && shdRecorder.state === "recording") {
-            stopStudioRecording(false);
+
+        mr.start();
+
+        if (mode === "overlap") {
+          if (overlapRecBtn) {
+            overlapRecBtn.classList.add("recording");
+            overlapRecBtn.textContent = "⏹️ 録音停止";
           }
-        }, playDurMs);
+          audioEl.currentTime = range.start;
+          applyAudioPitchPreservation();
+          audioEl.play().catch(() => {});
+          const playDurMs = Math.max(1200, ((range.end - range.start) / (playbackRate || 1.0)) * 1000 + 450);
+          shdOverlapStopTimer = setTimeout(() => {
+            try { audioEl.pause(); } catch {}
+            if (shdRecorder && shdRecorder.state === "recording") {
+              stopStudioRecording(false);
+            }
+          }, playDurMs);
+        } else {
+          recBtn.classList.add("recording");
+          recBtn.textContent = "⏹️ 停止して採点";
+        }
+
+        if (!shdPrompterRaf) shdPrompterRaf = requestAnimationFrame(tickPrompterProgress);
+      };
+
+      if (mode === "overlap" && shdCountdownEnabled) {
+        // 3・2・1 の軽快なカウントダウン（各0.55秒）で1語目からピッタリ重ねられる
+        const steps = ["3", "2", "1"];
+        if (prompterCountdownEl) {
+          prompterCountdownEl.style.display = "block";
+          prompterCountdownEl.textContent = steps[0];
+        }
+        playSoftTick(false);
+        shdCountdownTimers.push(setTimeout(() => {
+          if (prompterCountdownEl) prompterCountdownEl.textContent = steps[1];
+          playSoftTick(false);
+        }, 550));
+        shdCountdownTimers.push(setTimeout(() => {
+          if (prompterCountdownEl) prompterCountdownEl.textContent = steps[2];
+          playSoftTick(false);
+        }, 1100));
+        shdCountdownTimers.push(setTimeout(() => {
+          playSoftTick(true);
+          startActualCapture();
+        }, 1650));
       } else {
-        recBtn.classList.add("recording");
-        recBtn.textContent = "⏹️ 停止して採点";
+        startActualCapture();
       }
     } catch {
+      closePrompter();
       alert("マイクの起動に失敗しました。ブラウザのマイク許可設定を確認してください。");
     }
   }
@@ -18355,6 +18816,39 @@
   compareBtn.addEventListener("click", playOriginalThenMine);
   if (mixPlayBtn) mixPlayBtn.addEventListener("click", playMixedOverlay);
   if (closeScoreBtn) closeScoreBtn.addEventListener("click", () => scoreCardEl.classList.remove("show"));
+  if (retryOverlapBtn) retryOverlapBtn.addEventListener("click", () => beginStudioRecording("overlap"));
+  if (scoreMixBtn) scoreMixBtn.addEventListener("click", playMixedOverlay);
+  if (countdownToggleBtn) {
+    countdownToggleBtn.addEventListener("click", () => {
+      shdCountdownEnabled = !shdCountdownEnabled;
+      countdownToggleBtn.textContent = shdCountdownEnabled ? "⏱️ 3秒前カウント: ON" : "⏱️ 3秒前カウント: OFF";
+      countdownToggleBtn.classList.toggle("active", shdCountdownEnabled);
+    });
+  }
+  if (prompterBlurBtn) {
+    prompterBlurBtn.addEventListener("click", () => {
+      shdPrompterBlur = !shdPrompterBlur;
+      if (prompterEnEl) prompterEnEl.classList.toggle("blurred", shdPrompterBlur);
+      prompterBlurBtn.textContent = shdPrompterBlur ? "🙈 英文隠す中" : "👁️ 英文表示中";
+      prompterBlurBtn.classList.toggle("active", !shdPrompterBlur);
+    });
+  }
+  if (prompterStopBtn) {
+    prompterStopBtn.addEventListener("click", () => {
+      try { audioEl.pause(); } catch {}
+      if (shdRecorder && shdRecorder.state === "recording") {
+        stopStudioRecording(false);
+      } else {
+        stopStudioRecording(true);
+      }
+    });
+  }
+  if (prompterCancelBtn) {
+    prompterCancelBtn.addEventListener("click", () => {
+      try { audioEl.pause(); } catch {}
+      stopStudioRecording(true);
+    });
+  }
   clearRecBtn.addEventListener("click", () => {
     if (shdRecUrl) {
       try { URL.revokeObjectURL(shdRecUrl); } catch {}
