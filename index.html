@@ -5164,6 +5164,94 @@
       color: var(--amber-text);
     }
 
+    .shd-sec-btn.loop-sec {
+      border-color: var(--teal-border);
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+    .shd-sec-btn.loop-sec.looping {
+      background: var(--teal);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.34);
+    }
+    .shd-sec-btn.range-sec {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--sub);
+    }
+    .shd-sec-btn.range-sec.needs-sync {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+    .shd-sec-btn.range-sec.open {
+      background: #f59e0b;
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .shd-range-drawer {
+      margin-top: 9px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--amber-border);
+      border-left: 4px solid #f59e0b;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      animation: fadeSlideDown 0.16s ease;
+    }
+    .shd-range-guide {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber-text);
+      line-height: 1.45;
+    }
+    .shd-range-transport {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .shd-range-now {
+      font-size: 0.75rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--teal);
+      margin-left: auto;
+    }
+    .shd-range-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .shd-range-stamp-btn {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      cursor: pointer;
+    }
+    .shd-range-stamp-btn.end-btn {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    }
+    .shd-range-stamp-btn:active { transform: scale(0.95); }
+    .shd-range-val {
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      min-width: 46px;
+      text-align: center;
+    }
+
+
 
 
 
@@ -17226,6 +17314,8 @@
   let shdPrompterRecStartedAt = 0;
   let shdRecTargetIdx = 0;
   let shdSinglePlayStopAt = null;
+  let shdLoopingLineIdx = null;
+  let shdOpenRangeLineId = null;
   const shdLineRecordings = new Map();
 
   // --- Helpers ---
@@ -17390,6 +17480,7 @@
 
   function stopStudioAudio() {
     shdSinglePlayStopAt = null;
+    shdLoopingLineIdx = null;
     try { audioEl.pause(); } catch {}
     if (shdComparePlayer) {
       try { shdComparePlayer.pause(); } catch {}
@@ -17483,16 +17574,17 @@
 
   function playSingleLineSection(idx) {
     const tr = getCurrentTrack();
-    if (!tr || !tr.lines[idx]) return;
+    const ln = tr && tr.lines[idx];
+    if (!tr || !ln) return;
     activeLineIdx = idx;
-    renderLines();
     if (!currentAudioUrl) {
       alert("先に「📁 音源を選ぶ」から音声ファイルを読み込んでください。");
       return;
     }
     const range = getLineRangeForIdx(idx);
     if (!range) {
-      audioStatusEl.textContent = `💡 #${idx + 1} は未同期です。「⏱️ Syncモード」で時間を記録するとセクション再生できます！`;
+      shdOpenRangeLineId = ln.id;
+      renderLines();
       return;
     }
     stopStudioAudio();
@@ -17500,6 +17592,38 @@
     audioEl.currentTime = range.start;
     applyAudioPitchPreservation();
     audioEl.play().catch(() => {});
+    renderLines();
+  }
+
+  function toggleLoopLineSection(idx) {
+    const tr = getCurrentTrack();
+    const ln = tr && tr.lines[idx];
+    if (!tr || !ln) return;
+    activeLineIdx = idx;
+    if (!currentAudioUrl) {
+      alert("先に「📁 音源を選ぶ」から音声ファイルを読み込んでください。");
+      return;
+    }
+    if (shdLoopingLineIdx === idx && !audioEl.paused) {
+      stopStudioAudio();
+      renderLines();
+      return;
+    }
+    const range = getLineRangeForIdx(idx);
+    if (!range) {
+      shdOpenRangeLineId = ln.id;
+      renderLines();
+      return;
+    }
+    stopStudioAudio();
+    abA = null;
+    abB = null;
+    updateABButtons();
+    shdLoopingLineIdx = idx;
+    audioEl.currentTime = range.start;
+    applyAudioPitchPreservation();
+    audioEl.play().catch(() => {});
+    renderLines();
   }
 
   function showSavedLineScore(idx) {
@@ -17579,6 +17703,42 @@
       const noteHtml = line.note ? `<div class="shd-line-note">🇬🇧 ${escHtml(line.note)}</div>` : "";
       const savedRec = shdLineRecordings.get(getLineRecKey(tr.id, line.id));
 
+      const isLoopingThis = (shdLoopingLineIdx === idx && !audioEl.paused);
+      const isRangeOpen = (!syncMode && shdOpenRangeLineId === line.id);
+      const hasRangeComplete = hasStart && (hasEnd || (tr.lines[idx + 1] && typeof tr.lines[idx + 1].start === "number"));
+      const hasABReady = (abA !== null && abB !== null && abB > abA + 0.15);
+
+      const inlineRangeDrawerHtml = isRangeOpen ? `
+        <div class="shd-range-drawer">
+          <div class="shd-range-guide">
+            ⏱️ #${idx + 1} の区間設定：音源を流して、<strong>始まりで「📍 開始」・終わりで「🏁 終了」</strong>を押すだけ！
+          </div>
+          <div class="shd-range-transport">
+            <button type="button" class="shd-nudge-btn" data-act="rng-play">${audioEl.paused ? "▶️ 再生" : "⏸️ 停止"}</button>
+            <button type="button" class="shd-nudge-btn" data-act="rng-back1">⏪ -1s</button>
+            <button type="button" class="shd-nudge-btn" data-act="rng-fwd1">+1s ⏩</button>
+            <span class="shd-range-now" data-live-now="1">現在: ${fmtTime(audioEl.currentTime || 0)}</span>
+          </div>
+          <div class="shd-range-row">
+            <button type="button" class="shd-range-stamp-btn" data-act="rng-set-start">📍 開始を今に</button>
+            <span class="shd-range-val">${hasStart ? fmtTime(line.start) : "--:--"}</span>
+            <button type="button" class="shd-nudge-btn" data-act="s-minus">-0.2s</button>
+            <button type="button" class="shd-nudge-btn" data-act="s-plus">+0.2s</button>
+          </div>
+          <div class="shd-range-row">
+            <button type="button" class="shd-range-stamp-btn end-btn" data-act="rng-set-end">🏁 終了を今に</button>
+            <span class="shd-range-val">${hasEnd ? fmtTime(line.end) : "--:--"}</span>
+            <button type="button" class="shd-nudge-btn" data-act="e-minus">-0.2s</button>
+            <button type="button" class="shd-nudge-btn" data-act="e-plus">+0.2s</button>
+          </div>
+          <div class="shd-range-row" style="margin-top:2px;">
+            ${hasABReady ? `<button type="button" class="shd-nudge-btn" data-act="rng-from-ab" style="color:var(--blue); border-color:var(--blue-border);">📥 今のA-Bを保存</button>` : ""}
+            <button type="button" class="shd-nudge-btn" data-act="loop-sec" style="color:var(--teal); border-color:var(--teal-border);">${isLoopingThis ? "⏹️ テスト停止" : "🔁 テストループ"}</button>
+            <button type="button" class="shd-nudge-btn" data-act="rng-close" style="margin-left:auto; background:var(--teal); color:#fff; border-color:transparent;">✓ 完了</button>
+          </div>
+        </div>
+      ` : "";
+
       const syncToolsHtml = syncMode ? `
         <div class="shd-sync-tools">
           <button type="button" class="shd-nudge-btn" data-act="stamp-here">📍今を開始に</button>
@@ -17589,7 +17749,8 @@
         </div>
       ` : `
         <div class="shd-line-actions">
-          <button type="button" class="shd-sec-btn play-sec" data-act="play-sec" title="このセクションだけ再生">▶️ 聴く</button>
+          <button type="button" class="shd-sec-btn play-sec" data-act="play-sec" title="このセクションを1回再生">▶️ 聴く</button>
+          <button type="button" class="shd-sec-btn loop-sec ${isLoopingThis ? "looping" : ""}" data-act="loop-sec" title="このセクションだけ繰り返し再生">${isLoopingThis ? "⏹️ ループ中" : "🔁 ループ"}</button>
           <button type="button" class="shd-sec-btn overlap-sec" data-act="overlap-line" title="この英文を見ながら元音源に重ねて録音＆採点">🎧 重ね録音</button>
           <button type="button" class="shd-sec-btn single-sec" data-act="single-line" title="元音源なしで読み上げて採点">🔴 単体採点</button>
           ${savedRec ? `
@@ -17597,7 +17758,9 @@
             <button type="button" class="shd-sec-btn mix-sec" data-act="mix-sec" title="元音源と自分の声を同時に重ねて確認">🎚️ 重ね</button>
             <button type="button" class="shd-sec-btn score-sec" data-act="show-score-sec" title="このセクションの採点グラフを開く">📊 採点</button>
           ` : ""}
+          <button type="button" class="shd-sec-btn range-sec ${!hasRangeComplete ? "needs-sync" : ""} ${isRangeOpen ? "open" : ""}" data-act="toggle-range" title="このセクションの開始・終了時刻を直接設定">⏱️ 区間</button>
         </div>
+        ${inlineRangeDrawerHtml}
       `;
 
       div.innerHTML = `
@@ -17627,6 +17790,73 @@
           }
           if (act === "play-sec") {
             playSingleLineSection(idx);
+            return;
+          }
+          if (act === "loop-sec") {
+            toggleLoopLineSection(idx);
+            return;
+          }
+          if (act === "toggle-range") {
+            shdOpenRangeLineId = (shdOpenRangeLineId === line.id) ? null : line.id;
+            activeLineIdx = idx;
+            renderLines();
+            return;
+          }
+          if (act === "rng-close") {
+            shdOpenRangeLineId = null;
+            renderLines();
+            return;
+          }
+          if (act === "rng-play") {
+            if (!currentAudioUrl) {
+              alert("先に「📁 音源を選ぶ」から音声ファイルを読み込んでください。");
+              return;
+            }
+            if (audioEl.paused) {
+              shdSinglePlayStopAt = null;
+              applyAudioPitchPreservation();
+              audioEl.play().catch(() => {});
+            } else {
+              audioEl.pause();
+            }
+            renderLines();
+            return;
+          }
+          if (act === "rng-back1") {
+            if (currentAudioUrl) audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 1);
+            return;
+          }
+          if (act === "rng-fwd1") {
+            if (currentAudioUrl) audioEl.currentTime = Math.min(audioEl.duration || 9999, (audioEl.currentTime || 0) + 1);
+            return;
+          }
+          if (act === "rng-set-start") {
+            if (!currentAudioUrl) return;
+            const t = Number((audioEl.currentTime || 0).toFixed(2));
+            line.start = t;
+            if (typeof line.end === "number" && line.end <= t) line.end = null;
+            saveTracks();
+            renderLines();
+            return;
+          }
+          if (act === "rng-set-end") {
+            if (!currentAudioUrl) return;
+            const t = Number((audioEl.currentTime || 0).toFixed(2));
+            if (typeof line.start !== "number" || line.start >= t) {
+              line.start = Math.max(0, Number((t - 2.0).toFixed(2)));
+            }
+            line.end = Math.max(line.start + 0.2, t);
+            saveTracks();
+            renderLines();
+            return;
+          }
+          if (act === "rng-from-ab") {
+            if (abA !== null && abB !== null && abB > abA + 0.15) {
+              line.start = abA;
+              line.end = abB;
+              saveTracks();
+              renderLines();
+            }
             return;
           }
           if (act === "overlap-line") {
@@ -17734,6 +17964,10 @@
     const cur = audioEl.currentTime || 0;
     const dur = audioEl.duration || 0;
     curTimeEl.textContent = fmtTime(cur);
+    if (shdOpenRangeLineId) {
+      const liveNowEl = linesContainerEl.querySelector('[data-live-now="1"]');
+      if (liveNowEl) liveNowEl.textContent = `現在: ${fmtTime(cur)}`;
+    }
     if (dur > 0 && isFinite(dur)) {
       durTimeEl.textContent = fmtTime(dur);
       seekBarEl.max = dur;
@@ -17746,8 +17980,13 @@
         shdSinglePlayStopAt = null;
         audioEl.pause();
       }
-      // マニュアル A-B ループ優先
-      if (abA !== null && abB !== null && abB > abA + 0.1 && cur >= abB) {
+      // セクション個別ループ最優先
+      if (!syncMode && shdLoopingLineIdx !== null) {
+        const lRange = getLineRangeForIdx(shdLoopingLineIdx);
+        if (lRange && (cur >= lRange.end || cur < lRange.start - 0.15)) {
+          audioEl.currentTime = lRange.start;
+        }
+      } else if (abA !== null && abB !== null && abB > abA + 0.1 && cur >= abB) {
         audioEl.currentTime = abA;
       } else if (!syncMode && loopLineEnabled && tr.lines[activeLineIdx]) {
         // 選択行ループ
@@ -18568,12 +18807,12 @@
       alert("先に「📁 音源を選ぶ」から元音源を読み込んでください。");
       return;
     }
-    if (mode === "overlap" && targetLineIdx !== null && range && !range.isSynced) {
-      const goSync = confirm(`セクション #${resolvedIdx + 1} の開始・終了時間がまだ記録されていません。\n\n「OK」でSyncモードを開いて時間を記録しますか？（「キャンセル」でこのまま録音を開始します）`);
-      if (goSync) {
-        syncMode = true;
-        syncTargetIdx = resolvedIdx;
-        updateSyncUi();
+    if (targetLineIdx !== null && range && !range.isSynced) {
+      const trTmp = getCurrentTrack();
+      const lnTmp = trTmp && trTmp.lines[resolvedIdx];
+      const openRange = confirm(`セクション #${resolvedIdx + 1} の開始・終了時間がまだ未設定です（このままだと音源全体と採点されます）。\n\n「OK」で #${resolvedIdx + 1} だけの区間設定を開きますか？`);
+      if (openRange && lnTmp) {
+        shdOpenRangeLineId = lnTmp.id;
         renderLines();
         return;
       }
@@ -18921,6 +19160,9 @@
   });
   audioEl.addEventListener("pause", () => {
     playPauseBtn.textContent = "▶️ 再生";
+    if (shdLoopingLineIdx !== null || shdOpenRangeLineId) {
+      renderLines();
+    }
   });
   audioEl.addEventListener("loadedmetadata", () => {
     durTimeEl.textContent = fmtTime(audioEl.duration);
