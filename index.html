@@ -4336,6 +4336,404 @@
       margin-left: 5px;
       vertical-align: middle;
     }
+  
+    /* =========================================
+       🎙️ 特別枠：シャドーイング・オーバーラッピングスタジオ
+       ========================================= */
+    .btn-shadow-launch {
+      background: linear-gradient(135deg, #0d9488, #059669);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.34);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+    .btn-shadow-launch:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.44);
+    }
+    .btn-shadow-launch:active { transform: scale(0.96); }
+
+    .shd-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0d9488, #4f46e5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .shd-track-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .shd-track-row select {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .shd-audio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .shd-audio-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .shd-audio-status.empty { color: var(--amber-text); }
+
+    .shd-player-sticky {
+      position: sticky;
+      top: 58px;
+      z-index: 45;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .shd-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .shd-time {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sub);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: center;
+    }
+    .shd-seek {
+      flex: 1;
+      accent-color: var(--teal);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .shd-ctrl-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .shd-play-btn {
+      min-width: 98px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #0d9488, #4f46e5);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.34);
+      transition: transform 0.14s ease;
+    }
+    .shd-play-btn:active { transform: scale(0.95); }
+    .shd-play-btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+
+    .shd-speed-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .shd-speed-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--sub);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.14s ease;
+    }
+    .shd-speed-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .shd-ab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .shd-mode-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .shd-sync-banner {
+      display: none;
+      background: linear-gradient(135deg, var(--amber-bg), var(--teal-light));
+      border: 1.5px solid var(--amber-border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .shd-sync-banner.show { display: block; animation: fadeSlideDown 0.18s ease; }
+
+    .shd-rec-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .shd-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 120px;
+    }
+
+    .shd-line {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .shd-line:hover {
+      border-color: var(--border-strong);
+    }
+    .shd-line.active-line {
+      background: var(--teal-light);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.22), var(--shadow-md);
+    }
+    .shd-line.sync-target {
+      background: var(--amber-bg);
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+
+    .shd-line-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .shd-line-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .shd-time-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--sub);
+      border: 1px solid var(--border);
+    }
+    .shd-time-badge.synced {
+      background: var(--teal-light);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+    .shd-speaker-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .shd-line-en {
+      font-size: 1.01rem;
+      font-weight: 700;
+      color: var(--en-color);
+      line-height: 1.55;
+      word-break: break-word;
+      transition: filter 0.18s ease;
+    }
+    .shd-lines.blur-en .shd-line:not(.unblur-once) .shd-line-en {
+      filter: blur(5.5px);
+      user-select: none;
+    }
+
+    .shd-line-jp {
+      font-size: 0.82rem;
+      color: var(--sub);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .shd-lines.hide-jp .shd-line-jp { display: none; }
+
+    .shd-line-note {
+      margin-top: 6px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--purple-light);
+      border-left: 3px solid var(--purple);
+      color: var(--kana-text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .shd-lines.hide-note .shd-line-note { display: none; }
+
+    .shd-sync-tools {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .shd-nudge-btn {
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .shd-nudge-btn:active { transform: scale(0.94); }
+
+    .shd-sync-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 85;
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 2px solid #f59e0b;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25);
+    }
+    [data-theme="dark"] .shd-sync-dock {
+      background: rgba(15, 23, 42, 0.96);
+    }
+    .shd-sync-dock.show { display: block; }
+    .shd-sync-dock-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .shd-sync-preview {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--amber-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shd-sync-dock-btns {
+      display: flex;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .shd-tap-stamp-btn {
+      flex: 1.8;
+      min-height: 52px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(234, 88, 12, 0.36);
+      touch-action: manipulation;
+    }
+    .shd-tap-stamp-btn:active { transform: scale(0.97); }
+    .shd-sync-sub-btn {
+      flex: 0 0 auto;
+      min-height: 52px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .shd-editor-card {
+      display: none;
+      margin-bottom: 12px;
+    }
+    .shd-editor-card.open { display: block; animation: fadeSlideDown 0.18s ease; }
+
   </style>
 </head>
 <body>
@@ -4360,6 +4758,7 @@
             <input type="checkbox" id="highlightIdiomsOpt" checked /> 💡 慣用強調
           </label>
           <button type="button" class="btn-theme-toggle" id="themeToggleBtn" title="ライト／ダーク切替">🌙</button>
+          <button type="button" class="btn-shadow-launch" id="openShadowStudioBtn" title="実音源でシャドーイング＆オーバーラッピング（TAP同期対応）">🎙️ 特別枠</button>
           <button type="button" class="btn-reflex-launch" id="openReflexModeBtn" title="相手の英語を聞いて3秒以内に返す反射訓練">⚡ 反射</button>
           <button type="button" class="btn-exam-launch" id="openExamModeBtn">🎯 試験</button>
         </div>
@@ -4800,6 +5199,137 @@
       <!-- 画面下部固定アクションバー（反射ノック） -->
       <div id="reflexBottomDock" class="fixed-bottom-dock" aria-label="反射ノック操作バー"></div>
     </div>
+
+    <!-- =========================
+         🎙️ 特別枠：シャドーイング・オーバーラッピングスタジオ
+         ========================= -->
+    <div id="shadowStudioView" class="exam-container">
+      <div class="exam-topbar">
+        <span class="shd-title-badge">🎙️ シャドーイング特別枠</span>
+        <div class="exam-topbar-right">
+          <button type="button" class="btn-theme-toggle" id="shdThemeToggleBtn" title="ライト／ダーク切替">🌙</button>
+          <button type="button" class="btn" id="closeShadowStudioBtn">← 一覧へ</button>
+        </div>
+      </div>
+
+      <!-- 教材選択・音源読込カード -->
+      <div class="card" style="padding:13px 14px;">
+        <div class="shd-track-row">
+          <select id="shdTrackSelect" class="select-input" aria-label="教材を選択"></select>
+          <button type="button" class="btn-sm btn-primary" id="shdNewTrackBtn" style="color:#fff;">＋ 新規</button>
+          <button type="button" class="btn-sm" id="shdEditScriptBtn">✏️ 編集</button>
+          <button type="button" class="btn-sm" id="shdExportBtn" title="特別枠データをJSON保存">📥</button>
+          <button type="button" class="btn-sm" id="shdImportBtn" title="特別枠JSONを読込">📤</button>
+          <input type="file" id="shdImportFileInput" accept=".json,application/json" style="display:none;" />
+        </div>
+
+        <div class="shd-audio-bar">
+          <div class="shd-audio-status empty" id="shdAudioStatus">🎵 音源未設定（スマホからMP3/M4A/WAVを選択）</div>
+          <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
+            <button type="button" class="btn-sm btn-primary" id="shdPickAudioBtn" style="color:#fff;">📁 音源を選ぶ</button>
+            <button type="button" class="btn-sm btn-danger-outline" id="shdClearAudioBtn" style="display:none;" title="端末の音源を解除">✕</button>
+            <input type="file" id="shdAudioFileInput" accept="audio/*,video/mp4,.mp3,.m4a,.wav,.ogg,.webm,.aac" style="display:none;" />
+          </div>
+        </div>
+        <audio id="shdAudioEl" preload="auto" style="display:none;"></audio>
+      </div>
+
+      <!-- 教材・スクリプト編集パネル（折りたたみ） -->
+      <div class="card shd-editor-card" id="shdEditorCard">
+        <div class="field-group">
+          <label for="shdEditTitleInput">教材タイトル</label>
+          <input type="text" id="shdEditTitleInput" class="text-input" placeholder="例：Draco Interview (British)" />
+        </div>
+        <div class="field-group">
+          <label for="shdEditScriptTextarea">スクリプト（1行＝1チャンク。任意で「話者: 英文 / 和訳 / 発音コツ」形式もOK）</label>
+          <textarea id="shdEditScriptTextarea" style="height:170px;" placeholder="例：&#10;Draco: I did an audition. / オーディションを受けました。 / audition=Oを丸く&#10;Draco: I think they recalled me for Draco. / ドラコ役で呼び戻されました。"></textarea>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-primary" id="shdSaveEditorBtn">💾 保存する</button>
+          <button type="button" class="btn" id="shdCancelEditorBtn">キャンセル</button>
+          <button type="button" class="btn btn-danger-outline" id="shdDeleteTrackBtn" style="margin-left:auto;">🗑️ この教材を削除</button>
+        </div>
+      </div>
+
+      <!-- スティッキー・オーディオプレイヤー -->
+      <div class="shd-player-sticky">
+        <div class="shd-seek-row">
+          <span class="shd-time" id="shdCurTime">0:00.0</span>
+          <input type="range" id="shdSeekBar" class="shd-seek" min="0" max="100" step="0.05" value="0" />
+          <span class="shd-time" id="shdDurTime">0:00.0</span>
+        </div>
+
+        <div class="shd-ctrl-main">
+          <button type="button" class="btn-sm" id="shdPrevLineBtn" title="前の行へ">⏮️</button>
+          <button type="button" class="btn-sm" id="shdBack2Btn">⏪ -2s</button>
+          <button type="button" class="shd-play-btn" id="shdPlayPauseBtn">▶️ 再生</button>
+          <button type="button" class="btn-sm" id="shdFwd2Btn">+2s ⏩</button>
+          <button type="button" class="btn-sm" id="shdNextLineBtn" title="次の行へ">⏭️</button>
+        </div>
+
+        <div class="shd-speed-row" id="shdSpeedRow">
+          <button type="button" class="shd-speed-btn" data-rate="0.6">0.6x</button>
+          <button type="button" class="shd-speed-btn" data-rate="0.75">0.75x</button>
+          <button type="button" class="shd-speed-btn" data-rate="0.85">0.85x</button>
+          <button type="button" class="shd-speed-btn active" data-rate="1">1.0x</button>
+          <button type="button" class="shd-speed-btn" data-rate="1.15">1.15x</button>
+          <button type="button" class="shd-speed-btn" data-rate="1.25">1.25x</button>
+        </div>
+
+        <div class="shd-ab-row">
+          <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn-sm" id="shdLoopLineBtn">🔁 行ループ: OFF</button>
+            <button type="button" class="btn-sm" id="shdSetABtn" title="現在位置をA点に設定">A点</button>
+            <button type="button" class="btn-sm" id="shdSetBBtn" title="現在位置をB点に設定してABループ">B点</button>
+            <button type="button" class="btn-sm" id="shdClearABBtn" style="display:none;">AB解除</button>
+          </div>
+          <button type="button" class="btn-sm" id="shdSyncModeBtn" style="font-weight:800; border-color:var(--amber-border); background:var(--amber-bg); color:var(--amber-text);">⏱️ Syncモード</button>
+        </div>
+      </div>
+
+      <!-- Syncモード案内バナー -->
+      <div class="shd-sync-banner" id="shdSyncBanner">
+        <strong>⏱️ TAPで時間記録（Syncモード）ON</strong><br />
+        音源を流しながら（0.85x推奨）、<strong>各セリフが始まる瞬間に下のオレンジボタンをTAP</strong>するだけで開始・終了時刻が自動記録されます。途中の行をタップすれば、そこからやり直しもできます。
+        <div style="margin-top:7px; display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-sm" id="shdResetTimesBtn">🧹 時間を全リセット</button>
+          <button type="button" class="btn-sm btn-primary" id="shdDoneSyncBtn" style="color:#fff;">✓ Sync完了</button>
+        </div>
+      </div>
+
+      <!-- 表示切替 ＆ 自分の声録音・比較バー -->
+      <div class="shd-mode-strip">
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn-sm" id="shdBlurToggleBtn">🙈 英文ぼかし: OFF</button>
+          <button type="button" class="btn-sm active" id="shdJpToggleBtn">🇯🇵 和訳</button>
+          <button type="button" class="btn-sm active" id="shdNoteToggleBtn">🇬🇧 発音メモ</button>
+        </div>
+      </div>
+
+      <div class="shd-rec-bar">
+        <span class="voice-compare-label">🎙️ 録音比較</span>
+        <button type="button" class="btn-rec-mini" id="shdRecBtn">🔴 自分の声を録音</button>
+        <button type="button" class="btn-play-mine" id="shdPlayMineBtn" style="display:none;">▶️ 自分の声</button>
+        <button type="button" class="btn-compare-ab" id="shdCompareBtn" style="display:none;">🔁 元音源(現在行)→自分</button>
+        <button type="button" class="btn-sm" id="shdClearRecBtn" style="display:none; padding:2px 7px;">✕</button>
+      </div>
+
+      <!-- スクリプト行リスト -->
+      <div class="shd-lines" id="shdLinesContainer"></div>
+
+      <!-- Syncモード専用 画面下部フローティングTAPドック -->
+      <div class="shd-sync-dock" id="shdSyncDock">
+        <div class="shd-sync-dock-inner">
+          <div class="shd-sync-preview" id="shdSyncPreviewText">次の記録対象: #1</div>
+          <div class="shd-sync-dock-btns">
+            <button type="button" class="shd-sync-sub-btn" id="shdSyncUndoBtn" title="1つ前の記録を取り消す">↩️ 戻す</button>
+            <button type="button" class="shd-tap-stamp-btn" id="shdTapStampBtn">👇 TAPで開始を記録</button>
+            <button type="button" class="shd-sync-sub-btn" id="shdSyncEndBtn" title="最終行の終了時刻を記録">⏹️ 終了</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- 🗂️ ボトムシート型ツール＆設定モーダル -->
@@ -15949,6 +16479,1124 @@
   } else {
     initAzureAddon();
   }
+})();
+</script>
+
+
+<script>
+(function initShadowingStudioModule() {
+  const SHD_STORAGE_KEY = "keep_recall_shadowing_tracks_v1";
+  const SHD_DB_NAME = "keep_recall_shadowing_db";
+  const SHD_STORE_NAME = "tracks_audio";
+
+  const DEFAULT_SHADOW_TRACKS = [
+    {
+      id: "draco_hp_british_v1",
+      title: "🎬 Draco Interview (British Accent)",
+      lines: [
+        {
+          id: "d1",
+          speaker: "Interviewer",
+          en: "Also in Harry Potter, how did that come about?",
+          jp: "それと『ハリー・ポッター』の件ですが、あれはどうやって決まったんですか？",
+          note: "Potter=ポッタ(R脱落・Oを丸く) / come about=カマバウッ(連結＋T止め)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d2",
+          speaker: "Draco",
+          en: "I did an audition.",
+          jp: "オーディションを受けました。",
+          note: "audition=オーディション(最初のauを唇丸めて濃く)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d3",
+          speaker: "Draco",
+          en: "I think I sent in one self-tape and then I didn't hear anything back, 'cause I think they were going for quite a young cast to start with.",
+          jp: "たしかセルフテープを1本送ったんですが返信がなくて。最初はかなり若いキャストを狙っていたんだと思います。",
+          note: "I think=軽く速めに流す / hear=ヒア(R脱落) / quite a=クワイッ・ア(声門閉鎖) / cast=カースト(深いɑː) / start=スタート(深いɑː)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d4",
+          speaker: "Draco",
+          en: "And then, I think my agent went, \"can he just do an audition, just again?\"",
+          jp: "そしたらエージェントが「もう一回だけオーディション受けさせてもらえませんか？」と言ってくれて。",
+          note: "went=「言った」の口語 / just again=ジャスタゲン(連結)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d5",
+          speaker: "Draco",
+          en: "And I think they recalled me for Draco.",
+          jp: "それでドラコ役でリコール（二次選考への呼び出し）がかかったんです。",
+          note: "recalled=リコールド / for=フォ(R脱落)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d6",
+          speaker: "Draco",
+          en: "And just sort of did a couple auditions, then screen tested for that and got the part for that, which was phenomenal.",
+          jp: "何回かオーディションを受けて、スクリーンテストを経て役を勝ち取りました。本当に最高でした。",
+          note: "sort of=ソーダヴ(連結) / got=ゴッ(O丸く・T止め) / part=パート(深いɑː・R脱落) / phenomenal=フィノミナル(noを丸く強調)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d7",
+          speaker: "Interviewer",
+          en: "And do you like being evil?",
+          jp: "で、悪役でいるのは好きですか？",
+          note: "evil=イーヴル(後半を軽く落とす)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d8",
+          speaker: "Draco",
+          en: "Yeah! I think it's great, 'cause I think it's better than being stuck as the nice guy the entire time.",
+          jp: "ええ！すごくいいと思います。ずっと「いい人」役に固定されちゃうよりはいいですから。",
+          note: "better=ベタ(弾かずクリアなT・R脱落) / entire=インタイア(R脱落)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d9",
+          speaker: "Draco",
+          en: "'Cause there's more to play with normally with slightly more complicated characters and evil characters.",
+          jp: "だって少し複雑なキャラや悪役の方が、普段より演技で遊べる余地が大きいので。",
+          note: "more=モー(R脱落) / normally=ノーマリー / slightly=スライトリー / characters=キャラックタズ(R脱落)",
+          start: null,
+          end: null
+        },
+        {
+          id: "d10",
+          speaker: "Draco",
+          en: "I think I've definitely found that. I'm grateful that I've had not just sort of one-dimensional bad guys, and I've sort of had people that I can play around with and find...",
+          jp: "それは本当に実感してます。単調な悪役じゃなくて、いろいろ工夫して演じられる役に出会えて感謝しています…",
+          note: "definitely=デフィニッリー(強調してピッチ上げ) / not=ノッ(O丸く) / sort of=ソーダヴ / play around with=プレヤラウンドウィズ",
+          start: null,
+          end: null
+        }
+      ]
+    }
+  ];
+
+  // --- DOM refs ---
+  const openBtn = document.getElementById("openShadowStudioBtn");
+  const closeBtn = document.getElementById("closeShadowStudioBtn");
+  const viewEl = document.getElementById("shadowStudioView");
+  const themeBtn = document.getElementById("shdThemeToggleBtn");
+
+  const trackSelectEl = document.getElementById("shdTrackSelect");
+  const newTrackBtn = document.getElementById("shdNewTrackBtn");
+  const editScriptBtn = document.getElementById("shdEditScriptBtn");
+  const exportBtn = document.getElementById("shdExportBtn");
+  const importBtn = document.getElementById("shdImportBtn");
+  const importFileInput = document.getElementById("shdImportFileInput");
+
+  const audioStatusEl = document.getElementById("shdAudioStatus");
+  const pickAudioBtn = document.getElementById("shdPickAudioBtn");
+  const clearAudioBtn = document.getElementById("shdClearAudioBtn");
+  const audioFileInput = document.getElementById("shdAudioFileInput");
+  const audioEl = document.getElementById("shdAudioEl");
+
+  const editorCardEl = document.getElementById("shdEditorCard");
+  const editTitleInput = document.getElementById("shdEditTitleInput");
+  const editScriptTextarea = document.getElementById("shdEditScriptTextarea");
+  const saveEditorBtn = document.getElementById("shdSaveEditorBtn");
+  const cancelEditorBtn = document.getElementById("shdCancelEditorBtn");
+  const deleteTrackBtn = document.getElementById("shdDeleteTrackBtn");
+
+  const curTimeEl = document.getElementById("shdCurTime");
+  const durTimeEl = document.getElementById("shdDurTime");
+  const seekBarEl = document.getElementById("shdSeekBar");
+  const prevLineBtn = document.getElementById("shdPrevLineBtn");
+  const back2Btn = document.getElementById("shdBack2Btn");
+  const playPauseBtn = document.getElementById("shdPlayPauseBtn");
+  const fwd2Btn = document.getElementById("shdFwd2Btn");
+  const nextLineBtn = document.getElementById("shdNextLineBtn");
+  const speedRowEl = document.getElementById("shdSpeedRow");
+
+  const loopLineBtn = document.getElementById("shdLoopLineBtn");
+  const setABtn = document.getElementById("shdSetABtn");
+  const setBBtn = document.getElementById("shdSetBBtn");
+  const clearABBtn = document.getElementById("shdClearABBtn");
+  const syncModeBtn = document.getElementById("shdSyncModeBtn");
+
+  const syncBannerEl = document.getElementById("shdSyncBanner");
+  const resetTimesBtn = document.getElementById("shdResetTimesBtn");
+  const doneSyncBtn = document.getElementById("shdDoneSyncBtn");
+
+  const blurToggleBtn = document.getElementById("shdBlurToggleBtn");
+  const jpToggleBtn = document.getElementById("shdJpToggleBtn");
+  const noteToggleBtn = document.getElementById("shdNoteToggleBtn");
+
+  const recBtn = document.getElementById("shdRecBtn");
+  const playMineBtn = document.getElementById("shdPlayMineBtn");
+  const compareBtn = document.getElementById("shdCompareBtn");
+  const clearRecBtn = document.getElementById("shdClearRecBtn");
+
+  const linesContainerEl = document.getElementById("shdLinesContainer");
+  const syncDockEl = document.getElementById("shdSyncDock");
+  const syncPreviewTextEl = document.getElementById("shdSyncPreviewText");
+  const syncUndoBtn = document.getElementById("shdSyncUndoBtn");
+  const tapStampBtn = document.getElementById("shdTapStampBtn");
+  const syncEndBtn = document.getElementById("shdSyncEndBtn");
+
+  if (!openBtn || !viewEl || !audioEl) return;
+
+  // --- State ---
+  let tracks = loadTracks();
+  let currentTrackId = tracks[0] ? tracks[0].id : null;
+  let currentAudioUrl = null;
+  let currentAudioMeta = null;
+  let playbackRate = 1.0;
+  let activeLineIdx = 0;
+  let loopLineEnabled = false;
+  let abA = null;
+  let abB = null;
+  let syncMode = false;
+  let syncTargetIdx = 0;
+  let blurEn = false;
+  let showJp = true;
+  let showNote = true;
+  let rafId = null;
+
+  // Recording state
+  let shdRecorder = null;
+  let shdRecStream = null;
+  let shdRecChunks = [];
+  let shdRecUrl = null;
+  let shdRecSec = 0;
+  let shdRecStartAt = 0;
+  let shdComparePlayer = null;
+
+  // --- Helpers ---
+  function loadTracks() {
+    try {
+      const raw = localStorage.getItem(SHD_STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SHADOW_TRACKS));
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch {}
+    return JSON.parse(JSON.stringify(DEFAULT_SHADOW_TRACKS));
+  }
+
+  function saveTracks() {
+    try {
+      localStorage.setItem(SHD_STORAGE_KEY, JSON.stringify(tracks));
+    } catch {}
+  }
+
+  function getCurrentTrack() {
+    return tracks.find(t => t.id === currentTrackId) || tracks[0] || null;
+  }
+
+  function fmtTime(sec) {
+    if (typeof sec !== "number" || !isFinite(sec) || sec < 0) return "--:--";
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    const sStr = s < 10 ? "0" + s.toFixed(1) : s.toFixed(1);
+    return `${m}:${sStr}`;
+  }
+
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function openShdDb() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+      const req = indexedDB.open(SHD_DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(SHD_STORE_NAME)) {
+          db.createObjectStore(SHD_STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveTrackAudioBlob(trackId, file) {
+    const db = await openShdDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(SHD_STORE_NAME, "readwrite");
+      tx.objectStore(SHD_STORE_NAME).put({
+        id: trackId,
+        blob: file,
+        name: file.name || "audio",
+        size: file.size || 0,
+        type: file.type || "audio/mpeg",
+        updatedAt: Date.now()
+      });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function loadTrackAudioRecord(trackId) {
+    try {
+      const db = await openShdDb();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(SHD_STORE_NAME, "readonly");
+        const req = tx.objectStore(SHD_STORE_NAME).get(trackId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch {
+      return null;
+    }
+  }
+
+  async function deleteTrackAudioBlob(trackId) {
+    try {
+      const db = await openShdDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(SHD_STORE_NAME, "readwrite");
+        tx.objectStore(SHD_STORE_NAME).delete(trackId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+  }
+
+  function applyAudioPitchPreservation() {
+    try {
+      audioEl.preservesPitch = true;
+      audioEl.mozPreservesPitch = true;
+      audioEl.webkitPreservesPitch = true;
+      audioEl.playbackRate = playbackRate;
+    } catch {}
+  }
+
+  async function loadCurrentTrackAudio() {
+    stopStudioAudio();
+    if (currentAudioUrl) {
+      try { URL.revokeObjectURL(currentAudioUrl); } catch {}
+      currentAudioUrl = null;
+    }
+    currentAudioMeta = null;
+    abA = null;
+    abB = null;
+    updateABButtons();
+
+    const tr = getCurrentTrack();
+    if (!tr) return;
+    const rec = await loadTrackAudioRecord(tr.id);
+    if (rec && rec.blob) {
+      currentAudioUrl = URL.createObjectURL(rec.blob);
+      currentAudioMeta = { name: rec.name, size: rec.size };
+      audioEl.src = currentAudioUrl;
+      audioEl.load();
+      applyAudioPitchPreservation();
+      const mb = rec.size ? ` (${(rec.size / 1048576).toFixed(1)}MB)` : "";
+      audioStatusEl.textContent = `🎵 ${rec.name}${mb}`;
+      audioStatusEl.classList.remove("empty");
+      clearAudioBtn.style.display = "inline-block";
+      playPauseBtn.disabled = false;
+    } else {
+      audioEl.removeAttribute("src");
+      audioEl.load();
+      audioStatusEl.textContent = "🎵 音源未設定（スマホからMP3/M4A/WAVを選択）";
+      audioStatusEl.classList.add("empty");
+      clearAudioBtn.style.display = "none";
+      curTimeEl.textContent = "0:00.0";
+      durTimeEl.textContent = "0:00.0";
+      seekBarEl.value = 0;
+      playPauseBtn.disabled = true;
+    }
+  }
+
+  function stopStudioAudio() {
+    try { audioEl.pause(); } catch {}
+    if (shdComparePlayer) {
+      try { shdComparePlayer.pause(); } catch {}
+      shdComparePlayer = null;
+    }
+    playPauseBtn.textContent = "▶️ 再生";
+  }
+
+  function stopStudioRecording(discard = false) {
+    if (shdRecorder && shdRecorder.state !== "inactive") {
+      if (discard) shdRecChunks = [];
+      try { shdRecorder.stop(); } catch {}
+    }
+    if (shdRecStream) {
+      try { shdRecStream.getTracks().forEach(t => t.stop()); } catch {}
+      shdRecStream = null;
+    }
+    shdRecorder = null;
+    recBtn.classList.remove("recording");
+    recBtn.textContent = shdRecUrl ? "🔴 録り直す" : "🔴 自分の声を録音";
+  }
+
+  function renderTrackSelector() {
+    trackSelectEl.innerHTML = "";
+    tracks.forEach(tr => {
+      const opt = document.createElement("option");
+      opt.value = tr.id;
+      opt.textContent = tr.title;
+      if (tr.id === currentTrackId) opt.selected = true;
+      trackSelectEl.appendChild(opt);
+    });
+  }
+
+  function updateABButtons() {
+    setABtn.textContent = abA !== null ? `A: ${fmtTime(abA)}` : "A点";
+    setABtn.classList.toggle("active", abA !== null);
+    setBBtn.textContent = abB !== null ? `B: ${fmtTime(abB)}` : "B点";
+    setBBtn.classList.toggle("active", abB !== null);
+    clearABBtn.style.display = (abA !== null || abB !== null) ? "inline-block" : "none";
+
+    loopLineBtn.textContent = loopLineEnabled ? "🔁 行ループ: ON" : "🔁 行ループ: OFF";
+    loopLineBtn.classList.toggle("active", loopLineEnabled);
+  }
+
+  function updateSyncUi() {
+    const tr = getCurrentTrack();
+    syncModeBtn.textContent = syncMode ? "⏱️ Sync中" : "⏱️ Syncモード";
+    syncModeBtn.style.background = syncMode ? "#f59e0b" : "var(--amber-bg)";
+    syncModeBtn.style.color = syncMode ? "#fff" : "var(--amber-text)";
+    syncBannerEl.classList.toggle("show", syncMode);
+    syncDockEl.classList.toggle("show", syncMode);
+
+    if (syncMode && tr && tr.lines.length > 0) {
+      const clamped = Math.max(0, Math.min(syncTargetIdx, tr.lines.length));
+      syncTargetIdx = clamped;
+      if (clamped < tr.lines.length) {
+        const line = tr.lines[clamped];
+        syncPreviewTextEl.textContent = `次の記録対象: #${clamped + 1} ${line.en}`;
+        tapStampBtn.textContent = `👇 #${clamped + 1} 開始をTAP記録`;
+      } else {
+        syncPreviewTextEl.textContent = "全行の開始を記録済み！右の「⏹️ 終了」で最終行を閉じられます";
+        tapStampBtn.textContent = "⏹️ 最終行の終了を記録";
+      }
+    }
+  }
+
+  function renderLines() {
+    const tr = getCurrentTrack();
+    linesContainerEl.classList.toggle("blur-en", blurEn);
+    linesContainerEl.classList.toggle("hide-jp", !showJp);
+    linesContainerEl.classList.toggle("hide-note", !showNote);
+
+    if (!tr || !tr.lines.length) {
+      linesContainerEl.innerHTML = `<div class="empty">スクリプトがありません。「✏️ 編集」から英文を貼り付けてください。</div>`;
+      return;
+    }
+
+    linesContainerEl.innerHTML = "";
+    tr.lines.forEach((line, idx) => {
+      const div = document.createElement("div");
+      const isSyncTarget = syncMode && idx === syncTargetIdx;
+      const isActive = !syncMode && idx === activeLineIdx;
+      div.className = `shd-line${isActive ? " active-line" : ""}${isSyncTarget ? " sync-target" : ""}`;
+      div.dataset.idx = idx;
+
+      const hasStart = typeof line.start === "number" && isFinite(line.start);
+      const hasEnd = typeof line.end === "number" && isFinite(line.end);
+      const timeLabel = hasStart
+        ? (hasEnd ? `${fmtTime(line.start)} – ${fmtTime(line.end)}` : `${fmtTime(line.start)} – ...`)
+        : "未同期";
+
+      const speakerHtml = line.speaker ? `<span class="shd-speaker-badge">${escHtml(line.speaker)}</span>` : "";
+      const jpHtml = line.jp ? `<div class="shd-line-jp">${escHtml(line.jp)}</div>` : "";
+      const noteHtml = line.note ? `<div class="shd-line-note">🇬🇧 ${escHtml(line.note)}</div>` : "";
+
+      const syncToolsHtml = syncMode ? `
+        <div class="shd-sync-tools">
+          <button type="button" class="shd-nudge-btn" data-act="stamp-here">📍今を開始に</button>
+          <button type="button" class="shd-nudge-btn" data-act="s-minus">始 -0.2s</button>
+          <button type="button" class="shd-nudge-btn" data-act="s-plus">始 +0.2s</button>
+          <button type="button" class="shd-nudge-btn" data-act="e-minus">終 -0.2s</button>
+          <button type="button" class="shd-nudge-btn" data-act="e-plus">終 +0.2s</button>
+        </div>
+      ` : "";
+
+      div.innerHTML = `
+        <div class="shd-line-head">
+          <div class="shd-line-badges">
+            <span class="badge-sm badge-card-num">#${idx + 1}</span>
+            ${speakerHtml}
+            <span class="shd-time-badge ${hasStart ? "synced" : ""}">⏱️ ${timeLabel}</span>
+          </div>
+          ${!syncMode && blurEn ? `<button type="button" class="btn-sm" data-act="peek" style="padding:2px 7px; font-size:0.7rem;">👁️</button>` : ""}
+        </div>
+        <div class="shd-line-en">${escHtml(line.en)}</div>
+        ${jpHtml}
+        ${noteHtml}
+        ${syncToolsHtml}
+      `;
+
+      div.addEventListener("click", (e) => {
+        const actBtn = e.target.closest("[data-act]");
+        if (actBtn) {
+          e.stopPropagation();
+          const act = actBtn.dataset.act;
+          if (act === "peek") {
+            div.classList.toggle("unblur-once");
+            return;
+          }
+          if (act === "stamp-here") {
+            const nowT = Number((audioEl.currentTime || 0).toFixed(2));
+            line.start = nowT;
+            if (idx > 0 && tr.lines[idx - 1].start !== null && (tr.lines[idx - 1].end === null || tr.lines[idx - 1].end > nowT)) {
+              tr.lines[idx - 1].end = nowT;
+            }
+            syncTargetIdx = Math.min(idx + 1, tr.lines.length);
+            saveTracks();
+            updateSyncUi();
+            renderLines();
+            return;
+          }
+          if (act === "s-minus" && hasStart) line.start = Math.max(0, Number((line.start - 0.2).toFixed(2)));
+          if (act === "s-plus" && hasStart) line.start = Number((line.start + 0.2).toFixed(2));
+          if (act === "e-minus" && hasEnd) line.end = Math.max((line.start || 0) + 0.2, Number((line.end - 0.2).toFixed(2)));
+          if (act === "e-plus" && hasEnd) line.end = Number((line.end + 0.2).toFixed(2));
+          saveTracks();
+          renderLines();
+          return;
+        }
+
+        if (syncMode) {
+          syncTargetIdx = idx;
+          updateSyncUi();
+          renderLines();
+          if (hasStart && currentAudioUrl) {
+            audioEl.currentTime = line.start;
+          }
+          return;
+        }
+
+        // 通常モード：タップでその行から即再生
+        activeLineIdx = idx;
+        renderLines();
+        if (currentAudioUrl) {
+          if (hasStart) {
+            audioEl.currentTime = line.start;
+            applyAudioPitchPreservation();
+            audioEl.play().catch(() => {});
+          } else {
+            audioStatusEl.textContent = "💡 まだ時間未記録です。「⏱️ Syncモード」でTAP同期すると行タップ再生ができます！";
+          }
+        }
+      });
+
+      linesContainerEl.appendChild(div);
+    });
+  }
+
+  function highlightActiveLineDom(newIdx) {
+    if (syncMode || newIdx === activeLineIdx) return;
+    activeLineIdx = newIdx;
+    linesContainerEl.querySelectorAll(".shd-line").forEach((el, i) => {
+      el.classList.toggle("active-line", i === activeLineIdx);
+    });
+    const activeEl = linesContainerEl.querySelector(`.shd-line[data-idx="${activeLineIdx}"]`);
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function tickPlaybackLoop() {
+    if (!viewEl.classList.contains("active")) {
+      rafId = null;
+      return;
+    }
+    const cur = audioEl.currentTime || 0;
+    const dur = audioEl.duration || 0;
+    curTimeEl.textContent = fmtTime(cur);
+    if (dur > 0 && isFinite(dur)) {
+      durTimeEl.textContent = fmtTime(dur);
+      seekBarEl.max = dur;
+      seekBarEl.value = cur;
+    }
+
+    const tr = getCurrentTrack();
+    if (!audioEl.paused && tr) {
+      // マニュアル A-B ループ優先
+      if (abA !== null && abB !== null && abB > abA + 0.1 && cur >= abB) {
+        audioEl.currentTime = abA;
+      } else if (!syncMode && loopLineEnabled && tr.lines[activeLineIdx]) {
+        // 選択行ループ
+        const ln = tr.lines[activeLineIdx];
+        const s = typeof ln.start === "number" ? ln.start : null;
+        const e = typeof ln.end === "number" ? ln.end : (tr.lines[activeLineIdx + 1] && typeof tr.lines[activeLineIdx + 1].start === "number" ? tr.lines[activeLineIdx + 1].start : null);
+        if (s !== null && e !== null && e > s + 0.1 && cur >= e) {
+          audioEl.currentTime = s;
+        }
+      } else if (!syncMode) {
+        // 現在再生中の行を自動ハイライト
+        let foundIdx = -1;
+        for (let i = 0; i < tr.lines.length; i++) {
+          const ln = tr.lines[i];
+          if (typeof ln.start !== "number") continue;
+          const nextS = (tr.lines[i + 1] && typeof tr.lines[i + 1].start === "number") ? tr.lines[i + 1].start : Infinity;
+          const endT = typeof ln.end === "number" ? ln.end : nextS;
+          if (cur >= ln.start - 0.05 && cur < endT) {
+            foundIdx = i;
+            break;
+          }
+        }
+        if (foundIdx !== -1 && foundIdx !== activeLineIdx) {
+          highlightActiveLineDom(foundIdx);
+        }
+      }
+    }
+
+    rafId = requestAnimationFrame(tickPlaybackLoop);
+  }
+
+  // --- TAP Sync logic ---
+  function handleTapStamp() {
+    const tr = getCurrentTrack();
+    if (!tr || !tr.lines.length) return;
+    if (!currentAudioUrl) {
+      alert("先に「📁 音源を選ぶ」から音声ファイルを読み込んでください。");
+      return;
+    }
+    const nowT = Number((audioEl.currentTime || 0).toFixed(2));
+    if (syncTargetIdx >= tr.lines.length) {
+      // 最終行の終了を閉じる
+      const lastLine = tr.lines[tr.lines.length - 1];
+      if (lastLine) {
+        lastLine.end = Math.max((lastLine.start || 0) + 0.2, nowT);
+        saveTracks();
+        renderLines();
+        updateSyncUi();
+      }
+      return;
+    }
+
+    // 1つ前の行のendを自動で閉じる
+    if (syncTargetIdx > 0) {
+      const prevLine = tr.lines[syncTargetIdx - 1];
+      if (prevLine && typeof prevLine.start === "number") {
+        prevLine.end = Math.max(prevLine.start + 0.2, nowT);
+      }
+    }
+    // 現在の対象行のstartを記録
+    tr.lines[syncTargetIdx].start = nowT;
+    syncTargetIdx++;
+    saveTracks();
+    updateSyncUi();
+    renderLines();
+
+    const nextEl = linesContainerEl.querySelector(`.shd-line[data-idx="${Math.min(syncTargetIdx, tr.lines.length - 1)}"]`);
+    if (nextEl) nextEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function handleSyncUndo() {
+    const tr = getCurrentTrack();
+    if (!tr || syncTargetIdx <= 0) return;
+    syncTargetIdx--;
+    tr.lines[syncTargetIdx].start = null;
+    tr.lines[syncTargetIdx].end = null;
+    if (syncTargetIdx > 0) {
+      tr.lines[syncTargetIdx - 1].end = null;
+      if (typeof tr.lines[syncTargetIdx - 1].start === "number" && currentAudioUrl) {
+        audioEl.currentTime = Math.max(0, tr.lines[syncTargetIdx - 1].start - 0.5);
+      }
+    }
+    saveTracks();
+    updateSyncUi();
+    renderLines();
+  }
+
+  function handleSyncEndLast() {
+    const tr = getCurrentTrack();
+    if (!tr || !tr.lines.length) return;
+    const nowT = Number((audioEl.currentTime || audioEl.duration || 0).toFixed(2));
+    const idx = Math.max(0, Math.min(syncTargetIdx - 1, tr.lines.length - 1));
+    const ln = tr.lines[idx];
+    if (ln) {
+      ln.end = Math.max((ln.start || 0) + 0.2, nowT);
+      saveTracks();
+      renderLines();
+      updateSyncUi();
+    }
+  }
+
+  // --- Script editor ---
+  function serializeLinesForEditor(lines) {
+    return lines.map(l => {
+      const head = l.speaker ? `${l.speaker}: ${l.en}` : l.en;
+      const parts = [head];
+      if (l.jp) parts.push(l.jp);
+      if (l.note) parts.push(l.note);
+      return parts.join(" / ");
+    }).join("\n");
+  }
+
+  function parseEditorScript(rawText, existingLines = []) {
+    const rows = rawText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    return rows.map((row, idx) => {
+      const parts = row.split(/\s*[/／]\s*/);
+      let first = parts[0] || "";
+      let speaker = "";
+      const spMatch = first.match(/^([^:：]{1,20})\s*[:：]\s*(.+)$/);
+      if (spMatch) {
+        speaker = spMatch[1].trim();
+        first = spMatch[2].trim();
+      }
+      const prev = existingLines[idx];
+      const keepTime = prev && prev.en === first;
+      return {
+        id: (prev && prev.id) || `ln_${Date.now()}_${idx}`,
+        speaker,
+        en: first,
+        jp: parts[1] ? parts[1].trim() : "",
+        note: parts[2] ? parts.slice(2).join(" / ").trim() : "",
+        start: keepTime ? prev.start : null,
+        end: keepTime ? prev.end : null
+      };
+    });
+  }
+
+  // --- Recording & Comparison ---
+  async function toggleStudioRecord() {
+    if (shdRecorder && shdRecorder.state === "recording") {
+      stopStudioRecording(false);
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      alert("お使いのブラウザはマイク録音に対応していません。Chromeでお試しください。");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mr = new MediaRecorder(stream);
+      shdRecStream = stream;
+      shdRecorder = mr;
+      shdRecChunks = [];
+      shdRecStartAt = Date.now();
+      mr.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) shdRecChunks.push(e.data);
+      };
+      mr.onstop = () => {
+        if (shdRecStream) {
+          try { shdRecStream.getTracks().forEach(t => t.stop()); } catch {}
+          shdRecStream = null;
+        }
+        shdRecorder = null;
+        recBtn.classList.remove("recording");
+        if (shdRecChunks.length > 0) {
+          if (shdRecUrl) {
+            try { URL.revokeObjectURL(shdRecUrl); } catch {}
+          }
+          const blob = new Blob(shdRecChunks, { type: mr.mimeType || "audio/webm" });
+          shdRecUrl = URL.createObjectURL(blob);
+          shdRecSec = Math.max(1, Math.round((Date.now() - shdRecStartAt) / 1000));
+          playMineBtn.textContent = `▶️ 自分の声 (${shdRecSec}s)`;
+          playMineBtn.style.display = "inline-block";
+          compareBtn.style.display = "inline-block";
+          clearRecBtn.style.display = "inline-block";
+          recBtn.textContent = "🔴 録り直す";
+        } else {
+          recBtn.textContent = "🔴 自分の声を録音";
+        }
+      };
+      mr.start();
+      recBtn.classList.add("recording");
+      recBtn.textContent = "⏹️ 録音停止";
+    } catch {
+      alert("マイクの起動に失敗しました。ブラウザのマイク許可設定を確認してください。");
+    }
+  }
+
+  function playMyRecordedVoice() {
+    if (!shdRecUrl) return;
+    stopStudioAudio();
+    const a = new Audio(shdRecUrl);
+    shdComparePlayer = a;
+    a.play().catch(() => {});
+  }
+
+  function playOriginalThenMine() {
+    if (!shdRecUrl) return;
+    const tr = getCurrentTrack();
+    const ln = tr && tr.lines[activeLineIdx];
+    if (!currentAudioUrl || !ln || typeof ln.start !== "number") {
+      playMyRecordedVoice();
+      return;
+    }
+    stopStudioAudio();
+    const s = ln.start;
+    const e = typeof ln.end === "number"
+      ? ln.end
+      : (tr.lines[activeLineIdx + 1] && typeof tr.lines[activeLineIdx + 1].start === "number" ? tr.lines[activeLineIdx + 1].start : (audioEl.duration || s + 5));
+
+    audioEl.currentTime = s;
+    applyAudioPitchPreservation();
+    const checkStop = () => {
+      if (audioEl.paused) return;
+      if (audioEl.currentTime >= e) {
+        audioEl.pause();
+        setTimeout(playMyRecordedVoice, 300);
+        return;
+      }
+      requestAnimationFrame(checkStop);
+    };
+    audioEl.play().then(() => requestAnimationFrame(checkStop)).catch(() => playMyRecordedVoice());
+  }
+
+  // --- Open / Close view ---
+  function openStudio() {
+    if (typeof stopRecognition === "function") stopRecognition();
+    if (typeof stopAutoPlay === "function") stopAutoPlay(false);
+    if (typeof stopCustomAudio === "function") stopCustomAudio();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    const sv = document.getElementById("studyView");
+    const ev = document.getElementById("examView");
+    const rv = document.getElementById("reflexView");
+    if (sv) sv.style.display = "none";
+    if (ev) ev.classList.remove("active");
+    if (rv) rv.classList.remove("active");
+
+    viewEl.classList.add("active");
+    syncThemeIcon();
+    renderTrackSelector();
+    renderLines();
+    updateSyncUi();
+    updateABButtons();
+    loadCurrentTrackAudio();
+    if (!rafId) rafId = requestAnimationFrame(tickPlaybackLoop);
+  }
+
+  function closeStudio() {
+    stopStudioAudio();
+    stopStudioRecording(true);
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    syncMode = false;
+    updateSyncUi();
+    viewEl.classList.remove("active");
+    const sv = document.getElementById("studyView");
+    if (sv) sv.style.display = "block";
+  }
+
+  function syncThemeIcon() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (themeBtn) themeBtn.textContent = isDark ? "☀️" : "🌙";
+  }
+
+  // --- Event Listeners ---
+  openBtn.addEventListener("click", openStudio);
+  closeBtn.addEventListener("click", closeStudio);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const mainThemeBtn = document.getElementById("themeToggleBtn");
+      if (mainThemeBtn) mainThemeBtn.click();
+      syncThemeIcon();
+    });
+    new MutationObserver(syncThemeIcon).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
+  trackSelectEl.addEventListener("change", () => {
+    currentTrackId = trackSelectEl.value;
+    activeLineIdx = 0;
+    syncTargetIdx = 0;
+    editorCardEl.classList.remove("open");
+    renderLines();
+    updateSyncUi();
+    loadCurrentTrackAudio();
+  });
+
+  newTrackBtn.addEventListener("click", () => {
+    const newId = "shd_" + Date.now();
+    tracks.unshift({
+      id: newId,
+      title: "新しいシャドーイング教材",
+      lines: [
+        { id: "ln_1", speaker: "", en: "Paste your English script here.", jp: "ここに和訳（任意）", note: "発音メモ（任意）", start: null, end: null }
+      ]
+    });
+    currentTrackId = newId;
+    saveTracks();
+    renderTrackSelector();
+    loadCurrentTrackAudio();
+    editTitleInput.value = "新しいシャドーイング教材";
+    editScriptTextarea.value = "";
+    editorCardEl.classList.add("open");
+    renderLines();
+  });
+
+  editScriptBtn.addEventListener("click", () => {
+    const tr = getCurrentTrack();
+    if (!tr) return;
+    if (editorCardEl.classList.contains("open")) {
+      editorCardEl.classList.remove("open");
+      return;
+    }
+    editTitleInput.value = tr.title || "";
+    editScriptTextarea.value = serializeLinesForEditor(tr.lines);
+    editorCardEl.classList.add("open");
+  });
+
+  cancelEditorBtn.addEventListener("click", () => editorCardEl.classList.remove("open"));
+
+  saveEditorBtn.addEventListener("click", () => {
+    const tr = getCurrentTrack();
+    if (!tr) return;
+    tr.title = (editTitleInput.value || "").trim() || "無題の教材";
+    tr.lines = parseEditorScript(editScriptTextarea.value, tr.lines);
+    saveTracks();
+    editorCardEl.classList.remove("open");
+    renderTrackSelector();
+    renderLines();
+    updateSyncUi();
+  });
+
+  deleteTrackBtn.addEventListener("click", async () => {
+    const tr = getCurrentTrack();
+    if (!tr) return;
+    if (!confirm(`教材「${tr.title}」と紐づく端末音源を削除しますか？`)) return;
+    await deleteTrackAudioBlob(tr.id);
+    tracks = tracks.filter(t => t.id !== tr.id);
+    if (tracks.length === 0) {
+      tracks = JSON.parse(JSON.stringify(DEFAULT_SHADOW_TRACKS));
+    }
+    currentTrackId = tracks[0].id;
+    saveTracks();
+    editorCardEl.classList.remove("open");
+    renderTrackSelector();
+    renderLines();
+    loadCurrentTrackAudio();
+  });
+
+  pickAudioBtn.addEventListener("click", () => {
+    audioFileInput.value = "";
+    audioFileInput.click();
+  });
+
+  audioFileInput.addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    const tr = getCurrentTrack();
+    if (!file || !tr) return;
+    try {
+      await saveTrackAudioBlob(tr.id, file);
+      await loadCurrentTrackAudio();
+    } catch {
+      alert("音源の保存に失敗しました。ストレージ容量を確認してください。");
+    }
+  });
+
+  clearAudioBtn.addEventListener("click", async () => {
+    const tr = getCurrentTrack();
+    if (!tr) return;
+    if (!confirm("この教材の端末内音源を解除しますか？（タイムスタンプとスクリプトは残ります）")) return;
+    await deleteTrackAudioBlob(tr.id);
+    await loadCurrentTrackAudio();
+  });
+
+  audioEl.addEventListener("play", () => {
+    applyAudioPitchPreservation();
+    playPauseBtn.textContent = "⏸️ 一時停止";
+  });
+  audioEl.addEventListener("pause", () => {
+    playPauseBtn.textContent = "▶️ 再生";
+  });
+  audioEl.addEventListener("loadedmetadata", () => {
+    durTimeEl.textContent = fmtTime(audioEl.duration);
+    seekBarEl.max = audioEl.duration || 100;
+    applyAudioPitchPreservation();
+  });
+
+  playPauseBtn.addEventListener("click", () => {
+    if (!currentAudioUrl) return;
+    if (audioEl.paused) {
+      applyAudioPitchPreservation();
+      audioEl.play().catch(() => {});
+    } else {
+      audioEl.pause();
+    }
+  });
+
+  seekBarEl.addEventListener("input", () => {
+    if (!currentAudioUrl) return;
+    audioEl.currentTime = Number(seekBarEl.value);
+    curTimeEl.textContent = fmtTime(audioEl.currentTime);
+  });
+
+  back2Btn.addEventListener("click", () => {
+    if (!currentAudioUrl) return;
+    audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 2);
+  });
+  fwd2Btn.addEventListener("click", () => {
+    if (!currentAudioUrl) return;
+    audioEl.currentTime = Math.min(audioEl.duration || 9999, (audioEl.currentTime || 0) + 2);
+  });
+
+  function jumpToLine(delta) {
+    const tr = getCurrentTrack();
+    if (!tr || !tr.lines.length) return;
+    const nextIdx = Math.max(0, Math.min(tr.lines.length - 1, activeLineIdx + delta));
+    activeLineIdx = nextIdx;
+    renderLines();
+    const ln = tr.lines[nextIdx];
+    if (ln && typeof ln.start === "number" && currentAudioUrl) {
+      audioEl.currentTime = ln.start;
+      applyAudioPitchPreservation();
+      audioEl.play().catch(() => {});
+    }
+  }
+  prevLineBtn.addEventListener("click", () => jumpToLine(-1));
+  nextLineBtn.addEventListener("click", () => jumpToLine(1));
+
+  speedRowEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".shd-speed-btn");
+    if (!btn) return;
+    playbackRate = Number(btn.dataset.rate) || 1.0;
+    applyAudioPitchPreservation();
+    speedRowEl.querySelectorAll(".shd-speed-btn").forEach(b => b.classList.toggle("active", b === btn));
+  });
+
+  loopLineBtn.addEventListener("click", () => {
+    loopLineEnabled = !loopLineEnabled;
+    updateABButtons();
+  });
+
+  setABtn.addEventListener("click", () => {
+    if (!currentAudioUrl) return;
+    abA = Number((audioEl.currentTime || 0).toFixed(2));
+    if (abB !== null && abB <= abA) abB = null;
+    updateABButtons();
+  });
+  setBBtn.addEventListener("click", () => {
+    if (!currentAudioUrl) return;
+    const cur = Number((audioEl.currentTime || 0).toFixed(2));
+    if (abA === null) abA = 0;
+    if (cur > abA + 0.1) {
+      abB = cur;
+      audioEl.currentTime = abA;
+      audioEl.play().catch(() => {});
+    }
+    updateABButtons();
+  });
+  clearABBtn.addEventListener("click", () => {
+    abA = null;
+    abB = null;
+    updateABButtons();
+  });
+
+  syncModeBtn.addEventListener("click", () => {
+    syncMode = !syncMode;
+    if (syncMode) {
+      const tr = getCurrentTrack();
+      if (tr) {
+        const firstUnsynced = tr.lines.findIndex(l => typeof l.start !== "number");
+        syncTargetIdx = firstUnsynced !== -1 ? firstUnsynced : 0;
+      }
+    }
+    updateSyncUi();
+    renderLines();
+  });
+
+  doneSyncBtn.addEventListener("click", () => {
+    syncMode = false;
+    updateSyncUi();
+    renderLines();
+  });
+
+  resetTimesBtn.addEventListener("click", () => {
+    const tr = getCurrentTrack();
+    if (!tr) return;
+    if (!confirm("この教材の記録済みタイムスタンプをすべてリセットしますか？")) return;
+    tr.lines.forEach(l => { l.start = null; l.end = null; });
+    syncTargetIdx = 0;
+    saveTracks();
+    updateSyncUi();
+    renderLines();
+  });
+
+  tapStampBtn.addEventListener("click", handleTapStamp);
+  syncUndoBtn.addEventListener("click", handleSyncUndo);
+  syncEndBtn.addEventListener("click", handleSyncEndLast);
+
+  blurToggleBtn.addEventListener("click", () => {
+    blurEn = !blurEn;
+    blurToggleBtn.textContent = blurEn ? "🙈 英文ぼかし: ON" : "🙈 英文ぼかし: OFF";
+    blurToggleBtn.classList.toggle("active", blurEn);
+    renderLines();
+  });
+  jpToggleBtn.addEventListener("click", () => {
+    showJp = !showJp;
+    jpToggleBtn.classList.toggle("active", showJp);
+    renderLines();
+  });
+  noteToggleBtn.addEventListener("click", () => {
+    showNote = !showNote;
+    noteToggleBtn.classList.toggle("active", showNote);
+    renderLines();
+  });
+
+  recBtn.addEventListener("click", toggleStudioRecord);
+  playMineBtn.addEventListener("click", playMyRecordedVoice);
+  compareBtn.addEventListener("click", playOriginalThenMine);
+  clearRecBtn.addEventListener("click", () => {
+    if (shdRecUrl) {
+      try { URL.revokeObjectURL(shdRecUrl); } catch {}
+      shdRecUrl = null;
+    }
+    playMineBtn.style.display = "none";
+    compareBtn.style.display = "none";
+    clearRecBtn.style.display = "none";
+    recBtn.textContent = "🔴 自分の声を録音";
+  });
+
+  // Export / Import JSON for Shadowing Studio
+  exportBtn.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(tracks, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `shadowing_studio_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
+
+  importBtn.addEventListener("click", () => {
+    importFileInput.value = "";
+    importFileInput.click();
+  });
+
+  importFileInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!Array.isArray(parsed) || !parsed.length) throw new Error("invalid");
+        tracks = parsed;
+        currentTrackId = tracks[0].id;
+        saveTracks();
+        renderTrackSelector();
+        renderLines();
+        loadCurrentTrackAudio();
+        alert(`特別枠の教材 ${tracks.length}件を読み込みました！`);
+      } catch {
+        alert("JSONファイルの形式が正しくありません。");
+      }
+    };
+    reader.readAsText(file);
+  });
 })();
 </script>
 
