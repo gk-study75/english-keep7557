@@ -17094,6 +17094,17 @@
   const SHD_DB_NAME = "keep_recall_shadowing_db";
   const SHD_STORE_NAME = "tracks_audio";
 
+  const DRACO_PRESET_TIMES = {
+    d2:  { start: 1.0,   end: 2.0   },
+    d3:  { start: 2.0,   end: 7.65  },
+    d4:  { start: 7.65,  end: 11.15 },
+    d5:  { start: 11.15, end: 13.2  },
+    d6:  { start: 13.2,  end: 18.3  },
+    d8:  { start: 20.75, end: 24.65 },
+    d9:  { start: 24.65, end: 29.2  },
+    d10: { start: 29.2,  end: 34.25 }
+  };
+
   const DEFAULT_SHADOW_TRACKS = [
     {
       id: "draco_hp_british_v1",
@@ -17105,8 +17116,8 @@
           en: "I did an audition.",
           jp: "オーディションを受けました。",
           note: "audition=オーディション(最初のauを唇丸めて濃く)",
-          start: null,
-          end: null
+          start: 1.0,
+          end: 2.0
         },
         {
           id: "d3",
@@ -17114,8 +17125,8 @@
           en: "I think I sent in one self-tape and then I didn't hear anything back, 'cause I think they were going for quite a young cast to start with.",
           jp: "たしかセルフテープを1本送ったんですが返信がなくて。最初はかなり若いキャストを狙っていたんだと思います。",
           note: "I think=軽く速めに流す / hear=ヒア(R脱落) / quite a=クワイッ・ア(声門閉鎖) / cast=カースト(深いɑː) / start=スタート(深いɑː)",
-          start: null,
-          end: null
+          start: 2.0,
+          end: 7.65
         },
         {
           id: "d4",
@@ -17123,8 +17134,8 @@
           en: "And then, I think my agent went, \"can he just do an audition, just again?\"",
           jp: "そしたらエージェントが「もう一回だけオーディション受けさせてもらえませんか？」と言ってくれて。",
           note: "went=「言った」の口語 / just again=ジャスタゲン(連結)",
-          start: null,
-          end: null
+          start: 7.65,
+          end: 11.15
         },
         {
           id: "d5",
@@ -17132,8 +17143,8 @@
           en: "And I think they recalled me for Draco.",
           jp: "それでドラコ役でリコール（二次選考への呼び出し）がかかったんです。",
           note: "recalled=リコールド / for=フォ(R脱落)",
-          start: null,
-          end: null
+          start: 11.15,
+          end: 13.2
         },
         {
           id: "d6",
@@ -17141,8 +17152,8 @@
           en: "And just sort of did a couple auditions, then screen tested for that and got the part for that, which was phenomenal.",
           jp: "何回かオーディションを受けて、スクリーンテストを経て役を勝ち取りました。本当に最高でした。",
           note: "sort of=ソーダヴ(連結) / got=ゴッ(O丸く・T止め) / part=パート(深いɑː・R脱落) / phenomenal=フィノミナル(noを丸く強調)",
-          start: null,
-          end: null
+          start: 13.2,
+          end: 18.3
         },
         {
           id: "d8",
@@ -17150,8 +17161,8 @@
           en: "Yeah! I think it's great, 'cause I think it's better than being stuck as the nice guy the entire time.",
           jp: "ええ！すごくいいと思います。ずっと「いい人」役に固定されちゃうよりはいいですから。",
           note: "better=ベタ(弾かずクリアなT・R脱落) / entire=インタイア(R脱落)",
-          start: null,
-          end: null
+          start: 20.75,
+          end: 24.65
         },
         {
           id: "d9",
@@ -17159,8 +17170,8 @@
           en: "'Cause there's more to play with normally with slightly more complicated characters and evil characters.",
           jp: "だって少し複雑なキャラや悪役の方が、普段より演技で遊べる余地が大きいので。",
           note: "more=モー(R脱落) / normally=ノーマリー / slightly=スライトリー / characters=キャラックタズ(R脱落)",
-          start: null,
-          end: null
+          start: 24.65,
+          end: 29.2
         },
         {
           id: "d10",
@@ -17168,8 +17179,8 @@
           en: "I think I've definitely found that. I'm grateful that I've had not just sort of one-dimensional bad guys, and I've sort of had people that I can play around with and find...",
           jp: "それは本当に実感してます。単調な悪役じゃなくて、いろいろ工夫して演じられる役に出会えて感謝しています…",
           note: "definitely=デフィニッリー(強調してピッチ上げ) / not=ノッ(O丸く) / sort of=ソーダヴ / play around with=プレヤラウンドウィズ",
-          start: null,
-          end: null
+          start: 29.2,
+          end: 34.25
         }
       ]
     }
@@ -17333,6 +17344,14 @@
               ln && ln.id !== "d1" && ln.id !== "d7" && (ln.speaker || "").toLowerCase() !== "interviewer"
             );
             if (tr.lines.length !== beforeLen) migrated = true;
+            tr.lines.forEach(ln => {
+              const preset = DRACO_PRESET_TIMES[ln.id];
+              if (preset && (typeof ln.start !== "number" || typeof ln.end !== "number")) {
+                ln.start = preset.start;
+                ln.end = preset.end;
+                migrated = true;
+              }
+            });
           }
         });
         if (migrated) {
