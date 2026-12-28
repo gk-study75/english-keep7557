@@ -17353,6 +17353,7 @@
   let shdPrompterRecStartedAt = 0;
   let shdRecTargetIdx = 0;
   let shdSinglePlayStopAt = null;
+  let shdLockSectionFollow = false;
   let shdLoopingLineIdx = null;
   let shdOpenRangeLineId = null;
   const shdLineRecordings = new Map();
@@ -17528,6 +17529,7 @@
   function stopStudioAudio() {
     shdSinglePlayStopAt = null;
     shdLoopingLineIdx = null;
+    shdLockSectionFollow = false;
     try { audioEl.pause(); } catch {}
     if (shdComparePlayer) {
       try { shdComparePlayer.pause(); } catch {}
@@ -17635,6 +17637,7 @@
       return;
     }
     stopStudioAudio();
+    shdLockSectionFollow = true;
     shdSinglePlayStopAt = range.end;
     audioEl.currentTime = range.start;
     applyAudioPitchPreservation();
@@ -18073,12 +18076,13 @@
 
     const tr = getCurrentTrack();
     if (!audioEl.paused && tr) {
+      const isRecActive = !!(shdRecorder && shdRecorder.state === "recording");
       if (shdSinglePlayStopAt !== null && cur >= shdSinglePlayStopAt) {
         shdSinglePlayStopAt = null;
+        if (!isRecActive) shdLockSectionFollow = false;
         audioEl.pause();
-      }
-      // セクション個別ループ最優先
-      if (!syncMode && shdLoopingLineIdx !== null) {
+      } else if (!syncMode && shdLoopingLineIdx !== null) {
+        // セクション個別ループ最優先
         const lRange = getLineRangeForIdx(shdLoopingLineIdx);
         if (lRange && (cur >= lRange.end || cur < lRange.start - 0.15)) {
           audioEl.currentTime = lRange.start;
@@ -18093,15 +18097,15 @@
         if (s !== null && e !== null && e > s + 0.1 && cur >= e) {
           audioEl.currentTime = s;
         }
-      } else if (!syncMode) {
-        // 現在再生中の行を自動ハイライト
+      } else if (!syncMode && !shdLockSectionFollow && !isRecActive && shdSinglePlayStopAt === null) {
+        // 通常連続再生中のみ、現在再生中の行を自動ハイライト
         let foundIdx = -1;
         for (let i = 0; i < tr.lines.length; i++) {
           const ln = tr.lines[i];
           if (typeof ln.start !== "number") continue;
           const nextS = (tr.lines[i + 1] && typeof tr.lines[i + 1].start === "number") ? tr.lines[i + 1].start : Infinity;
           const endT = typeof ln.end === "number" ? ln.end : nextS;
-          if (cur >= ln.start - 0.05 && cur < endT) {
+          if (cur >= ln.start && cur < endT) {
             foundIdx = i;
             break;
           }
@@ -18633,6 +18637,7 @@
   async function runSyncAnalysis(userBlob, modeUsed, rateUsed, targetIdx = null, recUrlUsed = null, recSecUsed = 1) {
     if (!scoreCardEl) return;
     const useIdx = targetIdx !== null ? targetIdx : activeLineIdx;
+    activeLineIdx = useIdx;
     const range = getActiveCompareRange(targetIdx);
     if (!currentAudioUrl || !range) {
       scoreCardEl.classList.add("show");
@@ -18934,6 +18939,8 @@
 
       mr.onstop = () => {
         clearOverlapTimer();
+        shdLockSectionFollow = false;
+        shdSinglePlayStopAt = null;
         closePrompter();
         if (shdRecStream) {
           try { shdRecStream.getTracks().forEach(t => t.stop()); } catch {}
@@ -18981,10 +18988,12 @@
             overlapRecBtn.classList.add("recording");
             overlapRecBtn.textContent = "⏹️ 録音停止";
           }
+          shdLockSectionFollow = true;
+          shdSinglePlayStopAt = range.end;
           audioEl.currentTime = range.start;
           applyAudioPitchPreservation();
           audioEl.play().catch(() => {});
-          const playDurMs = Math.max(1200, ((range.end - range.start) / (playbackRate || 1.0)) * 1000 + 450);
+          const playDurMs = Math.max(1200, ((range.end - range.start) / (playbackRate || 1.0)) * 1000 + 350);
           shdOverlapStopTimer = setTimeout(() => {
             try { audioEl.pause(); } catch {}
             if (shdRecorder && shdRecorder.state === "recording") {
@@ -19044,11 +19053,16 @@
       return;
     }
     stopStudioAudio();
+    shdLockSectionFollow = true;
     audioEl.currentTime = range.start;
     applyAudioPitchPreservation();
     const checkStop = () => {
-      if (audioEl.paused) return;
+      if (audioEl.paused) {
+        shdLockSectionFollow = false;
+        return;
+      }
       if (audioEl.currentTime >= range.end) {
+        shdLockSectionFollow = false;
         audioEl.pause();
         setTimeout(playMyRecordedVoice, 280);
         return;
@@ -19066,6 +19080,7 @@
       return;
     }
     stopStudioAudio();
+    shdLockSectionFollow = true;
     const origVol = audioEl.volume;
     audioEl.volume = 0.55;
     audioEl.currentTime = range.start;
@@ -19075,7 +19090,10 @@
     mine.volume = 1.0;
     shdComparePlayer = mine;
 
-    const restoreVol = () => { audioEl.volume = origVol; };
+    const restoreVol = () => {
+      audioEl.volume = origVol;
+      shdLockSectionFollow = false;
+    };
     mine.onended = restoreVol;
 
     const checkStop = () => {
